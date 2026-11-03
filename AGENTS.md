@@ -16,5 +16,6 @@ UI/UX agent skills live in [`skills/`](skills/README.md) (SKILL.md format):
 - `skills/apple-design` — Apple-HIG-grounded UI/UX review (dickwu/apple-design-skill)
 - `skills/tasteful-ui` — taste-first redesign workflow (DonkeyKing01/tasteful-ui-skill, MIT)
 - `skills/ux-audit-skill` + `skills/design-critic-skill` — evidence-backed audits & visual critique (sergekostenchuk/ui-ux-agent-skill-system, Apache-2.0; depend on `skills/shared/`)
+- `.dsh/skills/impeccable` — design vocabulary + deterministic AI-slop detector (pbakaus/impeccable, Apache-2.0). Lives outside `skills/` because DeepSeek Harness only auto-discovers `.dsh/skills/`. Engine binary is not committed: run `./scripts/fetch-impeccable-engine.sh` once per machine.
 
-When a skill's guidance conflicts with the Nautic v3 design system (single coral accent, no glow/glassmorphism/pixel-grids), Nautic v3 takes precedence.
+When a skill's guidance conflicts with the Nautic v4 "Dark macOS Pro" design system (single coral accent, translucent materials only on floating chrome, no glow/pixel-grids), Nautic v4 takes precedence. Tokens: `src/app/globals.css`; rules: `DESIGN.md`.

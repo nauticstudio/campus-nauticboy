@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-03T16:35:00-03:00",
+  "title": "Design System: Nautic Campus",
+  "extensions": {
+    "colorMeta": {
+      "coral-firma": { "role": "primary", "displayName": "Coral Firma", "canonical": "#ff6213", "tonalRamp": ["#7c2d12", "#9a3412", "#c2410c", "#ea580c", "#ff6213", "#ff8a4c", "#fdba74", "#fed7aa"] },
+      "coral-hover": { "role": "primary", "displayName": "Coral Hover", "canonical": "#ff8a4c", "tonalRamp": ["#7c2d12", "#9a3412", "#c2410c", "#ea580c", "#ff8a4c", "#fdba74", "#fed7aa", "#ffedd5"] },
+      "coral-soft": { "role": "primary", "displayName": "Coral Soft", "canonical": "#fdba74", "tonalRamp": ["#7c2d12", "#9a3412", "#c2410c", "#ea580c", "#ff8a4c", "#fdba74", "#fed7aa", "#ffedd5"] },
+      "graphite-nocturno": { "role": "neutral", "displayName": "Graphite Nocturno", "canonical": "#08090c", "tonalRamp": ["#08090c", "#101116", "#15161c", "#1d1f26", "#32323a", "#4b4b54", "#8e8e99", "#cfcfd6"] },
+      "window": { "role": "neutral", "displayName": "Window", "canonical": "#101116", "tonalRamp": ["#08090c", "#101116", "#15161c", "#1d1f26", "#32323a", "#4b4b54", "#8e8e99", "#e8e8ed"] },
+      "surface": { "role": "neutral", "displayName": "Surface", "canonical": "#15161c", "tonalRamp": ["#08090c", "#101116", "#15161c", "#1d1f26", "#32323a", "#4b4b54", "#8e8e99", "#f5f5f7"] },
+      "surface-elevated": { "role": "neutral", "displayName": "Surface Elevated", "canonical": "#1d1f26", "tonalRamp": ["#08090c", "#101116", "#15161c", "#1d1f26", "#32323a", "#4b4b54", "#a8a8b3", "#f5f5f7"] },
+      "surface-input": { "role": "neutral", "displayName": "Surface Input", "canonical": "#0e0f14", "tonalRamp": ["#08090c", "#0e0f14", "#15161c", "#1d1f26", "#32323a", "#4b4b54", "#8e8e99", "#e8e8ed"] },
+      "text-primary": { "role": "neutral", "displayName": "Text Primary", "canonical": "#f5f5f7", "tonalRamp": ["#101116", "#1d1f26", "#32323a", "#4b4b54", "#6b6b76", "#a8a8b3", "#cfcfd6", "#f5f5f7"] },
+      "text-secondary": { "role": "neutral", "displayName": "Text Secondary", "canonical": "#a8a8b3", "tonalRamp": ["#101116", "#1d1f26", "#32323a", "#4b4b54", "#6b6b76", "#8e8e99", "#a8a8b3", "#e8e8ed"] },
+      "text-tertiary": { "role": "neutral", "displayName": "Text Tertiary", "canonical": "#8e8e99", "tonalRamp": ["#101116", "#15161c", "#1d1f26", "#32323a", "#4b4b54", "#6b6b76", "#8e8e99", "#cfcfd6"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(255, 255, 255, 0.10)", "tonalRamp": ["rgba(255,255,255,0.04)", "rgba(255,255,255,0.06)", "rgba(255,255,255,0.08)", "rgba(255,255,255,0.10)", "rgba(255,255,255,0.12)", "rgba(255,255,255,0.14)", "rgba(255,255,255,0.18)", "rgba(255,255,255,0.24)"] },
+      "material": { "role": "neutral", "displayName": "Material", "canonical": "rgba(26, 28, 35, 0.72)", "tonalRamp": ["rgba(14,15,20,0.72)", "rgba(18,20,26,0.86)", "rgba(26,28,35,0.72)", "rgba(28,30,38,0.86)", "rgba(35,38,48,0.72)", "rgba(45,48,58,0.72)", "rgba(60,64,76,0.72)", "rgba(80,84,96,0.72)"] },
+      "destructive": { "role": "tertiary", "displayName": "Destructive Red", "canonical": "#ff6b6b", "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#b91c1c", "#dc2626", "#ef4444", "#ff6b6b", "#fecaca"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display — SF Pro Display", "purpose": "Título de la superficie, una vez por pantalla. Tracking -0.03em." },
+      "body": { "displayName": "Body — SF Pro Text", "purpose": "Interfaz y lectura a 13–15px." },
+      "label": { "displayName": "Label — SF Pro Text Semibold", "purpose": "Botones, estados y encabezados de datos a 11–13px." },
+      "mono": { "displayName": "Mono — JetBrains Mono", "purpose": "Solo medición: versiones, tamaños, rutas, correos y atajos." }
+    },
+    "shadows": [
+      { "name": "highlight", "value": "inset 0 1px 0 rgba(255, 255, 255, 0.06)", "purpose": "Filo de luz de toda superficie elevada." },
+      { "name": "lift", "value": "0 1px 2px rgba(0,0,0,0.5), 0 8px 24px -14px rgba(0,0,0,0.9)", "purpose": "Reposo de tarjetas y controles." },
+      { "name": "pop", "value": "0 2px 4px rgba(0,0,0,0.45), 0 18px 48px -18px rgba(0,0,0,0.95)", "purpose": "Hover de tarjeta, menús y dock." },
+      { "name": "hero", "value": "0 32px 96px -32px rgba(0,0,0,0.9)", "purpose": "Bloque de apertura de una superficie." },
+      { "name": "window", "value": "0 0 0 1px rgba(255,255,255,0.06), 0 40px 120px -40px rgba(0,0,0,0.95)", "purpose": "La ventana de la aplicación sobre el escritorio." }
+    ],
+    "motion": [
+      { "name": "control", "value": "150ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Color, borde, sombra y transform de controles." },
+      { "name": "surface", "value": "150ms ease-out", "purpose": "Hover de tarjeta y filas." },
+      { "name": "overlay", "value": "180–220ms ease-out", "purpose": "Apertura de menús, hojas y paleta." },
+      { "name": "reduced", "value": "0.01ms !important", "purpose": "Bajo prefers-reduced-motion se anulan transiciones y animaciones." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal: una por contexto, coral firme con texto nocturno.",
+      "html": "<button class=\"ds-btn-primary\">Descargar material</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: #ff6213; color: #08090c; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,0.10); transition: background-color 150ms cubic-bezier(0.22,1,0.36,1), transform 150ms; } .ds-btn-primary:hover { background: #ff8a4c; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #ff6213; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acción secundaria sobre superficie oscura; relleno neutro, sin acento.",
+      "html": "<button class=\"ds-btn-secondary\">Ver curso</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 14px; border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; background: rgba(255,255,255,0.08); color: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); transition: background-color 150ms; } .ds-btn-secondary:hover { background: rgba(255,255,255,0.12); } .ds-btn-secondary:focus-visible { outline: 2px solid #ff6213; outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo hundido de 36px con foco coral de 3px.",
+      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"Buscar material…\" />",
+      "css": ".ds-input { width: 100%; height: 36px; padding: 6px 12px; border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; background: #0e0f14; color: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; font-size: 13px; transition: border-color 150ms, box-shadow 150ms; } .ds-input::placeholder { color: #8e8e99; } .ds-input:focus-visible { outline: none; border-color: #ff6213; box-shadow: 0 0 0 3px rgba(255,98,19,0.25); }"
+    },
+    {
+      "name": "Content Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Tarjeta de material: superficie sólida, portada y pie con hairline.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-cover\"></div><div class=\"ds-card-body\"><h3>Ableton Live 12 — Plantillas</h3><span class=\"ds-card-meta\">1.2 GB · ALP</span></div></article>",
+      "css": ".ds-card { width: 300px; overflow: hidden; border: 1px solid rgba(255,255,255,0.10); border-radius: 14px; background: #15161c; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); transition: border-color 150ms, box-shadow 150ms, transform 150ms; } .ds-card:hover { border-color: rgba(255,255,255,0.18); box-shadow: 0 2px 4px rgba(0,0,0,0.45), 0 18px 48px -18px rgba(0,0,0,0.95); transform: translateY(-1px); } .ds-card-cover { height: 140px; background: radial-gradient(120% 80% at 85% 0%, rgba(255,98,19,0.10), transparent 60%), #1d1f26; } .ds-card-body { display: flex; flex-direction: column; gap: 4px; padding: 16px; } .ds-card-body h3 { margin: 0; color: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; } .ds-card-meta { color: #8e8e99; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; }"
+    },
+    {
+      "name": "Floating Dock",
+      "kind": "nav",
+      "refersTo": "dock-item",
+      "description": "Dock inferior translúcido; el destino activo se marca con fondo neutro e icono coral.",
+      "html": "<nav class=\"ds-dock\"><a class=\"ds-dock-item ds-dock-item--active\" href=\"#\">Academia</a><a class=\"ds-dock-item\" href=\"#\">Buscar</a><a class=\"ds-dock-item\" href=\"#\">Favoritos</a></nav>",
+      "css": ".ds-dock { display: inline-flex; align-items: center; gap: 2px; padding: 6px; border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; background: rgba(22,24,30,0.72); -webkit-backdrop-filter: saturate(180%) blur(28px); backdrop-filter: saturate(180%) blur(28px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 18px 48px -18px rgba(0,0,0,0.95); } .ds-dock-item { display: inline-flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 10px; color: #a8a8b3; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; font-size: 12px; font-weight: 500; text-decoration: none; transition: background-color 150ms, color 150ms; } .ds-dock-item:hover { background: rgba(255,255,255,0.06); color: #f5f5f7; } .ds-dock-item--active { background: rgba(255,255,255,0.10); color: #f5f5f7; font-weight: 600; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Píldora de estado o categoría; el coral se reserva a lo crítico.",
+      "html": "<span class=\"ds-badge\">Activo</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; justify-content: center; height: 20px; padding: 2px 10px; border-radius: 9999px; background: #1d1f26; color: #a8a8b3; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; font-size: 11px; font-weight: 600; white-space: nowrap; } .ds-badge--critical { background: #ff6213; color: #08090c; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Nautic Studio Precision",
+    "overview": "Nautic Campus se comporta como una aplicación del sistema, no como un sitio. La escena es concreta: un productor en su estudio, con el DAW abierto, poca luz ambiente y el campus en una ventana al lado. Ese contexto decide el material: grafito casi neutro con un sesgo azul mínimo, superficies sólidas apiladas, separadores de un píxel y una sola fuente de color propio, el coral de la marca.\n\nLa interfaz toma de macOS lo que es comportamiento y no decorado: la jerarquía tipográfica de SF Pro, los controles de 36 px con radios de 8–10 px, los materiales translúcidos que solo existen en lo que flota, la toolbar que agrupa marca y ruta, y el dock inferior como destino. No imita el escritorio: no hay botones de semáforo falsos, ni ventanas arrastrables, ni sonidos.\n\nLa densidad es operativa y silenciosa. El contenido del alumno —portada, título, formato, tamaño y acción— manda; el fondo solo separa capas. El coral aparece poco y siempre con un trabajo: foco, acción primaria, destino activo.",
+    "keyCharacteristics": [
+      "Tema oscuro único de grafito; el acento es un solo coral de marca.",
+      "Cuatro capas de superficie sólida; el cristal es privilegio de toolbar, dock, menús y hojas.",
+      "SF Pro del sistema para interfaz y display; JetBrains Mono solo para datos.",
+      "Sombras de oclusión con highlight interior, nunca halos de color.",
+      "Movimiento de 120–220 ms como respuesta, jamás como espectáculo."
+    ],
+    "rules": [
+      { "name": "The One Coral Rule", "body": "El coral es firma, no categoría: una acción primaria por contexto y menos del 10 % de la superficie visible. Si dos elementos compiten por coral, uno deja de serlo.", "section": "colors" },
+      { "name": "The Dark On Coral Rule", "body": "Sobre coral, el texto es Graphite Nocturno (#08090c), nunca blanco. El blanco sobre coral es un fallo de contraste, no una variante.", "section": "colors" },
+      { "name": "The Light-Only Materials Rule", "body": "Un elemento translúcido solo existe si flota sobre otro contenido. Una tarjeta de material, un formulario o una fila de tabla son sólidos.", "section": "colors" },
+      { "name": "The Hairline Before Shadow Rule", "body": "Primero se separa con un hairline; la sombra aparece solo cuando la superficie realmente se eleva o gana foco.", "section": "elevation" },
+      { "name": "The No Second Accent Rule", "body": "Éxito, aviso y error tienen color propio, pero ninguno se convierte en color de marca ni en decoración.", "section": "colors" },
+      { "name": "The Fixed Role Rule", "body": "Un titular nunca se compone en JetBrains Mono y un dato nunca se compone en la display.", "section": "typography" },
+      { "name": "The Metadata Floor Rule", "body": "Por debajo de 12 px solo se permite mono de metadatos (10–11 px).", "section": "typography" },
+      { "name": "The Occupied Shadow Rule", "body": "Toda sombra lleva offset vertical y apertura. Una sombra sin desplazamiento o un halo de color es decoración: se elimina.", "section": "elevation" },
+      { "name": "The Hover Lift Rule", "body": "El hover mueve como máximo 1 px y cambia borde y sombra. No hay tarjetas que escalan ni rebotes.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do usar el coral para una acción primaria y el foco, y nada más.",
+      "Do apilar #08090c → #101116 → #15161c → #1d1f26 para dar profundidad.",
+      "Do separar con hairlines de 1 px antes de recurrir a una sombra.",
+      "Do reservar el material translúcido a toolbar, dock, menús, hojas y paleta.",
+      "Do poner texto oscuro (#08090c) sobre cualquier superficie coral.",
+      "Do usar mono solo para versiones, tamaños, rutas, correos y atajos.",
+      "Do mantener las transiciones entre 120 y 220 ms y respetar prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't aplicar glassmorphism a tarjetas de contenido, formularios ni filas de tabla.",
+      "Don't añadir glow, neón, halos de color, pixel-grids ni sombras sin offset.",
+      "Don't introducir un segundo acento ni degradados púrpura/cian.",
+      "Don't usar blanco sobre coral ni texto de interfaz por debajo de 12 px.",
+      "Don't fingir controles del sistema que no hacen nada (semáforos, ventanas arrastrables, sonidos).",
+      "Don't escalar tarjetas al hover ni animar rotaciones o pulsos permanentes.",
+      "Don't usar la familia sand-* fuera de las pantallas legacy ya migradas."
+    ]
+  }
+}
