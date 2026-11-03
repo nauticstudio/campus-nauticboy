@@ -1,0 +1,29 @@
+#!/bin/sh
+# Protección local de main: sin force-push y sin borrado.
+# GitHub Free no permite proteger ramas en repos privados, así que el
+# repositorio aplica la regla aquí. Activar por clon:
+#   git config core.hooksPath .githooks
+set -eu
+
+zero=0000000000000000000000000000000000000000
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = "refs/heads/main" ] || continue
+
+  if [ "$local_sha" = "$zero" ]; then
+    echo "pre-push: borrar main está bloqueado." >&2
+    exit 1
+  fi
+
+  # Creación de la rama en el remoto: nada que proteger todavía.
+  if [ "$remote_sha" = "$zero" ]; then
+    continue
+  fi
+
+  if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+    echo "pre-push: main solo acepta avances (fast-forward); reescribir el historial está bloqueado." >&2
+    exit 1
+  fi
+done
+
+exit 0

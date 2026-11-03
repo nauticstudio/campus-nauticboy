@@ -38,6 +38,12 @@ npm install
 npm run dev
 ```
 
+Los hooks locales viven en `.githooks/`. Actívalos una vez por clon:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 La configuración de entorno se gestiona de forma privada y no se distribuye con el repositorio. Sin ella, la aplicación arranca en modo limitado y las funciones que dependen de servicios externos no están disponibles.
 
 ## Estado
