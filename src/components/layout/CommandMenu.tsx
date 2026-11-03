@@ -167,7 +167,7 @@ export function CommandMenu() {
       onOpenChange={handleOpenChange}
       title="Buscar en NAUTIC"
       description="Busca cursos, recursos, software o salta a una sección."
-      className="sm:max-w-xl border-[var(--border)] bg-ink-950/90 backdrop-blur-xl backdrop-saturate-150 shadow-[var(--shadow-pop)]"
+      className="sm:max-w-[640px]"
     >
       <CommandInput
         placeholder="Buscar cursos, recursos o software…"

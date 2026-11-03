@@ -151,14 +151,14 @@ export function InlineEditResourceModal({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
-        className="p-2 rounded-xl text-ink-400 hover:text-white hover:bg-ink-800 transition-colors border border-transparent hover:border-ink-700 cursor-pointer"
+        className="p-2 rounded-[10px] text-ink-400 hover:text-white hover:bg-ink-800 transition-colors border border-transparent hover:border-white/10 cursor-pointer"
         title={`Editar ${group.title}`}
         aria-label={`Editar ${group.title}`}
       >
         <Pencil className="w-3.5 h-3.5" />
       </DialogTrigger>
 
-      <DialogContent className="sm:max-w-[560px] bg-ink-950 text-ink-100 rounded-[var(--radius)] p-6 border border-ink-800 shadow-2xl">
+      <DialogContent className="sm:max-w-[560px] bg-[var(--surface)] text-ink-100 rounded-[var(--radius)] p-6 border border-white/10 shadow-2xl">
         <form onSubmit={handleUpdate}>
           {isUniversal && <input type="hidden" name="mode" value="universal" />}
 
@@ -176,7 +176,7 @@ export function InlineEditResourceModal({
 
           <div className="space-y-4 max-h-[65vh] overflow-y-auto pr-1">
             {/* General Info */}
-            <div className="p-3.5 rounded-2xl bg-ink-900/60 border border-ink-800 space-y-3">
+            <div className="p-3.5 rounded-[12px] bg-[var(--surface-elevated)] border border-white/10 space-y-3">
               <div>
                 <label className="text-[10px] font-bold text-ink-300 uppercase tracking-wider flex items-center gap-1">
                   <FileText className="w-3.5 h-3.5 text-coral-400" /> Título del Recurso
@@ -185,7 +185,7 @@ export function InlineEditResourceModal({
                   name="title"
                   defaultValue={group.title}
                   required
-                  className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-coral-500 text-sm font-semibold"
+                  className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-coral-500 text-sm font-semibold"
                 />
               </div>
 
@@ -203,7 +203,7 @@ export function InlineEditResourceModal({
                       group.winResource?.collection_id ||
                       ''
                     }
-                    className="rounded-xl mt-1 bg-ink-950 border border-ink-800 text-ink-100 text-xs py-2 px-3 focus:border-coral-500 w-full outline-none transition-colors"
+                    className="rounded-[10px] mt-1 bg-[var(--surface)] border border-white/10 text-ink-100 text-xs py-2 px-3 focus:border-coral-500 w-full outline-none transition-colors"
                   >
                     <option value="">(Sin carpeta / Recurso suelto)</option>
                     {availableCollections.map((c) => (
@@ -223,7 +223,7 @@ export function InlineEditResourceModal({
                   <Input
                     name="software"
                     defaultValue={group.software || ''}
-                    className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-coral-500 text-xs"
+                    className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-coral-500 text-xs"
                     placeholder={isUniversal ? 'Ej. Vengeance / WAV' : 'Ej. FL Studio'}
                   />
                 </div>
@@ -233,7 +233,7 @@ export function InlineEditResourceModal({
                     <ImageIcon className="w-3.5 h-3.5 text-coral-400" /> Icono / Portada (URL)
                   </label>
                   <div className="flex items-center gap-2 mt-1">
-                    <div className="w-9 h-9 rounded-xl bg-ink-950 border border-ink-800 flex items-center justify-center overflow-hidden shrink-0 relative">
+                    <div className="w-9 h-9 rounded-[10px] bg-[var(--surface)] border border-white/10 flex items-center justify-center overflow-hidden shrink-0 relative">
                       {thumbnailUrl && !imgError ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -253,7 +253,7 @@ export function InlineEditResourceModal({
                         setThumbnailUrl(e.target.value)
                         setImgError(false)
                       }}
-                      className="rounded-xl bg-ink-950 border-ink-800 text-ink-100 focus:border-coral-500 font-mono text-[11px]"
+                      className="rounded-[10px] bg-[var(--surface)] border-white/10 text-ink-100 focus:border-coral-500 font-mono text-[11px]"
                       placeholder="https://iili.io/..."
                     />
                   </div>
@@ -265,15 +265,15 @@ export function InlineEditResourceModal({
                 <textarea
                   name="description"
                   defaultValue={group.description || ''}
-                  className="w-full rounded-xl border border-ink-800 bg-ink-950 text-xs p-2.5 text-ink-100 min-h-[50px] mt-1 focus:outline-none focus:border-coral-500"
+                  className="w-full rounded-[10px] border border-white/10 bg-[var(--surface)] text-xs p-2.5 text-ink-100 min-h-[50px] mt-1 focus:outline-none focus:border-coral-500"
                 />
               </div>
             </div>
 
             {/* SECCIÓN MODO UNIVERSAL (SAMPLES / PRESETS / ETC.) */}
             {isUniversal ? (
-              <div className="p-4 rounded-2xl bg-ink-900/80 border border-ink-700/60 space-y-3 relative overflow-hidden">
-                <div className="flex items-center justify-between pb-1 border-b border-ink-800">
+              <div className="p-4 rounded-[12px] bg-[var(--surface-elevated)] border border-white/10 space-y-3 relative overflow-hidden">
+                <div className="flex items-center justify-between pb-1 border-b border-white/10">
                   <div className="flex items-center gap-2">
                     <span className="p-1.5 rounded-lg bg-coral-500/15 text-coral-400 border border-coral-500/30">
                       <FolderArchive className="w-3.5 h-3.5" />
@@ -302,7 +302,7 @@ export function InlineEditResourceModal({
                     onChange={(e) => setUniversalDownloadUrl(e.target.value)}
                     type="url"
                     required
-                    className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-coral-500 font-mono text-xs"
+                    className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-coral-500 font-mono text-xs"
                     placeholder="https://drive.google.com/file/d/..."
                   />
                 </div>
@@ -329,7 +329,7 @@ export function InlineEditResourceModal({
                       value={version}
                       onChange={(e) => setVersion(e.target.value)}
                       placeholder="1"
-                      className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-coral-500 text-xs font-mono"
+                      className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-coral-500 text-xs font-mono"
                     />
                   </div>
                   <div>
@@ -338,7 +338,7 @@ export function InlineEditResourceModal({
                       name="file_size"
                       defaultValue={group.universalResource?.file_size ? formatFileSize(group.universalResource.file_size) : ''}
                       placeholder="1.15 GB"
-                      className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-coral-500 text-xs font-mono"
+                      className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-coral-500 text-xs font-mono"
                     />
                   </div>
                   <div>
@@ -347,7 +347,7 @@ export function InlineEditResourceModal({
                       name="file_name"
                       defaultValue={group.universalResource?.file_name || ''}
                       placeholder="Vengeance_Pack.zip"
-                      className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-coral-500 text-xs font-mono"
+                      className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-coral-500 text-xs font-mono"
                     />
                   </div>
                 </div>
@@ -362,12 +362,12 @@ export function InlineEditResourceModal({
                 </div>
 
                 {/* macOS Section */}
-                <div className={`p-4 rounded-2xl border transition-all ${
+                <div className={`p-4 rounded-[12px] border transition-all ${
                   macDelete 
                     ? 'bg-rose-950/20 border-rose-900/40 opacity-60' 
-                    : 'bg-ink-900/80 border-ink-700/60'
+                    : 'bg-[var(--surface-elevated)] border-white/10'
                 } space-y-3`}>
-                  <div className="flex items-center justify-between pb-1 border-b border-ink-800">
+                  <div className="flex items-center justify-between pb-1 border-b border-white/10">
                     <div className="flex items-center gap-2">
                       <span className="p-1 rounded-lg bg-white/10 text-white border border-white/20">
                         <AppleLogo className="w-3.5 h-3.5" />
@@ -404,7 +404,7 @@ export function InlineEditResourceModal({
                           value={macDownloadUrl}
                           onChange={(e) => setMacDownloadUrl(e.target.value)}
                           type="url"
-                          className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-coral-500 font-mono text-xs"
+                          className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-coral-500 font-mono text-xs"
                           placeholder="https://drive.google.com/file/d/..."
                         />
                       </div>
@@ -415,7 +415,7 @@ export function InlineEditResourceModal({
                           <Input
                             name="mac_version"
                             defaultValue={group.macResource?.version || '26.1.4.5356'}
-                            className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-coral-500 text-xs font-mono"
+                            className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-coral-500 text-xs font-mono"
                           />
                         </div>
                         <div>
@@ -424,7 +424,7 @@ export function InlineEditResourceModal({
                             name="mac_file_size"
                             defaultValue={group.macResource?.file_size ? formatFileSize(group.macResource.file_size) : ''}
                             placeholder="1.15 GB"
-                            className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-coral-500 text-xs font-mono"
+                            className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-coral-500 text-xs font-mono"
                           />
                         </div>
                         <div>
@@ -433,7 +433,7 @@ export function InlineEditResourceModal({
                             name="mac_file_name"
                             defaultValue={group.macResource?.file_name || ''}
                             placeholder="FL_Studio_macOS.dmg"
-                            className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-coral-500 text-xs font-mono"
+                            className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-coral-500 text-xs font-mono"
                           />
                         </div>
                       </div>
@@ -442,7 +442,7 @@ export function InlineEditResourceModal({
                 </div>
 
                 {/* Windows Section */}
-                <div className={`p-4 rounded-2xl border transition-all ${
+                <div className={`p-4 rounded-[12px] border transition-all ${
                   winDelete 
                     ? 'bg-rose-950/20 border-rose-900/40 opacity-60' 
                     : 'bg-[#0078D4]/10 border-[#0078D4]/40'
@@ -484,7 +484,7 @@ export function InlineEditResourceModal({
                           value={winDownloadUrl}
                           onChange={(e) => setWinDownloadUrl(e.target.value)}
                           type="url"
-                          className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-[#0078D4] font-mono text-xs"
+                          className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-[#0078D4] font-mono text-xs"
                           placeholder="https://drive.google.com/file/d/..."
                         />
                       </div>
@@ -495,7 +495,7 @@ export function InlineEditResourceModal({
                           <Input
                             name="win_version"
                             defaultValue={group.winResource?.version || '26.1.4.5589'}
-                            className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-[#0078D4] text-xs font-mono"
+                            className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-[#0078D4] text-xs font-mono"
                           />
                         </div>
                         <div>
@@ -504,7 +504,7 @@ export function InlineEditResourceModal({
                             name="win_file_size"
                             defaultValue={group.winResource?.file_size ? formatFileSize(group.winResource.file_size) : ''}
                             placeholder="1.04 GB"
-                            className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-[#0078D4] text-xs font-mono"
+                            className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-[#0078D4] text-xs font-mono"
                           />
                         </div>
                         <div>
@@ -513,7 +513,7 @@ export function InlineEditResourceModal({
                             name="win_file_name"
                             defaultValue={group.winResource?.file_name || ''}
                             placeholder="FL_Studio_WIN.zip"
-                            className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-[#0078D4] text-xs font-mono"
+                            className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-[#0078D4] text-xs font-mono"
                           />
                         </div>
                       </div>
@@ -530,7 +530,7 @@ export function InlineEditResourceModal({
               variant="ghost"
               disabled={deleting || loading}
               onClick={handleDeleteAll}
-              className="rounded-xl border border-rose-900/40 bg-rose-950/20 text-rose-400 hover:bg-rose-950/50 hover:text-rose-300 hover:border-rose-800 text-xs font-semibold h-10 px-3 flex items-center gap-1.5 cursor-pointer"
+              className="rounded-[10px] border border-rose-900/40 bg-rose-950/20 text-rose-400 hover:bg-rose-950/50 hover:text-rose-300 hover:border-rose-800 text-xs font-semibold h-10 px-3 flex items-center gap-1.5 cursor-pointer"
             >
               {deleting ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -545,14 +545,14 @@ export function InlineEditResourceModal({
                 type="button"
                 variant="ghost"
                 onClick={() => setOpen(false)}
-                className="rounded-xl border border-ink-800 hover:bg-ink-900 text-ink-300 h-10 text-xs cursor-pointer"
+                className="rounded-[10px] border border-white/10 hover:bg-[var(--surface-elevated)] text-ink-300 h-10 text-xs cursor-pointer"
               >
                 Cancelar
               </Button>
               <Button
                 type="submit"
                 disabled={loading || deleting}
-                className="bg-coral-500 hover:bg-coral-600 text-white font-bold rounded-xl h-10 px-5 text-xs shadow-lg shadow-coral-500/20 cursor-pointer"
+                className="bg-coral-500 hover:bg-coral-600 text-primary-foreground font-bold rounded-[10px] h-10 px-5 text-xs shadow-lg shadow-coral-500/20 cursor-pointer"
               >
                 {loading ? (
                   <>

@@ -11,10 +11,10 @@ export default function AuthLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="min-h-screen w-full bg-background text-foreground flex items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-hidden">
-      <div className="grain-overlay absolute inset-0 pointer-events-none" />
+    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[var(--wallpaper)] p-4 text-foreground sm:p-6 lg:p-8">
+      <div className="ambient-glow pointer-events-none absolute inset-0" aria-hidden />
 
-      <div className="w-full max-w-md relative z-10">
+      <div className="relative z-10 w-full max-w-[400px]">
         {children}
       </div>
     </div>

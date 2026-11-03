@@ -16,73 +16,69 @@ export type CategoryCardData = {
 }
 
 /**
- * Card de categoría — Immersive Hero Card.
- * Portada completa con degradado cinematográfico progresivo, sin cortes abruptos a la mitad.
+ * Card de categoría — mosaico de la galería del campus.
+ * Superficie sólida, portada a sangre y pie con metadatos: sin halos ni vidrio,
+ * el hover solo eleva 1px y enciende el coral en el icono y la flecha.
  */
 export function CategoryCard({ data }: { data: CategoryCardData }) {
   const hasCover = Boolean(data.cover_image_url)
-  const chip = 'bg-coral-500/15 text-coral-300 border-coral-500/30'
 
   return (
-    <Link href={`/academy/${data.slug}`} className="group block h-full focus-visible:outline-none">
-      <div className="relative overflow-hidden rounded-[var(--radius)] h-full flex flex-col justify-between min-h-[250px] p-6 md:p-7
-        bg-ink-950 border border-ink-800/80 shadow-[0_4px_24px_rgba(3,7,18,0.7)]
-        transition-all duration-300
-        hover:border-coral-500/50 hover:shadow-[0_12px_40px_rgba(3,7,18,0.85),0_0_24px_rgba(255,98,19,0.14)]
-        hover:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-coral-500">
-        
-        {/* Full-bleed Immersive Cover Background */}
-        {hasCover ? (
-          <div className="absolute inset-0 z-0 overflow-hidden">
-            <Image
-              src={data.cover_image_url!}
-              alt={data.name}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              unoptimized
-              style={getCoverStyle(data.cover_image_url)}
-              className="object-cover opacity-40 transition-all duration-500 group-hover:scale-105 group-hover:opacity-55"
-            />
-            {/* Smooth multi-stage cinematic gradient */}
-            <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/80 to-ink-950/40" />
-            <div className="absolute inset-0 bg-gradient-to-r from-ink-950/85 via-ink-950/40 to-transparent" />
-          </div>
-        ) : (
-          <div className="absolute top-0 right-0 -mr-20 -mt-20 w-52 h-52 bg-coral-500/10 rounded-full blur-3xl pointer-events-none" />
-        )}
+    <Link
+      href={`/academy/${data.slug}`}
+      className="group block h-full rounded-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral-500"
+    >
+      <div className="relative flex h-full min-h-[240px] flex-col justify-between overflow-hidden rounded-[14px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--highlight)] transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-px hover:border-[var(--border-hover)] hover:shadow-[var(--highlight),var(--shadow-pop)]">
 
-        {/* Top: Icon + Resource Count badge */}
-        <div className="relative z-10 flex items-start justify-between gap-3">
-          <div className="p-2.5 rounded-2xl bg-ink-900/90 backdrop-blur-md border border-ink-700/60 shadow-lg group-hover:border-coral-500/40 group-hover:scale-105 transition-all duration-300 shrink-0">
+        {/* Portada */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          {hasCover ? (
+            <>
+              <Image
+                src={data.cover_image_url!}
+                alt={data.name}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                unoptimized
+                style={getCoverStyle(data.cover_image_url)}
+                className="object-cover opacity-45 saturate-[0.85] transition-[transform,opacity] duration-300 group-hover:scale-[1.02] group-hover:opacity-60"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)] via-[var(--surface)]/85 to-transparent" />
+            </>
+          ) : (
+            <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_85%_0%,rgba(255,98,19,0.10),transparent_60%)]" />
+          )}
+        </div>
+
+        {/* Cabecera: icono + cantidad */}
+        <div className="relative z-10 flex items-start justify-between gap-3 p-4">
+          <div className="flex size-11 shrink-0 items-center justify-center rounded-[10px] border border-white/10 bg-[var(--surface-elevated)]/90 shadow-[var(--highlight)] transition-transform duration-150 group-hover:scale-[1.03]">
             <SmartIcon
               iconUrl={data.icon_url}
               lucideName={data.icon ?? 'cpu'}
               label={data.name}
-              className="w-9 h-9"
+              className="size-6"
             />
           </div>
 
-          <span className={`text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full border backdrop-blur-md bg-ink-950/80 shadow-md ${chip}`}>
+          <span className="rounded-full border border-white/10 bg-black/45 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wide text-ink-200">
             {data.count}
           </span>
         </div>
 
-        {/* Bottom: Title, Description & Action link */}
-        <div className="relative z-10 pt-6 space-y-3">
-          <div>
-            <h3 className="font-display text-xl md:text-2xl font-bold text-ink-50 group-hover:text-coral-400 transition-colors tracking-tight line-clamp-1">
-              {data.name}
-            </h3>
-            <p className="text-xs text-ink-300/90 leading-relaxed line-clamp-2 mt-1.5 font-medium">
-              {data.description}
-            </p>
-          </div>
+        {/* Pie: nombre, descripción y entrada */}
+        <div className="relative z-10 space-y-2 p-4 pt-8">
+          <h3 className="font-display text-[17px] font-semibold leading-tight tracking-[-0.02em] text-ink-50">
+            {data.name}
+          </h3>
+          <p className="line-clamp-2 text-[12px] font-medium leading-relaxed text-ink-300">
+            {data.description}
+          </p>
 
-          {/* Footer Action */}
-          <div className="pt-3.5 border-t border-ink-800/70 flex items-center justify-between">
-            <span className="text-[11px] font-bold text-ink-300 group-hover:text-coral-300 transition-colors inline-flex items-center gap-1.5">
+          <div className="flex items-center justify-between border-t border-white/[0.06] pt-3">
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-ink-300 transition-colors group-hover:text-ink-100">
               <span>Entrar</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-coral-400" />
+              <ArrowRight className="size-3.5 text-coral-400 transition-transform duration-150 group-hover:translate-x-0.5" strokeWidth={2.2} />
             </span>
           </div>
         </div>

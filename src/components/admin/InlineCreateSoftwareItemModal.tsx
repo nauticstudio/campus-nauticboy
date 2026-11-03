@@ -36,12 +36,12 @@ export function InlineCreateSoftwareItemModal({ productId }: { productId: string
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ink-900 text-coral-400 font-bold text-xs hover:bg-ink-800 transition-all border border-ink-800 shadow-sm">
+      <DialogTrigger className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-elevated)] text-coral-400 font-bold text-xs hover:bg-ink-800 transition-all border border-white/10 shadow-sm">
         <Plus className="w-3.5 h-3.5" />
         Añadir Archivo
       </DialogTrigger>
       
-      <DialogContent className="sm:max-w-[550px] bg-ink-950 text-ink-100 rounded-[var(--radius)] p-6 border border-ink-800 shadow-2xl">
+      <DialogContent className="sm:max-w-[550px] bg-[var(--surface)] text-ink-100 rounded-[var(--radius)] p-6 border border-white/10 shadow-2xl">
         <form onSubmit={handleCreateItem}>
           <input type="hidden" name="product_id" value={productId} />
 
@@ -61,7 +61,7 @@ export function InlineCreateSoftwareItemModal({ productId }: { productId: string
                   value={itemType} 
                   onChange={(e) => setItemType(e.target.value)}
                   required 
-                  className="w-full rounded-xl border border-ink-800 p-2.5 text-xs font-semibold bg-ink-900 text-ink-100 mt-1 focus:outline-none focus:border-coral-500"
+                  className="w-full rounded-[10px] border border-white/10 p-2.5 text-xs font-semibold bg-[var(--surface-elevated)] text-ink-100 mt-1 focus:outline-none focus:border-coral-500"
                 >
                   <option value="expansion">Expansión / Banco</option>
                   <option value="plugin_device">Plugin / Dispositivo Max (.amxd, VST)</option>
@@ -73,7 +73,7 @@ export function InlineCreateSoftwareItemModal({ productId }: { productId: string
 
               <div>
                 <label className="text-[10px] font-bold text-ink-300 uppercase">Título del Archivo</label>
-                <Input name="title" required className="rounded-xl mt-1 bg-ink-900 border-ink-800 text-ink-100" placeholder="Ej. Instalador v1.2" />
+                <Input name="title" required className="rounded-[10px] mt-1 bg-[var(--surface-elevated)] border-white/10 text-ink-100" placeholder="Ej. Instalador v1.2" />
               </div>
             </div>
 
@@ -81,23 +81,23 @@ export function InlineCreateSoftwareItemModal({ productId }: { productId: string
               <label className="text-[10px] font-bold text-coral-400 uppercase flex items-center gap-1">
                 <LinkIcon className="w-3 h-3" /> Link de Google Drive
               </label>
-              <Input name="download_url" required className="rounded-xl mt-1 font-mono text-xs bg-ink-900 border-ink-800 text-ink-100" placeholder="https://drive.google.com/..." />
+              <Input name="download_url" required className="rounded-[10px] mt-1 font-mono text-xs bg-[var(--surface-elevated)] border-white/10 text-ink-100" placeholder="https://drive.google.com/..." />
             </div>
 
             <div className={`grid ${itemType.startsWith('installer') ? 'grid-cols-1' : 'grid-cols-3'} gap-3`}>
               <div>
                 <label className="text-[10px] font-bold text-ink-300 uppercase">Tamaño</label>
-                <Input name="file_size" className="rounded-xl mt-1 bg-ink-900 border-ink-800 text-ink-100" placeholder="Ej. 1.5 GB" />
+                <Input name="file_size" className="rounded-[10px] mt-1 bg-[var(--surface-elevated)] border-white/10 text-ink-100" placeholder="Ej. 1.5 GB" />
               </div>
               {!itemType.startsWith('installer') && (
                 <>
                   <div>
                     <label className="text-[10px] font-bold text-ink-300 uppercase">Presets (#)</label>
-                    <Input name="preset_count" type="number" className="rounded-xl mt-1 bg-ink-900 border-ink-800 text-ink-100" />
+                    <Input name="preset_count" type="number" className="rounded-[10px] mt-1 bg-[var(--surface-elevated)] border-white/10 text-ink-100" />
                   </div>
                   <div>
                     <label className="text-[10px] font-bold text-ink-300 uppercase">Tag / Género</label>
-                    <Input name="genre_tag" className="rounded-xl mt-1 bg-ink-900 border-ink-800 text-ink-100" placeholder="Ej. EDM" />
+                    <Input name="genre_tag" className="rounded-[10px] mt-1 bg-[var(--surface-elevated)] border-white/10 text-ink-100" placeholder="Ej. EDM" />
                   </div>
                 </>
               )}
@@ -106,18 +106,18 @@ export function InlineCreateSoftwareItemModal({ productId }: { productId: string
             {!itemType.startsWith('installer') && (
               <div>
                 <label className="text-[10px] font-bold text-ink-300 uppercase">Portada Imagen</label>
-                <Input name="cover_image_url" className="rounded-xl mt-1 bg-ink-900 border-ink-800 text-ink-100" />
+                <Input name="cover_image_url" className="rounded-[10px] mt-1 bg-[var(--surface-elevated)] border-white/10 text-ink-100" />
               </div>
             )}
 
             <div>
               <label className="text-[10px] font-bold text-ink-300 uppercase">Descripción</label>
-              <Input name="description" className="rounded-xl mt-1 bg-ink-900 border-ink-800 text-ink-100" />
+              <Input name="description" className="rounded-[10px] mt-1 bg-[var(--surface-elevated)] border-white/10 text-ink-100" />
             </div>
           </div>
 
           <DialogFooter className="mt-6">
-            <Button type="submit" disabled={loading} className="w-full bg-coral-500 hover:bg-coral-600 text-white font-bold rounded-xl h-11">
+            <Button type="submit" disabled={loading} className="w-full bg-coral-500 hover:bg-coral-600 text-primary-foreground font-bold rounded-[10px] h-11">
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Guardar Archivo'}
             </Button>
           </DialogFooter>

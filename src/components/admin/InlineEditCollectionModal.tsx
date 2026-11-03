@@ -72,7 +72,7 @@ export function InlineEditCollectionModal({
 
       <DialogContent 
         onClick={(e) => e.stopPropagation()}
-        className="sm:max-w-[480px] bg-ink-950 text-ink-100 rounded-[var(--radius)] p-6 border border-ink-800 shadow-2xl"
+        className="sm:max-w-[480px] bg-[var(--surface)] text-ink-100 rounded-[var(--radius)] p-6 border border-white/10 shadow-2xl"
       >
         <form onSubmit={handleUpdate}>
           <DialogHeader className="space-y-2 mb-4">
@@ -94,7 +94,7 @@ export function InlineEditCollectionModal({
                 name="name"
                 defaultValue={collection.name}
                 required
-                className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-coral-500 text-sm font-semibold"
+                className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-coral-500 text-sm font-semibold"
               />
             </div>
 
@@ -103,7 +103,7 @@ export function InlineEditCollectionModal({
                 <ImageIcon className="w-3.5 h-3.5 text-coral-400" /> Logo o Portada (URL)
               </label>
               <div className="flex items-center gap-2 mt-1">
-                <div className="w-10 h-10 rounded-xl bg-ink-950 border border-ink-800 flex items-center justify-center overflow-hidden shrink-0 relative">
+                <div className="w-10 h-10 rounded-[10px] bg-[var(--surface)] border border-white/10 flex items-center justify-center overflow-hidden shrink-0 relative">
                   {thumbnailUrl && !imgError ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -123,7 +123,7 @@ export function InlineEditCollectionModal({
                     setThumbnailUrl(e.target.value)
                     setImgError(false)
                   }}
-                  className="rounded-xl bg-ink-950 border-ink-800 text-ink-100 focus:border-coral-500 font-mono text-xs"
+                  className="rounded-[10px] bg-[var(--surface)] border-white/10 text-ink-100 focus:border-coral-500 font-mono text-xs"
                   placeholder="https://iili.io/..."
                 />
               </div>
@@ -134,7 +134,7 @@ export function InlineEditCollectionModal({
               <textarea
                 name="description"
                 defaultValue={collection.description || ''}
-                className="w-full rounded-xl border border-ink-800 bg-ink-950 text-xs p-2.5 text-ink-100 min-h-[60px] mt-1 focus:outline-none focus:border-coral-500"
+                className="w-full rounded-[10px] border border-white/10 bg-[var(--surface)] text-xs p-2.5 text-ink-100 min-h-[60px] mt-1 focus:outline-none focus:border-coral-500"
               />
             </div>
           </div>
@@ -145,7 +145,7 @@ export function InlineEditCollectionModal({
               variant="ghost"
               disabled={deleteLoading}
               onClick={handleDelete}
-              className="rounded-xl border border-red-500/30 text-red-400 hover:bg-red-500/10 hover:text-red-300 h-10 text-xs"
+              className="rounded-[10px] border border-red-500/30 text-red-400 hover:bg-red-500/10 hover:text-red-300 h-10 text-xs"
             >
               {deleteLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5 mr-1" />}
               Eliminar
@@ -156,14 +156,14 @@ export function InlineEditCollectionModal({
                 type="button"
                 variant="ghost"
                 onClick={() => setOpen(false)}
-                className="rounded-xl border border-ink-800 hover:bg-ink-900 text-ink-300 h-10 text-xs"
+                className="rounded-[10px] border border-white/10 hover:bg-[var(--surface-elevated)] text-ink-300 h-10 text-xs"
               >
                 Cancelar
               </Button>
               <Button
                 type="submit"
                 disabled={loading}
-                className="bg-coral-500 hover:bg-coral-600 text-white font-bold rounded-xl h-10 px-5 text-xs shadow-lg shadow-coral-500/20"
+                className="bg-coral-500 hover:bg-coral-600 text-primary-foreground font-bold rounded-[10px] h-10 px-5 text-xs shadow-lg shadow-coral-500/20"
               >
                 {loading ? (
                   <>

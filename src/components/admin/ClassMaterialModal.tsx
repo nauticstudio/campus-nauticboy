@@ -219,15 +219,15 @@ export function ClassMaterialModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto custom-scrollbar bg-ink-950 text-ink-100 border border-ink-800 rounded-[var(--radius)] p-6 shadow-2xl">
+      <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto custom-scrollbar bg-[var(--surface)] text-ink-100 border border-white/10 rounded-[var(--radius)] p-6 shadow-2xl">
         <form onSubmit={handleSubmit} className="space-y-6">
           
-          <DialogHeader className="space-y-2 border-b border-ink-800/80 pb-4">
+          <DialogHeader className="space-y-2 border-b border-white/10 pb-4">
             <div className="flex items-center gap-2 text-xs font-bold text-coral-400 uppercase tracking-widest">
               <FolderDown className="w-4 h-4" />
               <span>{isEditing ? 'Editar Material de Clase' : 'Alojar Nuevo Material de Clase'}</span>
             </div>
-            <DialogTitle className="font-display text-2xl font-bold text-ink-50 tracking-quant">
+            <DialogTitle className="font-display text-2xl font-bold text-ink-50 tracking-[-0.03em]">
               {isEditing ? 'Modificar Material' : 'Subir Proyecto / Devolución de Clase'}
             </DialogTitle>
             <DialogDescription className="text-xs text-ink-300">
@@ -236,7 +236,7 @@ export function ClassMaterialModal({
           </DialogHeader>
 
           {errorMsg && (
-            <div className="p-3.5 rounded-xl bg-rose-950/60 border border-rose-800 text-rose-300 text-xs font-semibold">
+            <div className="p-3.5 rounded-[10px] bg-rose-950/60 border border-rose-800 text-rose-300 text-xs font-semibold">
               {errorMsg}
             </div>
           )}
@@ -256,7 +256,7 @@ export function ClassMaterialModal({
                   value={studentId}
                   onChange={(e) => setStudentId(e.target.value)}
                   required
-                  className="w-full bg-ink-900 border border-ink-800 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-ink-100 focus:outline-none focus:border-coral-500"
+                  className="w-full bg-[var(--surface-elevated)] border border-white/10 rounded-[10px] px-3.5 py-2.5 text-xs font-semibold text-ink-100 focus:outline-none focus:border-coral-500"
                 >
                   <option value="" disabled>Selecciona un alumno...</option>
                   {students.map((s) => (
@@ -278,7 +278,7 @@ export function ClassMaterialModal({
                   value={sessionDate}
                   onChange={(e) => setSessionDate(e.target.value)}
                   required
-                  className="bg-ink-900 border-ink-800 text-ink-100 rounded-xl text-xs font-mono"
+                  className="bg-[var(--surface-elevated)] border-white/10 text-ink-100 rounded-[10px] text-xs font-mono"
                 />
               </div>
 
@@ -295,7 +295,7 @@ export function ClassMaterialModal({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 required
-                className="bg-ink-900 border-ink-800 text-ink-100 rounded-xl text-sm font-semibold placeholder:text-ink-500"
+                className="bg-[var(--surface-elevated)] border-white/10 text-ink-100 rounded-[10px] text-sm font-semibold placeholder:text-ink-500"
               />
             </div>
 
@@ -309,7 +309,7 @@ export function ClassMaterialModal({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={3}
-                className="bg-ink-900 border-ink-800 text-ink-100 rounded-xl text-xs leading-relaxed placeholder:text-ink-500 resize-none"
+                className="bg-[var(--surface-elevated)] border-white/10 text-ink-100 rounded-[10px] text-xs leading-relaxed placeholder:text-ink-500 resize-none"
               />
             </div>
 
@@ -325,7 +325,7 @@ export function ClassMaterialModal({
                   onClick={addFileRow}
                   variant="outline"
                   size="sm"
-                  className="h-8 gap-1.5 rounded-lg border-ink-700 bg-ink-900 text-coral-400 hover:bg-ink-800 text-xs font-semibold"
+                  className="h-8 gap-1.5 rounded-lg border-white/10 bg-[var(--surface-elevated)] text-coral-400 hover:bg-ink-800 text-xs font-semibold"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Añadir otro archivo</span>
@@ -337,9 +337,9 @@ export function ClassMaterialModal({
                 {files.map((file, idx) => (
                   <div
                     key={file.id}
-                    className="p-4 rounded-xl bg-ink-900/80 border border-ink-800 space-y-3 relative group"
+                    className="p-4 rounded-[10px] bg-[var(--surface-elevated)] border border-white/10 space-y-3 relative group"
                   >
-                    <div className="flex items-center justify-between gap-2 border-b border-ink-800/60 pb-2">
+                    <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
                       <span className="text-xs font-bold text-ink-300 flex items-center gap-1.5">
                         <FileCode2 className="w-3.5 h-3.5 text-coral-400" />
                         <span>Archivo #{idx + 1}</span>
@@ -368,7 +368,7 @@ export function ClassMaterialModal({
                           value={file.title}
                           onChange={(e) => updateFileField(file.id, 'title', e.target.value)}
                           required
-                          className="bg-ink-950 border-ink-800 text-xs text-ink-100 rounded-lg h-9"
+                          className="bg-[var(--surface)] border-white/10 text-xs text-ink-100 rounded-lg h-9"
                         />
                       </div>
 
@@ -381,7 +381,7 @@ export function ClassMaterialModal({
                           placeholder="Ej: Proyecto ALS, Stems ZIP..."
                           value={file.file_type || ''}
                           onChange={(e) => updateFileField(file.id, 'file_type', e.target.value)}
-                          className="bg-ink-950 border-ink-800 text-xs text-ink-100 rounded-lg h-9"
+                          className="bg-[var(--surface)] border-white/10 text-xs text-ink-100 rounded-lg h-9"
                         />
                         <datalist id={`common_types_${file.id}`}>
                           {COMMON_FILE_TYPES.map((t) => (
@@ -403,7 +403,7 @@ export function ClassMaterialModal({
                           value={file.url}
                           onChange={(e) => updateFileField(file.id, 'url', e.target.value)}
                           required
-                          className="bg-ink-950 border-ink-800 text-xs text-ink-100 font-mono rounded-lg h-9"
+                          className="bg-[var(--surface)] border-white/10 text-xs text-ink-100 font-mono rounded-lg h-9"
                         />
                       </div>
 
@@ -415,7 +415,7 @@ export function ClassMaterialModal({
                           placeholder="Ej: 450 MB"
                           value={file.file_size || ''}
                           onChange={(e) => updateFileField(file.id, 'file_size', e.target.value)}
-                          className="bg-ink-950 border-ink-800 text-xs text-ink-100 rounded-lg h-9"
+                          className="bg-[var(--surface)] border-white/10 text-xs text-ink-100 rounded-lg h-9"
                         />
                       </div>
                     </div>
@@ -425,7 +425,7 @@ export function ClassMaterialModal({
             </div>
 
             {/* Publication switch */}
-            <div className="pt-2 flex items-center justify-between p-3.5 rounded-xl bg-ink-900/60 border border-ink-800">
+            <div className="pt-2 flex items-center justify-between p-3.5 rounded-[10px] bg-[var(--surface-elevated)] border border-white/10">
               <div>
                 <span className="text-xs font-bold text-ink-100 block">Visibilidad para el alumno</span>
                 <span className="text-[11px] text-ink-400">
@@ -448,19 +448,19 @@ export function ClassMaterialModal({
 
           </div>
 
-          <DialogFooter className="border-t border-ink-800/80 pt-4 gap-2">
+          <DialogFooter className="border-t border-white/10 pt-4 gap-2">
             <Button
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
-              className="rounded-xl border-ink-800 text-ink-300 hover:bg-ink-900"
+              className="rounded-[10px] border-white/10 text-ink-300 hover:bg-[var(--surface-elevated)]"
             >
               Cancelar
             </Button>
             <Button
               type="submit"
               disabled={loading}
-              className="bg-coral-500 hover:bg-coral-600 text-white font-bold rounded-xl px-6"
+              className="bg-coral-500 hover:bg-coral-600 text-primary-foreground font-bold rounded-[10px] px-6"
             >
               {loading ? (
                 <>

@@ -176,7 +176,7 @@ export function CategoryResourcesClient({
         {collectionMeta ? (
           <Link
             href={`/academy/${slug}`}
-            className="inline-flex items-center gap-2 text-xs font-bold text-ink-400 hover:text-coral-400 transition-colors group"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-ink-400 hover:text-coral-400 transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             <span>Volver a {categoryMeta?.name || 'la categoría'}</span>
@@ -184,7 +184,7 @@ export function CategoryResourcesClient({
         ) : (
           <Link
             href="/academy"
-            className="inline-flex items-center gap-2 text-xs font-bold text-ink-400 hover:text-coral-400 transition-colors group"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-ink-400 hover:text-coral-400 transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             <span>Volver a la Academia</span>
@@ -195,13 +195,13 @@ export function CategoryResourcesClient({
       {/* Header Banner — con portada si existe */}
       {collectionMeta ? (
         /* BANNER DE VISTA DE COLECCIÓN */
-        <div className="relative overflow-hidden rounded-[var(--radius)] bg-ink-950 border border-ink-700/40 shadow-[var(--shadow-hero)]">
-          <div className="absolute top-0 right-0 -mr-24 -mt-24 w-72 h-72 bg-coral-500/10 blur-[80px] rounded-full pointer-events-none" />
+        <div className="relative overflow-hidden rounded-[var(--radius)] bg-[var(--surface)] border border-[var(--border)] shadow-[var(--highlight),var(--shadow-pop)]">
+          
 
           <div className="relative z-10 p-7 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="flex items-center gap-5">
               {collectionMeta.thumbnail_url && (
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-ink-900 border border-ink-800 p-2 shadow-inner flex items-center justify-center shrink-0">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[12px] bg-[var(--surface-elevated)] border border-white/10 p-2 shadow-[var(--highlight)] flex items-center justify-center shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={collectionMeta.thumbnail_url}
@@ -211,15 +211,15 @@ export function CategoryResourcesClient({
                 </div>
               )}
               <div className="space-y-1.5">
-                <span className="text-[11px] font-bold text-coral-300 uppercase tracking-widest flex items-center gap-1.5">
+                <span className="text-[11px] font-semibold text-coral-300 uppercase tracking-widest flex items-center gap-1.5">
                   <Folder className="w-3.5 h-3.5" /> Colección de {categoryMeta?.name || 'Recursos'}
                 </span>
                 <div className="flex items-center gap-3">
-                  <h1 className="font-display text-3xl md:text-4xl font-semibold text-ink-50 tracking-quant">
+                  <h1 className="font-display text-[32px] md:text-[40px] font-semibold text-ink-50 tracking-quant">
                     {collectionMeta.name}
                   </h1>
                   {isAdmin && (
-                    <div className="bg-ink-950/50 backdrop-blur rounded-xl border border-ink-800/50">
+                    <div className="bg-[var(--surface-elevated)] backdrop-blur rounded-[10px] border border-white/[0.08]">
                       <InlineEditCollectionModal
                         collection={collectionMeta}
                         categorySlug={slug}
@@ -250,7 +250,7 @@ export function CategoryResourcesClient({
                   value={searchTerm}
                   onChange={e => setSearchTerm(e.target.value)}
                   placeholder="Filtrar en esta colección..."
-                  className="w-full bg-ink-900/60 backdrop-blur border border-ink-700/50 rounded-xl pl-10 pr-4 py-2 text-xs font-semibold text-ink-50 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-coral-500/30 focus:border-coral-500/50 transition-all"
+                  className="w-full bg-[var(--surface-elevated)] backdrop-blur border border-white/10 rounded-[10px] pl-10 pr-4 py-2 text-xs font-semibold text-ink-50 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-coral-500/30 focus:border-coral-500/50 transition-all"
                 />
               </div>
             </div>
@@ -258,7 +258,7 @@ export function CategoryResourcesClient({
         </div>
       ) : categoryMeta ? (
         /* BANNER DE VISTA DE CATEGORÍA */
-        <div className="relative overflow-hidden rounded-[var(--radius)] bg-ink-950 border border-ink-700/40 shadow-[var(--shadow-hero)]">
+        <div className="relative overflow-hidden rounded-[var(--radius)] bg-[var(--surface)] border border-[var(--border)] shadow-[var(--highlight),var(--shadow-pop)]">
           {categoryMeta.cover_image_url ? (
             <>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -270,21 +270,19 @@ export function CategoryResourcesClient({
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/55 to-ink-950/25" />
             </>
-          ) : (
-            <div className="absolute top-0 right-0 -mr-24 -mt-24 w-72 h-72 bg-ink-500/10 blur-[80px] rounded-full pointer-events-none" />
-          )}
+          ) : null}
 
           <div className="relative z-10 p-7 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="space-y-2">
-              <span className="text-[11px] font-bold text-coral-300 uppercase tracking-widest flex items-center gap-1.5">
+              <span className="text-[11px] font-semibold text-coral-300 uppercase tracking-widest flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5" /> {softwareSlot ? 'Colección Principal' : 'Colección de Recursos'}
               </span>
               <div className="flex items-center gap-3">
-                <h1 className="font-display text-3xl md:text-4xl font-semibold text-ink-50 tracking-quant capitalize">
+                <h1 className="font-display text-[32px] md:text-[40px] font-semibold text-ink-50 tracking-quant capitalize">
                   {categoryMeta.name}
                 </h1>
                 {isAdmin && (
-                  <div className="bg-ink-950/50 backdrop-blur rounded-xl border border-ink-800/50">
+                  <div className="bg-[var(--surface-elevated)] backdrop-blur rounded-[10px] border border-white/[0.08]">
                     <CategoryEditButton category={categoryMeta} />
                   </div>
                 )}
@@ -321,19 +319,19 @@ export function CategoryResourcesClient({
                   value={searchTerm}
                   onChange={e => setSearchTerm(e.target.value)}
                   placeholder="Filtrar recursos..."
-                  className="w-full bg-ink-900/60 backdrop-blur border border-ink-700/50 rounded-xl pl-10 pr-4 py-2 text-xs font-semibold text-ink-50 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-coral-500/30 focus:border-coral-500/50 transition-all"
+                  className="w-full bg-[var(--surface-elevated)] backdrop-blur border border-white/10 rounded-[10px] pl-10 pr-4 py-2 text-xs font-semibold text-ink-50 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-coral-500/30 focus:border-coral-500/50 transition-all"
                 />
               </div>
             </div>
           </div>
         </div>
       ) : (
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-ink-700/40">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[var(--border)]">
           <div>
-            <span className="text-xs font-bold text-primary uppercase tracking-widest flex items-center gap-1.5 mb-1">
+            <span className="text-xs font-semibold text-primary uppercase tracking-widest flex items-center gap-1.5 mb-1">
               <Layers className="w-3.5 h-3.5" /> Colección de Recursos
             </span>
-            <h1 className="font-display text-3xl md:text-4xl font-semibold text-ink-50 tracking-quant capitalize">
+            <h1 className="font-display text-[32px] md:text-[40px] font-semibold text-ink-50 tracking-quant capitalize">
               Recursos En {slug}
             </h1>
           </div>
@@ -345,7 +343,7 @@ export function CategoryResourcesClient({
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
                 placeholder="Filtrar recursos..."
-                className="w-full bg-ink-900/60 border border-ink-700/50 rounded-xl pl-10 pr-4 py-2.5 text-xs font-semibold text-ink-50 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-coral-500/30 transition-all"
+                className="w-full bg-[var(--surface-elevated)] border border-white/10 rounded-[10px] pl-10 pr-4 py-2.5 text-xs font-semibold text-ink-50 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-coral-500/30 transition-all"
               />
             </div>
           </div>
@@ -358,10 +356,10 @@ export function CategoryResourcesClient({
           <button
             type="button"
             onClick={() => setSelectedPlatform('all')}
-            className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
               selectedPlatform === 'all'
-                ? 'bg-coral-500 text-white shadow-md shadow-coral-500/20'
-                : 'bg-ink-950/70 border border-ink-800 text-ink-300 hover:text-white hover:bg-ink-900'
+                ? 'bg-coral-500 text-primary-foreground shadow-md shadow-coral-500/20'
+                : 'bg-[var(--surface)] border border-white/10 text-ink-300 hover:text-white hover:bg-[var(--surface-elevated)]'
             }`}
           >
             Todos
@@ -369,10 +367,10 @@ export function CategoryResourcesClient({
           <button
             type="button"
             onClick={() => setSelectedPlatform('macos')}
-            className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
               selectedPlatform === 'macos'
-                ? 'bg-coral-500 text-white shadow-md shadow-coral-500/20'
-                : 'bg-ink-950/70 border border-ink-800 text-ink-300 hover:text-white hover:bg-ink-900'
+                ? 'bg-coral-500 text-primary-foreground shadow-md shadow-coral-500/20'
+                : 'bg-[var(--surface)] border border-white/10 text-ink-300 hover:text-white hover:bg-[var(--surface-elevated)]'
             }`}
           >
             <AppleLogo className="w-3.5 h-3.5" />
@@ -381,10 +379,10 @@ export function CategoryResourcesClient({
           <button
             type="button"
             onClick={() => setSelectedPlatform('windows')}
-            className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
               selectedPlatform === 'windows'
-                ? 'bg-coral-500 text-white shadow-md shadow-coral-500/20'
-                : 'bg-ink-950/70 border border-ink-800 text-ink-300 hover:text-white hover:bg-ink-900'
+                ? 'bg-coral-500 text-primary-foreground shadow-md shadow-coral-500/20'
+                : 'bg-[var(--surface)] border border-white/10 text-ink-300 hover:text-white hover:bg-[var(--surface-elevated)]'
             }`}
           >
             <WindowsLogo className="w-3.5 h-3.5" />
@@ -400,9 +398,9 @@ export function CategoryResourcesClient({
       {/* SECCIÓN 1: COLECCIONES / CARPETAS (Solo en vista de categoría, si existen y no hay búsqueda activa) */}
       {hasCollectionsInCat && !searchTerm && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2 border-b border-ink-800/80 pb-2.5">
+          <div className="flex items-center gap-2 border-b border-white/10 pb-2.5">
             <Folder className="w-4 h-4 text-coral-400" />
-            <h2 className="text-xs font-bold uppercase tracking-wider text-ink-200">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-200">
               Colecciones y Marcas
             </h2>
           </div>
@@ -431,7 +429,7 @@ export function CategoryResourcesClient({
           return (
             !softwareSlot && (
               <div className="glass-card rounded-[var(--radius)] p-12 text-center space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-coral-500/15 text-coral-400 flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 rounded-[12px] bg-coral-500/15 text-coral-400 flex items-center justify-center mx-auto">
                   <Package className="w-6 h-6" />
                 </div>
                 <h3 className="font-display text-lg font-semibold text-ink-50">
@@ -464,9 +462,9 @@ export function CategoryResourcesClient({
         return (
           <div className="space-y-4">
             {hasCollectionsInCat && !searchTerm && (
-              <div className="flex items-center gap-2 border-b border-ink-800/80 pb-2.5 pt-2">
+              <div className="flex items-center gap-2 border-b border-white/10 pb-2.5 pt-2">
                 <Layers className="w-4 h-4 text-coral-400" />
-                <h2 className="text-xs font-bold uppercase tracking-wider text-ink-200">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-200">
                   Otros Recursos Sueltos
                 </h2>
               </div>
@@ -489,23 +487,23 @@ export function CategoryResourcesClient({
                 return (
                   <div
                     key={group.groupKey}
-                    className={`glass-card glass-card-hover rounded-[var(--radius)] min-h-[340px] overflow-hidden flex flex-col justify-between p-5 relative group border border-ink-800/80 bg-ink-950/75 hover:bg-ink-900/90 hover:border-coral-500/40 transition-all ${
+                    className={`glass-card glass-card-hover rounded-[var(--radius)] min-h-[340px] overflow-hidden flex flex-col justify-between p-5 relative group border border-white/10 bg-[var(--surface)] hover:bg-[var(--surface-elevated)] hover:border-coral-500/40 transition-all ${
                       !group.is_published ? 'opacity-70 grayscale-[30%]' : ''
                     }`}
                   >
                     {/* Top Row: Software Tag, Version Badge & Admin Edit */}
                     <div className="flex items-center justify-between gap-2 z-10">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-coral-500/15 text-coral-300 border border-coral-500/30">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-coral-500/15 text-coral-300 border border-coral-500/30">
                           {group.software || 'General'}
                         </span>
                         {badgeInfo.label && (
                           badgeInfo.isVolume ? (
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-black tracking-wider bg-coral-500 text-white border border-coral-400/80 shadow-sm">
+                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-black tracking-wider bg-coral-500 text-primary-foreground border border-coral-400/80 shadow-sm">
                               {badgeInfo.label}
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-ink-900/90 text-ink-300 border border-ink-800 shadow-sm">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-[var(--surface-elevated)] text-ink-300 border border-white/10 shadow-sm">
                               {badgeInfo.label}
                             </span>
                           )
@@ -513,7 +511,7 @@ export function CategoryResourcesClient({
                       </div>
 
                       {isAdmin && (
-                        <div className="bg-ink-900/80 backdrop-blur rounded-xl border border-ink-800 shrink-0">
+                        <div className="bg-[var(--surface-elevated)] backdrop-blur rounded-[10px] border border-white/10 shrink-0">
                           <InlineEditResourceModal
                             group={group}
                             categorySlug={categoryMeta?.slug || slug}
@@ -525,7 +523,7 @@ export function CategoryResourcesClient({
 
                     {/* Center: Square Icon & Title & Description */}
                     <div className="flex flex-col items-center justify-center text-center my-auto py-2">
-                      <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl bg-ink-900/90 border border-ink-800/80 p-2 shadow-inner flex items-center justify-center group-hover:scale-105 transition-transform duration-300 relative overflow-hidden">
+                      <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-[12px] bg-[var(--surface-elevated)] border border-white/10 p-2 shadow-[var(--highlight)] flex items-center justify-center group-hover:scale-105 transition-transform duration-300 relative overflow-hidden">
                         {group.thumbnail_url ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
@@ -540,7 +538,7 @@ export function CategoryResourcesClient({
 
                       <h3
                         title={group.title}
-                        className="font-bold text-base text-ink-50 group-hover:text-coral-400 transition-colors tracking-tight font-display text-center line-clamp-2 w-full mt-2.5 min-h-[2.75rem] flex items-center justify-center leading-snug px-1"
+                        className="font-semibold text-base text-ink-50 group-hover:text-coral-400 transition-colors tracking-tight font-display text-center line-clamp-2 w-full mt-2.5 min-h-[2.75rem] flex items-center justify-center leading-snug px-1"
                       >
                         {group.title}
                       </h3>
@@ -550,14 +548,14 @@ export function CategoryResourcesClient({
                     </div>
 
                     {/* Bottom Row: Interactive Download Buttons with Hover Size Swap */}
-                    <div className="pt-3 border-t border-ink-800/70 z-10 w-full">
+                    <div className="pt-3 border-t border-white/10/70 z-10 w-full">
                       {hasBoth ? (
                         <div className="grid grid-cols-2 gap-2.5 w-full">
                           {/* Mac Button */}
                           <a
                             href={`/api/download/${macItem!.id}`}
                             download={macItem!.file_name}
-                            className="group/btn relative inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-xs border border-white/20 transition-all active:scale-95 group/mac shadow-sm text-center cursor-pointer whitespace-nowrap overflow-hidden"
+                            className="group/btn relative inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-[10px] bg-white/5 hover:bg-white/10 text-white font-semibold text-xs border border-white/20 transition-all active:scale-95 group/mac shadow-sm text-center cursor-pointer whitespace-nowrap overflow-hidden"
                             title={`Descargar macOS (${formatFileSize(macItem!.file_size) || 'macOS'})`}
                           >
                             <AppleLogo className="text-sm text-white shrink-0" />
@@ -575,7 +573,7 @@ export function CategoryResourcesClient({
                           <a
                             href={`/api/download/${winItem!.id}`}
                             download={winItem!.file_name}
-                            className="group/btn relative inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#0078D4]/10 hover:bg-[#0078D4]/25 text-sky-200 font-bold text-xs border border-[#0078D4]/40 transition-all active:scale-95 group/win shadow-[0_0_12px_rgba(0,120,212,0.15)] text-center cursor-pointer whitespace-nowrap overflow-hidden"
+                            className="group/btn relative inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-[10px] bg-[#0078D4]/10 hover:bg-[#0078D4]/25 text-sky-200 font-semibold text-xs border border-[#0078D4]/40 transition-all active:scale-95 group/win text-center cursor-pointer whitespace-nowrap overflow-hidden"
                             title={`Descargar Windows (${formatFileSize(winItem!.file_size) || 'Windows'})`}
                           >
                             <span className="inline-flex items-center justify-center bg-[#0078D4]/25 text-sky-200 p-0.5 rounded border border-[#0078D4]/40 shrink-0">
@@ -595,7 +593,7 @@ export function CategoryResourcesClient({
                         <a
                           href={`/api/download/${macItem.id}`}
                           download={macItem.file_name}
-                          className="group/btn relative inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-xs border border-white/20 transition-all active:scale-95 shadow-sm w-full cursor-pointer whitespace-nowrap overflow-hidden"
+                          className="group/btn relative inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-[10px] bg-white/5 hover:bg-white/10 text-white font-semibold text-xs border border-white/20 transition-all active:scale-95 shadow-sm w-full cursor-pointer whitespace-nowrap overflow-hidden"
                           title={`Descargar macOS (${formatFileSize(macItem.file_size) || 'macOS'})`}
                         >
                           <AppleLogo className="text-sm text-white shrink-0" />
@@ -612,7 +610,7 @@ export function CategoryResourcesClient({
                         <a
                           href={`/api/download/${winItem.id}`}
                           download={winItem.file_name}
-                          className="group/btn relative inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#0078D4]/10 hover:bg-[#0078D4]/25 text-sky-200 font-bold text-xs border border-[#0078D4]/40 transition-all active:scale-95 shadow-[0_0_12px_rgba(0,120,212,0.15)] w-full cursor-pointer whitespace-nowrap overflow-hidden"
+                          className="group/btn relative inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-[10px] bg-[#0078D4]/10 hover:bg-[#0078D4]/25 text-sky-200 font-semibold text-xs border border-[#0078D4]/40 transition-all active:scale-95 w-full cursor-pointer whitespace-nowrap overflow-hidden"
                           title={`Descargar Windows (${formatFileSize(winItem.file_size) || 'Windows'})`}
                         >
                           <span className="inline-flex items-center justify-center bg-[#0078D4]/25 text-sky-200 p-0.5 rounded border border-[#0078D4]/40 shrink-0">
@@ -631,7 +629,7 @@ export function CategoryResourcesClient({
                         <a
                           href={`/api/download/${uniItem.id}`}
                           download={uniItem.file_name}
-                          className="group/btn relative inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-coral-500/15 hover:bg-coral-500 text-coral-300 hover:text-white font-bold text-xs border border-coral-500/30 hover:border-coral-500 transition-all active:scale-95 shadow-[0_2px_12px_rgba(255,98,19,0.15)] w-full cursor-pointer whitespace-nowrap overflow-hidden text-center"
+                          className="group/btn relative inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-[10px] bg-coral-500/15 hover:bg-coral-400 text-coral-300 hover:text-primary-foreground font-semibold text-xs border border-coral-500/30 hover:border-coral-500 transition-all active:scale-95 w-full cursor-pointer whitespace-nowrap overflow-hidden text-center"
                           title={`Descargar ${uniItem.title} (${formatFileSize(uniItem.file_size) || 'Descargar'})`}
                         >
                           <Download className="w-3.5 h-3.5 shrink-0" />

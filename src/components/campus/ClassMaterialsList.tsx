@@ -3,14 +3,10 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import {
-  FolderDown,
   Search,
   Plus,
-  Filter,
   PackageOpen,
-  Sparkles,
   Users,
-  Calendar
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ClassMaterialCard } from './ClassMaterialCard'
@@ -102,23 +98,17 @@ export function ClassMaterialsList({
   })
 
   return (
-    <div className="p-6 md:p-10 lg:p-12 space-y-10 max-w-6xl mx-auto mb-20">
+    <div className="mx-auto mb-20 max-w-6xl space-y-8 p-6 md:p-10 lg:p-12">
       
       {/* Hero Banner */}
       <Reveal>
-        <div className="relative overflow-hidden rounded-[var(--radius)] bg-ink-950 border border-[var(--border)] shadow-[var(--shadow-hero)] p-8 md:p-12 ambient-glow">
-          <div className="absolute top-0 right-0 -mr-28 -mt-28 w-96 h-96 bg-coral-500/10 rounded-full blur-[100px] pointer-events-none" />
-
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-4 max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-coral-500/10 border border-coral-500/30 px-3.5 py-1.5 text-xs font-bold text-coral-300">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>{showAdminUI ? 'Panel de Administración' : 'Sesiones y Devoluciones'}</span>
-              </div>
-              <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-semibold tracking-editorial leading-[1.05] text-ink-50">
+        <div className="relative overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-8 shadow-[var(--highlight),var(--shadow-pop)] md:p-11">
+          <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl space-y-3">
+              <h1 className="font-display text-[32px] font-semibold leading-[1.05] tracking-[-0.03em] text-ink-50 md:text-[40px]">
                 Material de Clase
               </h1>
-              <p className="text-ink-300 text-sm md:text-base leading-relaxed">
+              <p className="text-[14px] font-medium leading-relaxed text-ink-300 md:text-[15px]">
                 {showAdminUI
                   ? 'Gestiona y aloja proyectos, revisiones y stems para cada alumno tras cada sesión de producción.'
                   : 'Descarga los proyectos, revisiones, stems y recursos trabajados en tus clases particulares para continuar produciendo.'}
@@ -130,9 +120,9 @@ export function ClassMaterialsList({
               <div className="shrink-0">
                 <Button
                   onClick={handleOpenCreateModal}
-                  className="h-12 px-6 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm shadow-xl shadow-coral-500/20 active:scale-95 transition-all gap-2"
+                  className="gap-2"
                 >
-                  <Plus className="w-5 h-5" />
+                  <Plus className="size-4" strokeWidth={2.2} />
                   <span>Alojar Nuevo Material</span>
                 </Button>
               </div>
@@ -142,28 +132,28 @@ export function ClassMaterialsList({
       </Reveal>
 
       {/* Filter / Search Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-ink-950/80 border border-ink-800/80">
+      <div className="flex flex-col justify-between gap-3 rounded-[14px] border border-[var(--border)] bg-[var(--surface)] p-3 sm:flex-row sm:items-center">
         
         {/* Search */}
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-ink-400" strokeWidth={2} />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar por proyecto, nota o archivo..."
-            className="w-full bg-ink-900 border border-ink-800 rounded-xl pl-10 pr-4 py-2 text-xs font-semibold text-ink-100 placeholder:text-ink-500 focus:outline-none focus:border-coral-500"
+            className="h-9 w-full rounded-[10px] border border-[var(--input)] bg-[var(--surface-input)] pl-9 pr-2 text-[12px] font-medium sm:text-[13px] text-ink-100 outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-ink-400 focus:border-ring focus:ring-3 focus:ring-ring/25"
           />
         </div>
 
         {/* Student Filter (Admin only) */}
         {showAdminUI && students.length > 0 && (
           <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-coral-400 shrink-0" />
+            <Users className="size-3.5 shrink-0 text-ink-400" strokeWidth={2} />
             <select
               value={selectedStudentFilter}
               onChange={(e) => setSelectedStudentFilter(e.target.value)}
-              className="bg-ink-900 border border-ink-800 rounded-xl px-3 py-2 text-xs font-semibold text-ink-200 focus:outline-none focus:border-coral-500"
+              className="h-9 rounded-[10px] border border-[var(--input)] bg-[var(--surface-input)] px-2.5 text-[13px] font-medium text-ink-200 outline-none transition-colors duration-150 focus:border-ring focus:ring-3 focus:ring-ring/25"
             >
               <option value="all">Todos los alumnos ({materials.length})</option>
               {students.map((s) => (
@@ -175,7 +165,7 @@ export function ClassMaterialsList({
           </div>
         )}
 
-        <div className="text-xs font-mono font-bold text-ink-400 shrink-0 text-right">
+        <div className="shrink-0 text-right font-mono text-[11px] font-medium text-ink-400 tabular-nums">
           {filteredMaterials.length} {filteredMaterials.length === 1 ? 'entrega' : 'entregas'}
         </div>
       </div>
@@ -183,11 +173,11 @@ export function ClassMaterialsList({
       {/* Materials List */}
       {filteredMaterials.length === 0 ? (
         <NauticCard className="p-12 text-center space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-coral-500/10 border border-coral-500/20 text-coral-400 flex items-center justify-center mx-auto">
+          <div className="mx-auto flex size-12 items-center justify-center rounded-[12px] border border-white/10 bg-white/[0.04] text-coral-400">
             <PackageOpen className="w-7 h-7" />
           </div>
           <div className="space-y-1.5 max-w-md mx-auto">
-            <h3 className="font-display text-lg font-bold text-ink-50">
+            <h3 className="font-display text-[17px] font-semibold tracking-[-0.02em] text-ink-50">
               {searchTerm || selectedStudentFilter !== 'all'
                 ? 'No se encontraron entregas con ese filtro'
                 : 'Aún no hay materiales de clase'}
@@ -203,16 +193,16 @@ export function ClassMaterialsList({
             <div className="pt-2">
               <Button
                 onClick={handleOpenCreateModal}
-                className="bg-coral-500 hover:bg-coral-600 text-white font-bold text-xs rounded-xl"
+                size="sm"
               >
-                <Plus className="w-4 h-4 mr-1.5" />
+                <Plus className="size-3.5 mr-1.5" strokeWidth={2.2} />
                 <span>Alojar Primer Material</span>
               </Button>
             </div>
           )}
         </NauticCard>
       ) : (
-        <StaggerGroup className="space-y-6">
+        <StaggerGroup className="space-y-4">
           {filteredMaterials.map((material) => (
             <StaggerItem key={material.id}>
               <ClassMaterialCard

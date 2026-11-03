@@ -40,7 +40,7 @@ export function InlineCreateManufacturerModal() {
         Añadir Fabricante
       </DialogTrigger>
       
-      <DialogContent className="sm:max-w-[400px] bg-ink-950 text-ink-100 rounded-[var(--radius)] p-6 border border-ink-800 shadow-2xl">
+      <DialogContent className="sm:max-w-[400px] bg-[var(--surface)] text-ink-100 rounded-[var(--radius)] p-6 border border-white/10 shadow-2xl">
         <form onSubmit={handleCreate}>
           <DialogHeader className="space-y-2 mb-4">
             <DialogTitle className="text-xl font-bold font-display text-ink-50">Nuevo Fabricante</DialogTitle>
@@ -52,22 +52,22 @@ export function InlineCreateManufacturerModal() {
           <div className="space-y-4">
             <div>
               <label className="text-[10px] font-bold text-ink-300 uppercase">Nombre</label>
-              <Input name="name" required className="rounded-xl mt-1 bg-ink-900 border-ink-800 text-ink-100" placeholder="Ej. Xfer Records" />
+              <Input name="name" required className="rounded-[10px] mt-1 bg-[var(--surface-elevated)] border-white/10 text-ink-100" placeholder="Ej. Xfer Records" />
             </div>
 
             <div>
               <label className="text-[10px] font-bold text-ink-300 uppercase">Logo URL (Opcional)</label>
-              <Input name="logo_url" className="rounded-xl mt-1 bg-ink-900 border-ink-800 text-ink-100" placeholder="https://..." />
+              <Input name="logo_url" className="rounded-[10px] mt-1 bg-[var(--surface-elevated)] border-white/10 text-ink-100" placeholder="https://..." />
             </div>
 
             <div>
               <label className="text-[10px] font-bold text-ink-300 uppercase">Descripción (Opcional)</label>
-              <textarea name="description" className="w-full rounded-xl border border-ink-800 bg-ink-900 text-xs p-3 text-ink-100 min-h-[70px] mt-1 focus:outline-none focus:border-coral-500" />
+              <textarea name="description" className="w-full rounded-[10px] border border-white/10 bg-[var(--surface-elevated)] text-xs p-3 text-ink-100 min-h-[70px] mt-1 focus:outline-none focus:border-coral-500" />
             </div>
           </div>
 
           <DialogFooter className="mt-6">
-            <Button type="submit" disabled={loading} className="w-full bg-coral-500 hover:bg-coral-600 text-white font-bold rounded-xl h-11">
+            <Button type="submit" disabled={loading} className="w-full bg-coral-500 hover:bg-coral-600 text-primary-foreground font-bold rounded-[10px] h-11">
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Crear Fabricante'}
             </Button>
           </DialogFooter>

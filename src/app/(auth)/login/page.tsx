@@ -47,31 +47,31 @@ function LoginForm() {
   }
 
   return (
-    <div className="w-full space-y-8">
-      {/* Brand Header */}
-      <div className="text-center space-y-4">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-[1.4rem] border border-coral-500/30 bg-coral-500/10">
-          <Music2 className="w-8 h-8 text-coral-300" />
+    <div className="w-full space-y-7">
+      {/* Marca */}
+      <div className="space-y-4 text-center">
+        <div className="inline-flex size-12 items-center justify-center rounded-[13px] border border-white/10 bg-white/[0.06] shadow-[var(--highlight)]">
+          <Music2 className="size-6 text-coral-400" strokeWidth={2} />
         </div>
-        <div className="space-y-1.5">
-          <h1 className="font-display text-4xl font-semibold tracking-editorial text-ink-50">
-            Nautic <span className="italic text-primary">Campus</span>
+        <div className="space-y-1">
+          <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em] text-ink-50">
+            Nautic <span className="text-coral-500">Campus</span>
           </h1>
-          <p className="text-sm font-medium text-ink-300">
+          <p className="text-[13px] font-medium text-ink-300">
             Tu estudio de producción musical en la nube
           </p>
         </div>
       </div>
 
-      {/* Login Card */}
-      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] p-7 sm:p-9 shadow-[var(--shadow-lift)] space-y-6">
+      {/* Panel de acceso */}
+      <div className="space-y-6 rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--highlight),var(--shadow-pop)] sm:p-7">
         <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-xl bg-coral-500/10 text-coral-300 flex items-center justify-center shrink-0">
-            <Waves className="w-4 h-4" />
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-coral-500/10 text-coral-400">
+            <Waves className="size-4" strokeWidth={2} />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-ink-50">Acceso con enlace mágico</h2>
-            <p className="text-xs font-medium text-ink-300 mt-1 leading-relaxed">
+            <h2 className="text-[13px] font-semibold text-ink-50">Acceso con enlace mágico</h2>
+            <p className="mt-1 text-xs font-medium leading-relaxed text-ink-300">
               Sin contraseñas. Te enviamos un enlace de un solo uso a tu correo.
             </p>
           </div>
@@ -79,23 +79,23 @@ function LoginForm() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="p-3.5 rounded-xl bg-rose-950/40 border border-rose-500/30 text-rose-200 text-xs font-semibold leading-relaxed" role="alert">
+            <div className="rounded-[10px] border border-rose-500/25 bg-rose-500/10 p-3 text-xs font-medium leading-relaxed text-rose-200" role="alert">
               {error}
             </div>
           )}
           {success && (
-            <div className="p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-200 text-xs font-semibold leading-relaxed" role="status">
+            <div className="rounded-[10px] border border-emerald-500/25 bg-emerald-500/10 p-3 text-xs font-medium leading-relaxed text-emerald-200" role="status">
               {success}
             </div>
           )}
 
           <div className="space-y-2">
-            <label htmlFor="email" className="text-[11px] font-bold text-ink-200 tracking-wider uppercase">
+            <label htmlFor="email" className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-300">
               Correo electrónico
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ink-400">
-                <Mail className="w-4 h-4" />
+              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-ink-400">
+                <Mail className="size-4" strokeWidth={2} />
               </div>
               <input
                 id="email"
@@ -103,7 +103,7 @@ function LoginForm() {
                 name="email"
                 required
                 placeholder="alumno@ejemplo.com"
-                className="w-full h-11 pl-10 pr-4 bg-[var(--surface-input)] border border-[var(--border)] rounded-xl text-base sm:text-sm font-medium text-ink-50 placeholder-ink-400 focus:outline-none focus:ring-3 focus:ring-primary/30 focus:border-primary transition-[border-color,box-shadow]"
+                className="h-10 w-full rounded-[10px] border border-white/10 bg-[var(--surface-input)] pl-9 pr-3 text-[13px] font-medium text-ink-50 transition-[border-color,box-shadow] duration-150 placeholder:text-ink-400 focus:border-primary focus:outline-none focus:ring-3 focus:ring-primary/25"
               />
             </div>
           </div>
@@ -111,22 +111,22 @@ function LoginForm() {
           <button
             type="submit"
             disabled={loading || !!success}
-            className="w-full h-11 mt-1 bg-primary text-primary-foreground font-bold rounded-xl text-sm transition-[background-color,box-shadow,transform] duration-200 flex items-center justify-center gap-2 shadow-[var(--shadow-lift)] hover:shadow-[var(--shadow-pop)] hover:bg-primary/95 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed group"
+            className="group mt-1 flex h-10 w-full items-center justify-center gap-2 rounded-[10px] bg-primary text-[13px] font-semibold text-primary-foreground shadow-[var(--highlight)] transition-[background-color,transform] duration-150 hover:bg-coral-400 active:scale-[0.995] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 className="size-4 animate-spin" />
                 <span>Enviando enlace…</span>
               </>
             ) : success ? (
               <>
-                <Sparkles className="w-4 h-4" />
+                <Sparkles className="size-4" />
                 <span>¡Enlace enviado! Revisa tu correo</span>
               </>
             ) : (
               <>
                 <span>Enviarme enlace de acceso</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" />
               </>
             )}
           </button>
@@ -134,7 +134,7 @@ function LoginForm() {
       </div>
 
       {/* Footer */}
-      <p className="text-center text-xs font-medium text-ink-300">
+      <p className="text-center text-xs font-medium text-ink-400">
         Plataforma exclusiva para alumnos de Nautic Boy Academy.
       </p>
     </div>

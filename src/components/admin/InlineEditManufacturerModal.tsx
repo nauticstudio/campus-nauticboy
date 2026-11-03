@@ -62,14 +62,14 @@ export function InlineEditManufacturerModal({ manufacturer }: { manufacturer: So
       }
     }}>
       <DialogTrigger
-        className="absolute top-2 right-2 z-20 w-7 h-7 rounded-lg bg-ink-950/90 border border-ink-700/80 text-ink-300 hover:text-white hover:bg-coral-500 hover:border-coral-500 flex items-center justify-center shadow-md transition-all cursor-pointer group-hover/m-card:border-coral-500/50"
+        className="absolute top-2 right-2 z-20 w-7 h-7 rounded-lg bg-[var(--surface-elevated)] border border-white/10 text-ink-300 hover:text-primary-foreground hover:bg-coral-500 hover:border-coral-500 flex items-center justify-center shadow-md transition-all cursor-pointer group-hover/m-card:border-coral-500/50"
         title={`Editar ${manufacturer.name}`}
         aria-label={`Editar ${manufacturer.name}`}
       >
         <Pencil className="w-3.5 h-3.5" />
       </DialogTrigger>
       
-      <DialogContent className="sm:max-w-[420px] bg-ink-950 text-ink-100 rounded-[var(--radius)] p-6 border border-ink-800 shadow-2xl">
+      <DialogContent className="sm:max-w-[420px] bg-[var(--surface)] text-ink-100 rounded-[var(--radius)] p-6 border border-white/10 shadow-2xl">
         <form onSubmit={handleUpdate}>
           <DialogHeader className="space-y-2 mb-4">
             <DialogTitle className="text-xl font-bold font-display text-ink-50 flex items-center gap-2">
@@ -88,7 +88,7 @@ export function InlineEditManufacturerModal({ manufacturer }: { manufacturer: So
                 name="name"
                 defaultValue={manufacturer.name}
                 required
-                className="rounded-xl mt-1.5 bg-ink-900 border-ink-800 text-ink-100 focus:border-coral-500"
+                className="rounded-[10px] mt-1.5 bg-[var(--surface-elevated)] border-white/10 text-ink-100 focus:border-coral-500"
                 placeholder="Ej. Apple, Xfer Records"
               />
             </div>
@@ -102,13 +102,13 @@ export function InlineEditManufacturerModal({ manufacturer }: { manufacturer: So
                   setLogoUrl(e.target.value)
                   setImgError(false)
                 }}
-                className="rounded-xl mt-1.5 bg-ink-900 border-ink-800 text-ink-100 focus:border-coral-500 font-mono text-xs"
+                className="rounded-[10px] mt-1.5 bg-[var(--surface-elevated)] border-white/10 text-ink-100 focus:border-coral-500 font-mono text-xs"
                 placeholder="https://ejemplo.com/logo.png"
               />
               
               {/* Preview del logo en tiempo real */}
-              <div className="mt-2.5 p-3 rounded-xl bg-ink-900/60 border border-ink-800/80 flex items-center gap-3">
-                <div className="w-12 h-12 rounded-lg bg-ink-950 border border-ink-800 flex items-center justify-center overflow-hidden shrink-0">
+              <div className="mt-2.5 p-3 rounded-[10px] bg-[var(--surface-elevated)] border border-white/10 flex items-center gap-3">
+                <div className="w-12 h-12 rounded-lg bg-[var(--surface)] border border-white/10 flex items-center justify-center overflow-hidden shrink-0">
                   {logoUrl && !imgError ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -138,7 +138,7 @@ export function InlineEditManufacturerModal({ manufacturer }: { manufacturer: So
               <textarea
                 name="description"
                 defaultValue={manufacturer.description || ''}
-                className="w-full rounded-xl border border-ink-800 bg-ink-900 text-xs p-3 text-ink-100 min-h-[70px] mt-1.5 focus:outline-none focus:border-coral-500"
+                className="w-full rounded-[10px] border border-white/10 bg-[var(--surface-elevated)] text-xs p-3 text-ink-100 min-h-[70px] mt-1.5 focus:outline-none focus:border-coral-500"
                 placeholder="Breve descripción del fabricante..."
               />
             </div>
@@ -150,7 +150,7 @@ export function InlineEditManufacturerModal({ manufacturer }: { manufacturer: So
               variant="ghost"
               disabled={deleting || loading}
               onClick={handleDelete}
-              className="rounded-xl border border-rose-900/40 bg-rose-950/20 text-rose-400 hover:bg-rose-950/50 hover:text-rose-300 hover:border-rose-800 text-xs font-semibold h-10 px-3 flex items-center gap-1.5"
+              className="rounded-[10px] border border-rose-900/40 bg-rose-950/20 text-rose-400 hover:bg-rose-950/50 hover:text-rose-300 hover:border-rose-800 text-xs font-semibold h-10 px-3 flex items-center gap-1.5"
             >
               {deleting ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -165,14 +165,14 @@ export function InlineEditManufacturerModal({ manufacturer }: { manufacturer: So
                 type="button"
                 variant="ghost"
                 onClick={() => setOpen(false)}
-                className="rounded-xl border border-ink-800 hover:bg-ink-900 text-ink-300 h-10 text-xs font-semibold"
+                className="rounded-[10px] border border-white/10 hover:bg-[var(--surface-elevated)] text-ink-300 h-10 text-xs font-semibold"
               >
                 Cancelar
               </Button>
               <Button
                 type="submit"
                 disabled={loading || deleting}
-                className="bg-coral-500 hover:bg-coral-600 text-white font-bold rounded-xl h-10 px-4 text-xs shadow-lg shadow-coral-500/20"
+                className="bg-coral-500 hover:bg-coral-600 text-primary-foreground font-bold rounded-[10px] h-10 px-4 text-xs shadow-lg shadow-coral-500/20"
               >
                 {loading ? (
                   <>

@@ -18,6 +18,10 @@ interface StaggerItemProps {
 /**
  * Grupo que orquesta la entrada en cascada de tarjetas/listas.
  * Úsalo envolviendo los ítems con <StaggerItem>.
+ *
+ * El estado inicial no depende de `prefers-reduced-motion` —el servidor no
+ * puede conocerlo y eso rompía la hidratación—; con movimiento reducido la
+ * transición dura 0.
  */
 export function StaggerGroup({ children, gap = 0.07, className }: StaggerGroupProps) {
   return (
@@ -43,11 +47,13 @@ export function StaggerItem({ children, className }: StaggerItemProps) {
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: reduceMotion ? 0 : 14 },
+        hidden: { opacity: 0, y: 14 },
         show: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+          transition: reduceMotion
+            ? { duration: 0 }
+            : { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
         },
       }}
     >

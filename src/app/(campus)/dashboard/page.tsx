@@ -6,7 +6,7 @@ import { BookOpen, Users, Cpu, Download, Shield, FolderDown } from 'lucide-react
 import { getAdminViewMode } from '@/app/actions/view-mode'
 import { Reveal } from '@/components/motion/Reveal'
 import { StaggerGroup, StaggerItem } from '@/components/motion/Stagger'
-import { NauticCard, NauticCardHover } from '@/components/ui/nautic-card'
+import { NauticCardHover } from '@/components/ui/nautic-card'
 
 export const dynamic = 'force-dynamic'
 
@@ -43,38 +43,43 @@ export default async function DashboardPage() {
   return (
     <div className="p-6 md:p-10 lg:p-12 space-y-10 max-w-6xl mx-auto mb-20">
       <Reveal>
-        <NauticCard className="relative overflow-hidden p-8 md:p-12">
-          {/* Luz ambiental única: el hero admin es sobrio, sin glow editorial */}
-          <div className="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-coral-500/10 blur-[100px] pointer-events-none" aria-hidden />
-          <div className="relative z-10 space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-coral-500/30 bg-coral-500/10 px-3.5 py-1.5 text-xs font-bold text-coral-300">
-              <Shield className="w-3.5 h-3.5" />
-              <span>Modo Administrador</span>
-            </div>
-            <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-quant text-ink-50">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="space-y-2">
+            <h1 className="font-display text-[32px] font-semibold leading-tight tracking-[-0.03em] text-ink-50 md:text-[40px]">
               Panel de Control
             </h1>
-            <p className="text-ink-300 text-base md:text-lg font-medium leading-relaxed">Vista general del rendimiento y contenido del campus.</p>
+            <p className="text-[15px] font-medium leading-relaxed text-ink-300">
+              Vista general del rendimiento y contenido del campus.
+            </p>
           </div>
-        </NauticCard>
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-[11px] font-semibold text-ink-200 shadow-[var(--highlight)]">
+            <Shield className="size-3.5 text-coral-400" strokeWidth={2.2} />
+            <span>Modo Administrador</span>
+          </div>
+        </div>
       </Reveal>
 
-      <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <StaggerGroup className="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-[var(--border)] bg-[var(--border)] shadow-[var(--highlight)] md:grid-cols-5">
         {[
           { label: 'Alumnos', value: adminStats.users, icon: Users },
           { label: 'Cursos', value: adminStats.courses, icon: BookOpen },
           { label: 'Sintetizadores', value: adminStats.products, icon: Cpu },
           { label: 'Expansiones', value: adminStats.items, icon: Download },
           { label: 'Material de Clase', value: adminStats.materials, icon: FolderDown },
-        ].map(({ label, value, icon: Icon }) => (
-          <StaggerItem key={label}>
-            <NauticCardHover className="p-5 flex flex-col gap-2">
-              <div className="w-10 h-10 rounded-[var(--radius-sm)] flex items-center justify-center bg-[var(--surface-elevated)] border border-[var(--border)] text-coral-300"><Icon className="w-5 h-5" /></div>
-              <div className="mt-1">
-                <span className="font-display text-3xl font-semibold tracking-quant text-ink-50">{value}</span>
-                <p className="text-[10px] font-semibold text-ink-400 uppercase tracking-wider mt-1">{label}</p>
+        ].map(({ label, value, icon: Icon }, index) => (
+          <StaggerItem
+            key={label}
+            className={`bg-[var(--surface)] ${index === 4 ? 'col-span-2 md:col-span-1' : ''}`}
+          >
+            <div className="flex h-full flex-col justify-between gap-6 p-5">
+              <Icon className="size-4 text-ink-400" strokeWidth={1.8} />
+              <div>
+                <span className="block font-display text-[28px] font-semibold leading-none tracking-[-0.03em] text-ink-50 tabular-nums">
+                  {value}
+                </span>
+                <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-400">{label}</p>
               </div>
-            </NauticCardHover>
+            </div>
           </StaggerItem>
         ))}
       </StaggerGroup>

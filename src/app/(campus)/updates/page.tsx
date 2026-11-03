@@ -13,16 +13,12 @@ export default async function UpdatesPage() {
   return (
     <div className="p-6 md:p-10 lg:p-12 space-y-10 max-w-5xl mx-auto">
       
-      <div className="glass-card rounded-[var(--radius)] p-8 md:p-12">
-        <div className="space-y-4 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-coral-500/25 bg-coral-500/10 px-3.5 py-1 text-xs font-bold text-coral-300">
-            <Bell className="w-3.5 h-3.5" />
-            <span>Novedades del Campus</span>
-          </div>
-          <h1 className="font-display text-3xl md:text-5xl font-semibold tracking-editorial text-ink-50">
+      <div className="rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-8 shadow-[var(--highlight),var(--shadow-pop)] md:p-11">
+        <div className="max-w-2xl space-y-3">
+          <h1 className="font-display text-[32px] font-semibold leading-[1.05] tracking-[-0.03em] text-ink-50 md:text-[40px]">
             Últimas Actualizaciones
           </h1>
-          <p className="text-ink-300 text-base md:text-lg font-medium leading-relaxed">
+          <p className="text-[14px] font-medium leading-relaxed text-ink-300 md:text-[15px]">
             Mantente al día con los nuevos cursos, parches de sintetizadores y anuncios oficiales de la academia.
           </p>
         </div>
@@ -30,8 +26,8 @@ export default async function UpdatesPage() {
 
       {/* Announcements Timeline */}
       {(!announcements || announcements.length === 0) ? (
-        <div className="glass-card rounded-[var(--radius)] p-12 text-center space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-coral-500/10 text-coral-300 flex items-center justify-center mx-auto">
+        <div className=" rounded-[var(--radius)] p-12 text-center space-y-4">
+          <div className="w-12 h-12 rounded-[12px] bg-coral-500/10 text-coral-300 flex items-center justify-center mx-auto">
             <Package className="w-6 h-6" />
           </div>
           <h3 className="font-display text-lg font-semibold text-ink-50">No hay novedades registradas</h3>
@@ -42,7 +38,7 @@ export default async function UpdatesPage() {
       ) : (
         <div className="space-y-6">
           {announcements.map(item => (
-            <article key={item.id} className="glass-card rounded-[var(--radius)] p-6 md:p-8 space-y-4">
+            <article key={item.id} className=" rounded-[var(--radius)] p-6 md:p-8 space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-3">
                 <span className="px-3 py-1 rounded-full text-xs font-extrabold border bg-coral-500/10 text-coral-300 border-coral-500/25">
                   {item.type}

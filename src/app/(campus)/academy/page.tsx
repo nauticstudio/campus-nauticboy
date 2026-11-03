@@ -1,5 +1,4 @@
 import { createClient } from '@/lib/supabase/server'
-import { Sparkles } from 'lucide-react'
 import { Reveal } from '@/components/motion/Reveal'
 import { StaggerGroup, StaggerItem } from '@/components/motion/Stagger'
 import { CategoryCard, type CategoryCardData } from '@/components/campus/CategoryCard'
@@ -49,25 +48,19 @@ export default async function AcademyPage() {
     <div className="p-6 md:p-10 lg:p-12 space-y-10 max-w-6xl mx-auto">
 
       <Reveal>
-        <div className="relative overflow-hidden rounded-[var(--radius)] bg-ink-950 border border-[var(--border)] shadow-[var(--shadow-hero)] p-8 md:p-14 ambient-glow">
-          <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-coral-500/10 rounded-full blur-[100px] pointer-events-none" />
-
-          <div className="relative z-10 space-y-5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-coral-500/10 border border-coral-500/30 px-3.5 py-1.5 text-xs font-bold text-coral-300">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Biblioteca de Recursos</span>
-            </div>
-            <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-semibold tracking-editorial leading-[1.05] text-ink-50">
+        <div className="relative overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-8 shadow-[var(--highlight),var(--shadow-pop)] md:p-11">
+          <div className="relative z-10 max-w-2xl space-y-4">
+            <h1 className="font-display text-[32px] font-semibold leading-[1.05] tracking-[-0.03em] text-ink-50 md:text-[40px]">
               La Academia
             </h1>
-            <p className="text-ink-300 text-base md:text-lg leading-relaxed">
+            <p className="max-w-xl text-[15px] font-medium leading-relaxed text-ink-300">
               Explora por categoría todas las plantillas, presets, samples y guías exclusivas de la comunidad.
             </p>
           </div>
         </div>
       </Reveal>
 
-      <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {categories.map(cat => (
           <StaggerItem key={cat.slug}>
             <CategoryCard data={cat} />

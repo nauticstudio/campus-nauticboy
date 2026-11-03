@@ -92,16 +92,16 @@ function BottomNavItem({ pathname, href, icon: Icon, label, onClick }: BottomNav
     ? pathname === href || pathname.startsWith(`${href}/`)
     : false
 
-  const className = `relative inline-flex min-h-11 items-center gap-1.5 rounded-full px-2.5 text-xs transition-[background-color,border-color,color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 sm:px-3 ${
+  const className = `relative inline-flex min-h-10 items-center gap-1.5 rounded-[12px] px-2.5 text-[12px] transition-[background-color,border-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 sm:px-3 ${
     isActive
-      ? 'border border-coral-500/30 bg-coral-500/15 font-bold text-coral-300'
-      : 'border border-transparent font-medium text-ink-200 hover:bg-ink-800 hover:text-ink-50'
+      ? 'bg-white/[0.10] font-semibold text-ink-50 shadow-[var(--highlight)]'
+      : 'font-medium text-ink-300 hover:bg-white/[0.06] hover:text-ink-100'
   }`
 
   const content = (
     <>
-      <Icon className="size-4 shrink-0" strokeWidth={isActive ? 2.3 : 1.8} />
-      <span>{label}</span>
+      <Icon className={`size-4 shrink-0 ${isActive ? 'text-coral-400' : ''}`} strokeWidth={isActive ? 2.2 : 1.8} />
+      <span className="hidden sm:inline">{label}</span>
     </>
   )
 
@@ -135,7 +135,7 @@ export function BottomNav({
 
   return (
     <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-50 w-[calc(100%-1rem)] max-w-max -translate-x-1/2">
-      <nav aria-label="Navegación principal" className="flex items-center justify-center gap-0.5 rounded-full border border-ink-800 bg-ink-950 p-1.5 shadow-[var(--shadow-pop)]">
+      <nav aria-label="Navegación principal" className="mac-dock flex items-center justify-center gap-0.5 rounded-[18px] p-1.5">
         {isAdmin && currentViewMode === 'admin' && (
           <BottomNavItem pathname={pathname} href="/dashboard" icon={Home} label="Inicio" />
         )}
@@ -149,22 +149,22 @@ export function BottomNav({
 
         <BottomNavItem pathname={pathname} href="/favorites" icon={Heart} label="Favoritos" />
 
-        <div className="h-6 w-[1px] bg-ink-800/80 mx-1 shrink-0" />
+        <div className="mx-1 h-5 w-px shrink-0 bg-white/10" />
 
         {/* Menú Drawer Adicional */}
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-          <SheetTrigger className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-transparent px-2.5 text-xs font-medium text-ink-200 transition-[background-color,border-color,color] duration-200 hover:bg-ink-800 hover:text-ink-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 sm:px-3">
+          <SheetTrigger className="inline-flex min-h-10 items-center gap-1.5 rounded-[12px] px-2.5 text-[12px] font-medium text-ink-300 transition-[background-color,color] duration-150 hover:bg-white/[0.06] hover:text-ink-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 sm:px-3">
             <Menu className="size-4 shrink-0" strokeWidth={1.8} />
-            <span>Menú</span>
+            <span className="hidden sm:inline">Menú</span>
           </SheetTrigger>
 
           <SheetContent
             side="bottom"
-            className="h-[85vh] md:h-[75vh] max-w-lg mx-auto rounded-t-[2.5rem] p-6 bg-ink-950 flex flex-col gap-6 shadow-[0_-20px_80px_rgba(0,0,0,0.8)] border-t border-ink-800/80 text-ink-100"
+            className="h-[85vh] md:h-[75vh] mx-auto max-w-lg gap-6 rounded-t-[20px] p-6 text-ink-100"
           >
-            <SheetHeader className="text-left border-b border-ink-800/70 pb-4">
+            <SheetHeader className="text-left border-b border-white/10/70 pb-4">
               <SheetTitle className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl border border-coral-500/30 bg-coral-500/10 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-[12px] border border-coral-500/30 bg-coral-500/10 flex items-center justify-center">
                   <Music2 className="w-6 h-6 text-coral-400" />
                 </div>
                 <div>
@@ -188,7 +188,7 @@ export function BottomNav({
             <div className="flex-1 overflow-y-auto custom-scrollbar pr-2 space-y-6 pb-4">
               {/* Sección Admin */}
               {isAdmin && (
-                <div className="space-y-3 p-4 rounded-2xl bg-ink-900/60 border border-coral-500/20">
+                <div className="space-y-3 p-4 rounded-[12px] bg-[var(--surface-elevated)] border border-coral-500/20">
                   <div className="flex items-center justify-between">
                     <h4 className="text-[11px] font-bold text-coral-400 uppercase tracking-wider flex items-center gap-1.5">
                       <Shield className="w-3.5 h-3.5" /> Modo de Vista
@@ -200,7 +200,7 @@ export function BottomNav({
                     <Link
                       href="/admin/users"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-1.5 p-2 rounded-xl bg-ink-800/50 hover:bg-ink-800 text-ink-200 text-xs font-semibold border border-ink-700/50 justify-center"
+                      className="flex items-center gap-1.5 p-2 rounded-[10px] bg-ink-800/50 hover:bg-ink-800 text-ink-200 text-xs font-semibold border border-white/10 justify-center"
                     >
                       <Users className="w-3.5 h-3.5 text-coral-400" />
                       <span>Usuarios</span>
@@ -208,7 +208,7 @@ export function BottomNav({
                     <Link
                       href="/admin/categories"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-1.5 p-2 rounded-xl bg-ink-800/50 hover:bg-ink-800 text-ink-200 text-xs font-semibold border border-ink-700/50 justify-center"
+                      className="flex items-center gap-1.5 p-2 rounded-[10px] bg-ink-800/50 hover:bg-ink-800 text-ink-200 text-xs font-semibold border border-white/10 justify-center"
                     >
                       <Sliders className="w-3.5 h-3.5 text-coral-400" />
                       <span>Categorías</span>
@@ -216,7 +216,7 @@ export function BottomNav({
                     <Link
                       href="/my-materials"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-1.5 p-2 rounded-xl bg-ink-800/50 hover:bg-ink-800 text-coral-300 text-xs font-semibold border border-coral-500/30 justify-center"
+                      className="flex items-center gap-1.5 p-2 rounded-[10px] bg-ink-800/50 hover:bg-ink-800 text-coral-300 text-xs font-semibold border border-coral-500/30 justify-center"
                     >
                       <FolderDown className="w-3.5 h-3.5 text-coral-400" />
                       <span>Materiales</span>
@@ -240,13 +240,13 @@ export function BottomNav({
                           key={cat.id}
                           href={`/academy/${cat.slug}`}
                           onClick={() => setMenuOpen(false)}
-                          className={`flex items-center gap-3 p-3 rounded-2xl border transition-all group ${
+                          className={`flex items-center gap-3 p-3 rounded-[12px] border transition-all group ${
                             isCatActive
                               ? 'bg-coral-500/15 border-coral-500/40 text-coral-300 shadow-sm'
-                              : 'bg-ink-900/50 border-ink-800/60 hover:border-coral-500/40 hover:bg-ink-900 text-ink-200'
+                              : 'bg-[var(--surface-elevated)] border-white/[0.08] hover:border-coral-500/40 hover:bg-[var(--surface-elevated)] text-ink-200'
                           }`}
                         >
-                          <div className="w-9 h-9 rounded-xl bg-ink-800 flex items-center justify-center text-coral-400 shrink-0 group-hover:scale-105 transition-transform">
+                          <div className="w-9 h-9 rounded-[10px] bg-ink-800 flex items-center justify-center text-coral-400 shrink-0 group-hover:scale-105 transition-transform">
                             <Icon className="w-4 h-4" />
                           </div>
                           <span className="font-semibold text-xs truncate">{cat.name}</span>
@@ -269,9 +269,9 @@ export function BottomNav({
                         key={course.slug}
                         href={`/courses/${course.slug}`}
                         onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-3.5 p-3 rounded-2xl bg-ink-900/50 hover:bg-ink-900 border border-ink-800/60 transition-colors group"
+                        className="flex items-center gap-3.5 p-3 rounded-[12px] bg-[var(--surface-elevated)] hover:bg-[var(--surface-elevated)] border border-white/[0.08] transition-colors group"
                       >
-                        <div className="w-10 h-10 rounded-xl bg-ink-800 text-coral-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <div className="w-10 h-10 rounded-[10px] bg-ink-800 text-coral-400 flex items-center justify-center group-hover:scale-105 transition-transform">
                           <BookOpen className="w-5 h-5" />
                         </div>
                         <span className="font-semibold text-ink-100 group-hover:text-white transition-colors text-sm">
@@ -294,9 +294,9 @@ export function BottomNav({
                       <Link
                         href="/my-materials"
                         onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-3.5 p-3 rounded-2xl bg-ink-900/50 hover:bg-ink-900 border border-coral-500/20 hover:border-coral-500/40 transition-colors group"
+                        className="flex items-center gap-3.5 p-3 rounded-[12px] bg-[var(--surface-elevated)] hover:bg-[var(--surface-elevated)] border border-coral-500/20 hover:border-coral-500/40 transition-colors group"
                       >
-                        <div className="w-10 h-10 rounded-xl bg-ink-800 text-coral-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <div className="w-10 h-10 rounded-[10px] bg-ink-800 text-coral-400 flex items-center justify-center group-hover:scale-105 transition-transform">
                           <FolderDown className="w-5 h-5" />
                         </div>
                         <div className="flex flex-col">
@@ -313,9 +313,9 @@ export function BottomNav({
                       <Link
                         href="/progress"
                         onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-3.5 p-3 rounded-2xl bg-ink-900/50 hover:bg-ink-900 border border-ink-800/60 transition-colors group"
+                        className="flex items-center gap-3.5 p-3 rounded-[12px] bg-[var(--surface-elevated)] hover:bg-[var(--surface-elevated)] border border-white/[0.08] transition-colors group"
                       >
-                        <div className="w-10 h-10 rounded-xl bg-ink-800 text-coral-400 flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-[10px] bg-ink-800 text-coral-400 flex items-center justify-center">
                           <BarChart3 className="w-5 h-5" />
                         </div>
                         <span className="font-semibold text-ink-100 text-sm">Mi Progreso</span>
@@ -325,9 +325,9 @@ export function BottomNav({
                       <Link
                         href="/updates"
                         onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-3.5 p-3 rounded-2xl bg-ink-900/50 hover:bg-ink-900 border border-ink-800/60 transition-colors group"
+                        className="flex items-center gap-3.5 p-3 rounded-[12px] bg-[var(--surface-elevated)] hover:bg-[var(--surface-elevated)] border border-white/[0.08] transition-colors group"
                       >
-                        <div className="w-10 h-10 rounded-xl bg-ink-800 text-coral-400 flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-[10px] bg-ink-800 text-coral-400 flex items-center justify-center">
                           <Bell className="w-5 h-5" />
                         </div>
                         <span className="font-semibold text-ink-100 text-sm">Novedades</span>
@@ -338,11 +338,11 @@ export function BottomNav({
               )}
             </div>
 
-            <div className="pt-3 border-t border-ink-800/70 mt-auto">
+            <div className="pt-3 border-t border-white/10/70 mt-auto">
               <form action={logout}>
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-rose-400 bg-rose-950/30 border border-rose-900/40 hover:bg-rose-950/60 transition-colors group text-sm"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-[10px] font-bold text-rose-400 bg-rose-950/30 border border-rose-900/40 hover:bg-rose-950/60 transition-colors group text-sm"
                 >
                   <LogOut className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
                   Cerrar sesión

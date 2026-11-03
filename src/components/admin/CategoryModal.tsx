@@ -139,10 +139,10 @@ export function CategoryModal({
 
   return (
     <Dialog open={open} onOpenChange={(v) => { if (!v) onClose() }}>
-      <DialogContent className="sm:max-w-[560px] glass-card text-ink-50 rounded-[var(--radius)] p-6 border-ink-700/50 backdrop-blur-xl">
+      <DialogContent className="sm:max-w-[560px] glass-card text-ink-50 rounded-[var(--radius)] p-6 border-white/10 backdrop-blur-xl">
         <form onSubmit={handleSubmit}>
           <DialogHeader className="space-y-2 mb-4">
-            <DialogTitle className="font-display text-2xl font-semibold text-ink-50 tracking-editorial">
+            <DialogTitle className="font-display text-2xl font-semibold text-ink-50 tracking-[-0.03em]">
               {isEdit ? 'Editar categoría' : 'Nueva categoría'}
             </DialogTitle>
             <DialogDescription className="text-xs font-medium text-ink-400">
@@ -155,13 +155,13 @@ export function CategoryModal({
             <input type="hidden" name="is_published" value={isPublished ? 'true' : 'false'} />
 
             {/* Toggle de Estado (Publicada / Oculta) */}
-            <div className="flex items-center justify-between p-3.5 rounded-2xl bg-ink-900/80 border border-ink-800 transition-colors">
+            <div className="flex items-center justify-between p-3.5 rounded-[12px] bg-[var(--surface-elevated)] border border-white/10 transition-colors">
               <div className="flex items-center gap-3">
-                <div className={`w-8 h-8 rounded-xl flex items-center justify-center border ${isPublished ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400' : 'bg-amber-500/15 border-amber-500/30 text-amber-400'}`}>
+                <div className={`w-8 h-8 rounded-[10px] flex items-center justify-center border ${isPublished ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400' : 'bg-amber-500/15 border-amber-500/30 text-amber-400'}`}>
                   {isPublished ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-ink-50">
+                  <div className="text-xs font-semibold text-ink-50">
                     {isPublished ? 'Categoría Publicada' : 'Categoría Oculta'}
                   </div>
                   <div className="text-[10px] text-ink-400 font-medium">
@@ -183,49 +183,49 @@ export function CategoryModal({
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-[10px] font-bold text-ink-500 uppercase tracking-widest">Nombre *</label>
+                <label className="text-[10px] font-semibold text-ink-500 uppercase tracking-widest">Nombre *</label>
                 <Input name="name" required defaultValue={category?.name ?? ''}
-                  className="rounded-xl mt-1 bg-ink-800/70 border-ink-700 text-ink-50"
+                  className="rounded-[10px] mt-1 bg-ink-800/70 border-white/10 text-ink-50"
                   placeholder="Ej. Sintetizadores" />
               </div>
               <div>
-                <label className="text-[10px] font-bold text-ink-500 uppercase tracking-widest">Identificador (URL) *</label>
+                <label className="text-[10px] font-semibold text-ink-500 uppercase tracking-widest">Identificador (URL) *</label>
                 <Input name="slug" required defaultValue={category?.slug ?? ''}
-                  className="rounded-xl mt-1 bg-ink-800/70 border-ink-700 text-ink-50 font-mono text-xs"
+                  className="rounded-[10px] mt-1 bg-ink-800/70 border-white/10 text-ink-50 font-mono text-xs"
                   placeholder="sintetizadores" />
               </div>
             </div>
 
             <div>
-              <label className="text-[10px] font-bold text-ink-500 uppercase tracking-widest flex justify-between">
+              <label className="text-[10px] font-semibold text-ink-500 uppercase tracking-widest flex justify-between">
                 <span>Descripción Breve</span>
                 <span className="text-[9px] text-ink-400">Opcional</span>
               </label>
               <Input name="blurb" defaultValue={category?.blurb ?? ''}
-                className="rounded-xl mt-1 bg-ink-800/70 border-ink-700 text-ink-50"
+                className="rounded-[10px] mt-1 bg-ink-800/70 border-white/10 text-ink-50"
                 placeholder="Texto corto que se mostrará en la tarjeta principal" />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-[10px] font-bold text-ink-500 uppercase tracking-widest flex justify-between">
+                <label className="text-[10px] font-semibold text-ink-500 uppercase tracking-widest flex justify-between">
                   <span>Icono Predeterminado</span>
                 </label>
                 <Input name="icon" defaultValue={category?.icon ?? 'cpu'}
-                  className="rounded-xl mt-1 bg-ink-800/70 border-ink-700 text-ink-50 font-mono text-xs"
+                  className="rounded-[10px] mt-1 bg-ink-800/70 border-white/10 text-ink-50 font-mono text-xs"
                   placeholder="cpu | waves | music4 …" />
               </div>
               <div>
-                <label className="text-[10px] font-bold text-ink-500 uppercase tracking-widest">Icono Personalizado (URL)</label>
+                <label className="text-[10px] font-semibold text-ink-500 uppercase tracking-widest">Icono Personalizado (URL)</label>
                 <Input name="icon_url" type="url" defaultValue={category?.icon_url ?? ''}
-                  className="rounded-xl mt-1 bg-ink-800/70 border-ink-700 text-ink-50 font-mono text-[11px]"
+                  className="rounded-[10px] mt-1 bg-ink-800/70 border-white/10 text-ink-50 font-mono text-[11px]"
                   placeholder="https://cdn.example.com/icon.svg" />
               </div>
             </div>
 
             {/* Portada con Subida de Archivo + URL */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-ink-500 uppercase tracking-widest flex items-center justify-between">
+              <label className="text-[10px] font-semibold text-ink-500 uppercase tracking-widest flex items-center justify-between">
                 <span className="flex items-center gap-1">
                   <ImageIcon className="w-3.5 h-3.5 text-coral-400" /> Imagen de Portada (Cover)
                 </span>
@@ -238,7 +238,7 @@ export function CategoryModal({
                   type="text"
                   value={previewUrl}
                   onChange={(e) => setPreviewUrl(e.target.value)}
-                  className="rounded-xl bg-ink-800/70 border-ink-700 text-ink-50 font-mono text-[11px] flex-1"
+                  className="rounded-[10px] bg-ink-800/70 border-white/10 text-ink-50 font-mono text-[11px] flex-1"
                   placeholder="https://... o sube una imagen" />
 
                 <input
@@ -253,7 +253,7 @@ export function CategoryModal({
                   type="button"
                   disabled={uploadingImage}
                   onClick={() => fileInputRef.current?.click()}
-                  className="bg-ink-800 hover:bg-ink-700 border border-ink-700 text-ink-100 text-xs font-semibold px-3 py-2 rounded-xl shrink-0 gap-1.5"
+                  className="bg-ink-800 hover:bg-ink-700 border border-white/10 text-ink-100 text-xs font-semibold px-3 py-2 rounded-[10px] shrink-0 gap-1.5"
                 >
                   {uploadingImage ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-coral-400" />
@@ -270,7 +270,7 @@ export function CategoryModal({
             {showPreview && (
               <div className="space-y-3 pt-1">
                 <div 
-                  className="relative h-44 rounded-xl overflow-hidden border border-ink-700/80 cursor-grab active:cursor-grabbing select-none group bg-ink-950/80"
+                  className="relative h-44 rounded-[10px] overflow-hidden border border-white/10 cursor-grab active:cursor-grabbing select-none group bg-[var(--surface)]"
                   onMouseDown={(e) => {
                     e.preventDefault()
                     setIsDragging(true)
@@ -305,11 +305,11 @@ export function CategoryModal({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent pointer-events-none" />
                   
-                  <div className="absolute top-2.5 right-2.5 bg-ink-950/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-coral-300 border border-coral-500/30 flex items-center gap-1.5 shadow-md">
+                  <div className="absolute top-2.5 right-2.5 bg-[var(--surface)] backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-semibold text-coral-300 border border-coral-500/30 flex items-center gap-1.5 shadow-md">
                     <Move className="w-3 h-3 text-coral-400" /> Arrastra para encuadrar
                   </div>
 
-                  <div className="absolute bottom-2.5 left-3 text-[10px] font-bold text-ink-200 uppercase tracking-widest flex items-center gap-2 pointer-events-none">
+                  <div className="absolute bottom-2.5 left-3 text-[10px] font-semibold text-ink-200 uppercase tracking-widest flex items-center gap-2 pointer-events-none">
                     <span>X: {Math.round(parsedCover.pos.x)}%</span>
                     <span>•</span>
                     <span>Y: {Math.round(parsedCover.pos.y)}%</span>
@@ -319,10 +319,10 @@ export function CategoryModal({
                 </div>
 
                 {/* Sliders Control Panel */}
-                <div className="p-3.5 rounded-xl bg-ink-900/60 border border-ink-800 space-y-3">
+                <div className="p-3.5 rounded-[10px] bg-[var(--surface-elevated)] border border-white/10 space-y-3">
                   <div className="grid grid-cols-3 gap-3">
                     <div className="space-y-1">
-                      <label className="text-[9px] font-bold text-ink-400 uppercase tracking-widest flex justify-between">
+                      <label className="text-[9px] font-semibold text-ink-400 uppercase tracking-widest flex justify-between">
                         <span>Eje Y (Arriba/Abajo)</span>
                         <span className="text-coral-400">{Math.round(parsedCover.pos.y)}%</span>
                       </label>
@@ -337,7 +337,7 @@ export function CategoryModal({
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-[9px] font-bold text-ink-400 uppercase tracking-widest flex justify-between">
+                      <label className="text-[9px] font-semibold text-ink-400 uppercase tracking-widest flex justify-between">
                         <span>Eje X (Izq/Der)</span>
                         <span className="text-coral-400">{Math.round(parsedCover.pos.x)}%</span>
                       </label>
@@ -352,7 +352,7 @@ export function CategoryModal({
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-[9px] font-bold text-ink-400 uppercase tracking-widest flex justify-between">
+                      <label className="text-[9px] font-semibold text-ink-400 uppercase tracking-widest flex justify-between">
                         <span className="flex items-center gap-1"><ZoomIn className="w-2.5 h-2.5 text-coral-400" /> Zoom</span>
                         <span className="text-coral-400">{parsedCover.pos.zoom.toFixed(1)}x</span>
                       </label>
@@ -368,11 +368,11 @@ export function CategoryModal({
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-1 border-t border-ink-800/60">
+                  <div className="flex items-center justify-between pt-1 border-t border-white/[0.08]">
                     <button
                       type="button"
                       onClick={() => updatePos({ x: 50, y: 50, zoom: 1 })}
-                      className="text-[10px] font-bold text-ink-400 hover:text-ink-100 transition-colors flex items-center gap-1"
+                      className="text-[10px] font-semibold text-ink-400 hover:text-ink-100 transition-colors flex items-center gap-1"
                     >
                       <RotateCcw className="w-3 h-3" /> Restablecer Encuadre
                     </button>
@@ -380,7 +380,7 @@ export function CategoryModal({
                     <button
                       type="button"
                       onClick={() => setPreviewUrl('')}
-                      className="text-[10px] font-bold text-red-400 hover:text-red-300 transition-colors flex items-center gap-1"
+                      className="text-[10px] font-semibold text-red-400 hover:text-red-300 transition-colors flex items-center gap-1"
                     >
                       <Trash2 className="w-3 h-3" /> Quitar Portada
                     </button>
@@ -401,18 +401,18 @@ export function CategoryModal({
               {isEdit && (
                 <Button type="button" onClick={handleDelete}
                   disabled={deleting || loading}
-                  className="text-xs font-bold text-red-300 hover:text-red-200 hover:bg-destructive/10 bg-transparent border border-red-900/50 rounded-xl">
+                  className="text-xs font-semibold text-red-300 hover:text-red-200 hover:bg-destructive/10 bg-transparent border border-red-900/50 rounded-[10px]">
                   {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Eliminar'}
                 </Button>
               )}
             </div>
             <div className="flex gap-2">
               <Button type="button" onClick={onClose} variant="ghost"
-                className="text-xs font-bold text-ink-300 hover:text-ink-50 hover:bg-ink-800 rounded-xl">
+                className="text-xs font-semibold text-ink-300 hover:text-ink-50 hover:bg-ink-800 rounded-[10px]">
                 Cancelar
               </Button>
               <Button type="submit" disabled={loading}
-                className="bg-primary hover:bg-primary/90 text-white font-bold rounded-xl shadow-[0_0_20px_-6px_rgba(255,98,19,0.5)]">
+                className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-[10px] ">
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (isEdit ? 'Guardar' : 'Crear categoría')}
               </Button>
             </div>
@@ -430,7 +430,7 @@ export function CategoryNewButton() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-white font-bold text-xs shadow-[0_0_20px_-4px_rgba(255,98,19,0.5)] hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all duration-200"
+        className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] bg-primary text-primary-foreground font-semibold text-xs  hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all duration-200"
       >
         <Plus className="w-4 h-4" />
         <span>Nueva Categoría</span>
@@ -448,7 +448,7 @@ export function CategoryEditButton({ category }: { category: CategoryRow }) {
       <button
         onClick={() => setOpen(true)}
         aria-label={`Editar ${category.name}`}
-        className="p-2 rounded-xl text-ink-400 hover:text-coral-300 hover:bg-ink-800/60 transition-colors"
+        className="p-2 rounded-[10px] text-ink-400 hover:text-coral-300 hover:bg-ink-800/60 transition-colors"
       >
         <Edit3 className="w-4 h-4" />
       </button>

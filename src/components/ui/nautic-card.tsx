@@ -7,8 +7,9 @@ export type NauticCardProps = React.HTMLAttributes<HTMLDivElement> & {
 }
 
 /**
- * Card base NAUTIC v3 — superficie sólida, hairline fina, sombra de luz.
- * NO glassmorphism, NO glow, NO blur. La elevación viene del fondo, no del vidrio.
+ * Card base NAUTIC v4 — superficie sólida de ventana, hairline de 1px y
+ * highlight interior. NO glassmorphism, NO glow, NO blur: en el sistema el
+ * cristal está reservado a lo que flota sobre el contenido.
  */
 export const NauticCard = React.forwardRef<HTMLDivElement, NauticCardProps>(
   ({ className, elevated = false, ...props }, ref) => (
@@ -16,8 +17,8 @@ export const NauticCard = React.forwardRef<HTMLDivElement, NauticCardProps>(
       ref={ref}
       className={cn(
         elevated ? 'bg-[var(--surface-elevated)]' : 'bg-[var(--surface)]',
-        'border border-[var(--border)] rounded-[var(--radius)] shadow-[0_2px_12px_rgba(3,7,18,0.65)]',
-        'transition-colors duration-200',
+        'border border-[var(--border)] rounded-[var(--radius)] shadow-[var(--highlight),var(--shadow-lift)]',
+        'transition-colors duration-150',
         className,
       )}
       {...props}
@@ -27,15 +28,15 @@ export const NauticCard = React.forwardRef<HTMLDivElement, NauticCardProps>(
 NauticCard.displayName = 'NauticCard'
 
 /**
- * Card interactiva con hover: leve lift + borde que respira. NO salta, NO brillan.
+ * Card interactiva con hover: 1px de lift + borde que respira. NO salta, NO brilla.
  */
 export const NauticCardHover = React.forwardRef<HTMLDivElement, NauticCardProps>(
   ({ className, ...props }, ref) => (
     <NauticCard
       ref={ref}
       className={cn(
-        'hover:border-[var(--border-hover)] hover:shadow-[0_8px_28px_rgba(3,7,18,0.75),0_2px_8px_rgba(3,7,18,0.5)]',
-        'hover:-translate-y-0.5 transition-[border-color,box-shadow,transform] duration-200',
+        'hover:border-[var(--border-hover)] hover:shadow-[var(--shadow-pop)]',
+        'hover:-translate-y-px transition-[border-color,box-shadow,transform] duration-150',
         className,
       )}
       {...props}

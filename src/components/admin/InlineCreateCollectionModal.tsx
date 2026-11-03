@@ -45,12 +45,12 @@ export function InlineCreateCollectionModal({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ink-900 hover:bg-ink-850 text-ink-100 border border-ink-700/60 font-bold text-xs hover:border-coral-500/50 transition-all active:scale-95 cursor-pointer shadow-sm">
+      <DialogTrigger className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-[var(--surface-elevated)] hover:bg-ink-850 text-ink-100 border border-white/10 font-bold text-xs hover:border-coral-500/50 transition-all active:scale-95 cursor-pointer shadow-sm">
         <FolderPlus className="w-4 h-4 text-coral-400" />
         <span>Nueva Colección</span>
       </DialogTrigger>
 
-      <DialogContent className="sm:max-w-[480px] bg-ink-950 text-ink-100 rounded-[var(--radius)] p-6 border border-ink-800 shadow-2xl">
+      <DialogContent className="sm:max-w-[480px] bg-[var(--surface)] text-ink-100 rounded-[var(--radius)] p-6 border border-white/10 shadow-2xl">
         <form onSubmit={handleCreate}>
           <DialogHeader className="space-y-2 mb-4">
             <DialogTitle className="text-xl font-bold font-display text-ink-50 flex items-center gap-2">
@@ -70,7 +70,7 @@ export function InlineCreateCollectionModal({
               <Input
                 name="name"
                 required
-                className="rounded-xl mt-1 bg-ink-950 border-ink-800 text-ink-100 focus:border-coral-500 text-sm font-semibold"
+                className="rounded-[10px] mt-1 bg-[var(--surface)] border-white/10 text-ink-100 focus:border-coral-500 text-sm font-semibold"
                 placeholder="Ej. Vengeance Sound"
               />
             </div>
@@ -80,7 +80,7 @@ export function InlineCreateCollectionModal({
                 <ImageIcon className="w-3.5 h-3.5 text-coral-400" /> Logo o Portada (URL)
               </label>
               <div className="flex items-center gap-2 mt-1">
-                <div className="w-10 h-10 rounded-xl bg-ink-950 border border-ink-800 flex items-center justify-center overflow-hidden shrink-0 relative">
+                <div className="w-10 h-10 rounded-[10px] bg-[var(--surface)] border border-white/10 flex items-center justify-center overflow-hidden shrink-0 relative">
                   {thumbnailUrl && !imgError ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -100,7 +100,7 @@ export function InlineCreateCollectionModal({
                     setThumbnailUrl(e.target.value)
                     setImgError(false)
                   }}
-                  className="rounded-xl bg-ink-950 border-ink-800 text-ink-100 focus:border-coral-500 font-mono text-xs"
+                  className="rounded-[10px] bg-[var(--surface)] border-white/10 text-ink-100 focus:border-coral-500 font-mono text-xs"
                   placeholder="https://iili.io/..."
                 />
               </div>
@@ -110,7 +110,7 @@ export function InlineCreateCollectionModal({
               <label className="text-[10px] font-bold text-ink-300 uppercase tracking-wider">Descripción (Opcional)</label>
               <textarea
                 name="description"
-                className="w-full rounded-xl border border-ink-800 bg-ink-950 text-xs p-2.5 text-ink-100 min-h-[60px] mt-1 focus:outline-none focus:border-coral-500"
+                className="w-full rounded-[10px] border border-white/10 bg-[var(--surface)] text-xs p-2.5 text-ink-100 min-h-[60px] mt-1 focus:outline-none focus:border-coral-500"
                 placeholder="Librerías completas y paquetes de sonido de Vengeance..."
               />
             </div>
@@ -121,14 +121,14 @@ export function InlineCreateCollectionModal({
               type="button"
               variant="ghost"
               onClick={() => setOpen(false)}
-              className="rounded-xl border border-ink-800 hover:bg-ink-900 text-ink-300 h-10 text-xs"
+              className="rounded-[10px] border border-white/10 hover:bg-[var(--surface-elevated)] text-ink-300 h-10 text-xs"
             >
               Cancelar
             </Button>
             <Button
               type="submit"
               disabled={loading}
-              className="bg-coral-500 hover:bg-coral-600 text-white font-bold rounded-xl h-10 px-5 text-xs shadow-lg shadow-coral-500/20"
+              className="bg-coral-500 hover:bg-coral-600 text-primary-foreground font-bold rounded-[10px] h-10 px-5 text-xs shadow-lg shadow-coral-500/20"
             >
               {loading ? (
                 <>

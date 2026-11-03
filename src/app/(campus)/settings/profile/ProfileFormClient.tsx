@@ -82,8 +82,8 @@ export function ProfileFormClient({
   return (
     <div className="space-y-8 max-w-2xl">
       {/* Targeta Resumen de Avatar / Datos */}
-      <div className="glass-card rounded-2xl p-6 flex items-center gap-5 border border-ink-800/80 bg-ink-950/60">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-coral-500 to-coral-700 text-white font-extrabold text-2xl flex items-center justify-center shadow-lg shadow-coral-500/20 shrink-0">
+      <div className="glass-card rounded-[12px] p-6 flex items-center gap-5 border border-white/10 bg-[var(--surface)]">
+        <div className="w-16 h-16 rounded-[12px] bg-gradient-to-br from-coral-500 to-coral-700 text-white font-semibold text-2xl flex items-center justify-center shadow-lg shadow-coral-500/20 shrink-0">
           {initialLetter}
         </div>
         <div className="space-y-1 overflow-hidden">
@@ -98,7 +98,7 @@ export function ProfileFormClient({
       </div>
 
       {/* Formulario 1: Nombre de Perfil */}
-      <form onSubmit={handleUpdateName} className="glass-card rounded-2xl p-6 border border-ink-800/80 bg-ink-950/60 space-y-4">
+      <form onSubmit={handleUpdateName} className="glass-card rounded-[12px] p-6 border border-white/10 bg-[var(--surface)] space-y-4">
         <div className="flex items-center gap-2 text-ink-100">
           <User className="w-4 h-4 text-coral-400" />
           <h3 className="text-sm font-bold">Información Personal</h3>
@@ -114,12 +114,12 @@ export function ProfileFormClient({
             onChange={(e) => setFullName(e.target.value)}
             required
             placeholder="Tu nombre completo"
-            className="w-full bg-ink-900/80 border border-ink-700/60 rounded-xl px-4 py-2.5 text-xs font-semibold text-ink-50 placeholder:text-ink-500 focus:outline-none focus:ring-2 focus:ring-coral-500/40 focus:border-coral-500/60 transition-all"
+            className="w-full bg-[var(--surface-elevated)] border border-white/10 rounded-[10px] px-4 py-2.5 text-xs font-semibold text-ink-50 placeholder:text-ink-500 focus:outline-none focus:ring-2 focus:ring-coral-500/40 focus:border-coral-500/60 transition-all"
           />
         </div>
 
         {nameMsg && (
-          <div className={`flex items-center gap-2 p-3 rounded-xl text-xs font-semibold ${
+          <div className={`flex items-center gap-2 p-3 rounded-[10px] text-xs font-semibold ${
             nameMsg.type === 'success' ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
           }`}>
             {nameMsg.type === 'success' ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <AlertCircle className="w-4 h-4 shrink-0" />}
@@ -131,7 +131,7 @@ export function ProfileFormClient({
           <button
             type="submit"
             disabled={nameLoading}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-coral-500 hover:bg-coral-600 active:scale-95 text-white text-xs font-bold transition-all disabled:opacity-50 shadow-md shadow-coral-500/20"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[10px] bg-coral-500 hover:bg-coral-600 active:scale-95 text-white text-xs font-bold transition-all disabled:opacity-50 shadow-md shadow-coral-500/20"
           >
             {nameLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
             <span>Guardar Nombre</span>
@@ -140,7 +140,7 @@ export function ProfileFormClient({
       </form>
 
       {/* Formulario 2: Correo Electrónico */}
-      <form onSubmit={handleUpdateEmail} className="glass-card rounded-2xl p-6 border border-ink-800/80 bg-ink-950/60 space-y-4">
+      <form onSubmit={handleUpdateEmail} className="glass-card rounded-[12px] p-6 border border-white/10 bg-[var(--surface)] space-y-4">
         <div className="flex items-center gap-2 text-ink-100">
           <Mail className="w-4 h-4 text-coral-400" />
           <h3 className="text-sm font-bold">Correo Electrónico</h3>
@@ -156,7 +156,7 @@ export function ProfileFormClient({
             onChange={(e) => setEmail(e.target.value)}
             required
             placeholder="tu.correo@ejemplo.com"
-            className="w-full bg-ink-900/80 border border-ink-700/60 rounded-xl px-4 py-2.5 text-xs font-semibold text-ink-50 placeholder:text-ink-500 focus:outline-none focus:ring-2 focus:ring-coral-500/40 focus:border-coral-500/60 transition-all"
+            className="w-full bg-[var(--surface-elevated)] border border-white/10 rounded-[10px] px-4 py-2.5 text-xs font-semibold text-ink-50 placeholder:text-ink-500 focus:outline-none focus:ring-2 focus:ring-coral-500/40 focus:border-coral-500/60 transition-all"
           />
           <p className="text-[11px] text-ink-500">
             Si cambias tu correo, te enviaremos un enlace de confirmación a la nueva dirección.
@@ -164,7 +164,7 @@ export function ProfileFormClient({
         </div>
 
         {emailMsg && (
-          <div className={`flex items-center gap-2 p-3 rounded-xl text-xs font-semibold ${
+          <div className={`flex items-center gap-2 p-3 rounded-[10px] text-xs font-semibold ${
             emailMsg.type === 'success' ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
           }`}>
             {emailMsg.type === 'success' ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <AlertCircle className="w-4 h-4 shrink-0" />}
@@ -176,7 +176,7 @@ export function ProfileFormClient({
           <button
             type="submit"
             disabled={emailLoading}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ink-800 hover:bg-ink-700 active:scale-95 text-ink-100 text-xs font-bold transition-all disabled:opacity-50 border border-ink-700/60"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[10px] bg-white/[0.08] hover:bg-ink-700 active:scale-95 text-ink-100 text-xs font-bold transition-all disabled:opacity-50 border border-white/10"
           >
             {emailLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
             <span>Actualizar Correo</span>
@@ -185,7 +185,7 @@ export function ProfileFormClient({
       </form>
 
       {/* Formulario 3: Contraseña / Seguridad */}
-      <div className="glass-card rounded-2xl p-6 border border-ink-800/80 bg-ink-950/60 space-y-4">
+      <div className="glass-card rounded-[12px] p-6 border border-white/10 bg-[var(--surface)] space-y-4">
         <div className="flex items-center gap-2 text-ink-100">
           <KeyRound className="w-4 h-4 text-coral-400" />
           <h3 className="text-sm font-bold">Seguridad y Acceso</h3>
@@ -196,7 +196,7 @@ export function ProfileFormClient({
         </p>
 
         {pwdMsg && (
-          <div className={`flex items-center gap-2 p-3 rounded-xl text-xs font-semibold ${
+          <div className={`flex items-center gap-2 p-3 rounded-[10px] text-xs font-semibold ${
             pwdMsg.type === 'success' ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
           }`}>
             {pwdMsg.type === 'success' ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <AlertCircle className="w-4 h-4 shrink-0" />}
@@ -209,7 +209,7 @@ export function ProfileFormClient({
             type="button"
             onClick={handleResetPassword}
             disabled={pwdLoading}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ink-800 hover:bg-ink-700 active:scale-95 text-ink-100 text-xs font-bold transition-all disabled:opacity-50 border border-ink-700/60"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[10px] bg-white/[0.08] hover:bg-ink-700 active:scale-95 text-ink-100 text-xs font-bold transition-all disabled:opacity-50 border border-white/10"
           >
             {pwdLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
             <span>Solicitar Cambio de Contraseña</span>

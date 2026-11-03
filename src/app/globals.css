@@ -3,8 +3,9 @@
 @import "shadcn/tailwind.css";
 
 /* ============================================================
-   NAUTIC CAMPUS · Design System "NAUTIC v3"
-   Tema oscuro, futurista controlado: ink azul-noche + coral firma única.
+   NAUTIC CAMPUS · Design System "NAUTIC v4 — Dark macOS Pro"
+   Grafito azul-noche, materiales translúcidos, coral firma única.
+   El cristal es para lo que flota; el contenido es sólido.
    ============================================================ */
 
 @theme inline {
@@ -26,14 +27,15 @@
   --color-destructive: var(--destructive);
   --color-ring: var(--ring);
 
-  /* Superficies NAUTIC v3 — capas sólidas, NO glassmorphism masivo */
+  /* Superficies — capas sólidas de ventana */
   --color-bg-surface: var(--surface);
   --color-bg-elevated: var(--surface-elevated);
   --color-bg-input: var(--surface-input);
 
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --font-display: var(--font-display);
+  /* Tipografía: sistema Apple para interfaz, mono para datos */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Marca Nautic — coral #ff6213 (firma única) */
   --color-coral-50:  #fff7ed;
@@ -48,25 +50,25 @@
   --color-coral-900: #7c2d12;
   --color-coral-950: #431407;
 
-  /* Arena — LEGACY: solo pantallas auth no migradas. NO usar en v3. */
+  /* Arena — LEGACY: solo pantallas auth no migradas. NO usar en v4. */
   --color-sand-50:  #fdfbf7;
   --color-sand-100: #faf6ef;
   --color-sand-200: #f1e9dc;
   --color-sand-300: #e6dbc8;
   --color-sand-400: #d3c4a8;
 
-  /* Tinta azul-noche — texto y fondos oscuros */
-  --color-ink-50:  #f3f6f8;
-  --color-ink-100: #e1e8ee;
-  --color-ink-200: #c2d0dc;
-  --color-ink-300: #94aabb;
-  --color-ink-400: #5d7f97;
-  --color-ink-500: #3f6079;
-  --color-ink-600: #2b4d64;
-  --color-ink-700: #1d3b50;
-  --color-ink-800: #132a3c;
-  --color-ink-900: #0b1c29;
-  --color-ink-950: #050b14;
+  /* Grafito azul-noche — neutro frío, casi sin saturación */
+  --color-ink-50:  #f5f5f7;
+  --color-ink-100: #e8e8ed;
+  --color-ink-200: #cfcfd6;
+  --color-ink-300: #a8a8b3;
+  --color-ink-400: #8e8e99;
+  --color-ink-500: #6b6b76;
+  --color-ink-600: #4b4b54;
+  --color-ink-700: #32323a;
+  --color-ink-800: #212127;
+  --color-ink-900: #15151a;
+  --color-ink-950: #0a0a0d;
 
   /* Compat hacia atrás: el tailwind "cyan-*" histórico apunta a la marca */
   --color-cyan-50: #fff7ed;
@@ -84,57 +86,73 @@
 
 :root {
   /* ============================================================
-     NAUTIC v3 — Premium Futuristic Audio Technology
-     Apple/Linear en usabilidad + Ableton/NI en lenguaje + futurismo controlado.
-     Una sola firma de acento: coral #ff6213.
+     NAUTIC v4 — Dark macOS Pro
+     Quien usa esto está en una sesión de estudio, con el DAW abierto
+     y poca luz. La app debe sentirse como una herramienta del sistema,
+     no como una web: material translúcido, controles precisos, silencio.
      ============================================================ */
-  --background: #050b14;           /* ink-950 — base oscuro */
-  --foreground: #e8edf5;           /* text-primary */
-  --surface: #0a1320;              /* capa 1 — cards */
-  --surface-elevated: #101b2e;     /* capa 2 — elevadas */
-  --surface-input: #162237;        /* capa 3 — inputs */
 
-  --card: #0a1320;
-  --card-foreground: #e8edf5;
-  --popover: #0b1c29;
-  --popover-foreground: #e8edf5;
+  /* Escritorio y ventana */
+  --wallpaper: #08090c;
+  --window: #101116;
+  --background: #0b0c10;           /* lienzo de contenido */
+  --foreground: #f5f5f7;
+
+  --surface: #15161c;              /* capa 1 — cards, paneles */
+  --surface-elevated: #1d1f26;     /* capa 2 — elevadas, popovers */
+  --surface-input: #0e0f14;        /* capa 3 — campos hundidos */
+
+  --card: #15161c;
+  --card-foreground: #f5f5f7;
+  --popover: #191b22;
+  --popover-foreground: #f5f5f7;
+
   --primary: #ff6213;
   /* El coral 500 no admite texto blanco para cuerpo (3.0:1). */
-  --primary-foreground: #050b14;
-  --secondary: #0b1c29;
-  --secondary-foreground: #fdba74;
-  --muted: #132a3c;
-  --muted-foreground: #a9b4c2;      /* text-secondary, 4.5:1 sobre surface */
-  --accent: #1d3b50;
-  --accent-foreground: #ffd9b3;
-  --destructive: #f87171;
+  --primary-foreground: #08090c;
+  --secondary: #212127;
+  --secondary-foreground: #e8e8ed;
+  --muted: #1a1c22;
+  --muted-foreground: #a8a8b3;      /* text-secondary, ~7:1 sobre surface */
+  --accent: #2c2c34;
+  --accent-foreground: #f5f5f7;
+  --destructive: #ff6b6b;
 
-  /* Hairlines — bordes finos, la profundidad viene de LUZ no de sombras pesadas */
-  --border: rgba(235, 240, 250, 0.07);
-  --border-hover: rgba(235, 240, 250, 0.14);
+  /* Hairlines: 1px con highlight interior, como los separadores del sistema */
+  --border: rgba(255, 255, 255, 0.10);
+  --border-hover: rgba(255, 255, 255, 0.18);
   --border-focus: #ff6213;
-  --input: rgba(99, 132, 160, 0.22);
+  --input: rgba(255, 255, 255, 0.10);
   --ring: #ff6213;
 
-  --radius: 0.875rem;              /* radios moderados (era 1.125rem) */
-  --radius-sm: 0.625rem;
-  --radius-md: 0.75rem;
+  /* Materiales — el cristal es solo para lo que flota */
+  --material: rgba(26, 28, 35, 0.72);
+  --material-strong: rgba(18, 20, 26, 0.86);
+  --material-blur: saturate(180%) blur(24px);
+  --material-border: rgba(255, 255, 255, 0.10);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* Radios — controles de sistema, tarjetas de ventana */
+  --radius: 0.875rem;              /* 14px — tarjetas y ventanas */
+  --radius-sm: 0.5rem;             /* 8px  — controles pequeños */
+  --radius-md: 0.625rem;           /* 10px — controles */
   --radius-lg: var(--radius);
+  --radius-xl: 1.125rem;           /* 18px — hojas y paneles */
+  --radius-control: 0.625rem;
 
-  --text-primary: #e8edf5;
-  --text-secondary: #a9b4c2;
-  --text-tertiary: #94aabb;
-  --text-on-primary: #050b14;
+  --text-primary: #f5f5f7;
+  --text-secondary: #a8a8b3;
+  --text-tertiary: #8e8e99;
+  --text-on-primary: #08090c;
 
-  /* Sistema de elevación por LUZ, NO por glow ni blur masivo.
-     --shadow-card(-hover) son alias internos de lift/pop para componentes
-     que aún referencian el naming antiguo. */
-  --shadow-lift: 0 2px 12px rgba(3, 7, 18, 0.65);
-  --shadow-pop:  0 8px 28px rgba(3, 7, 18, 0.75), 0 2px 8px rgba(3, 7, 18, 0.5);
+  /* Elevación: sombra con oclusión + highlight interior, nunca halo de color */
+  --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px -14px rgba(0, 0, 0, 0.9);
+  --shadow-pop: 0 2px 4px rgba(0, 0, 0, 0.45), 0 18px 48px -18px rgba(0, 0, 0, 0.95);
   --shadow-card: var(--shadow-lift);
   --shadow-card-hover: var(--shadow-pop);
-  --shadow-hero: 0 24px 80px -24px rgba(0, 0, 0, 0.8);
-  --shadow-admin: 0 1px 2px rgba(0,0,0,0.4), 0 4px 24px -12px rgba(0,0,0,0.5);
+  --shadow-hero: 0 32px 96px -32px rgba(0, 0, 0, 0.9);
+  --shadow-admin: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 32px -18px rgba(0, 0, 0, 0.85);
+  --shadow-window: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 40px 120px -40px rgba(0, 0, 0, 0.95);
 }
 
 @layer base {
@@ -143,7 +161,7 @@
   * { border-color: var(--border); }
 
   body {
-    background-color: var(--background);
+    background-color: var(--wallpaper);
     color: var(--foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -151,108 +169,172 @@
   }
 
   ::selection {
-    background: rgba(255, 98, 19, 0.28);
+    background: rgba(255, 98, 19, 0.32);
     color: #ffffff;
   }
-}
 
-/* ----------------------------------------------------------
-   Animaciones & micro-interacciones
-   v3: movimiento opcional y SOBIO. Las animaciones "lúdicas"
-   (float / wave / wiggle) quedan eliminadas: no son NAUTIC.
-   ---------------------------------------------------------- */
-@keyframes pulse-subtle {
-  0%, 100% { opacity: 0.8; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.03); }
-}
+  /* Superficies del navegador: caret, scrollbars y cifras */
+  * { caret-color: var(--primary); }
 
-.animate-pulse-subtle { animation: pulse-subtle 3s ease-in-out infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-pulse-subtle {
-    animation: none;
-    transform: none;
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background-clip: content-box;
   }
+  *::-webkit-scrollbar-thumb:hover { background-clip: content-box; background-color: rgba(255, 255, 255, 0.26); }
+
+  :focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Las cifras de datos son tabulares, como en un inspector del sistema */
+  [data-numeric], .tabular-nums { font-variant-numeric: tabular-nums; }
 }
 
 /* ----------------------------------------------------------
-   Superficies NAUTIC v3 — sólidas, hairline, luz (NO glass masivo)
-   El glassmorphism queda reservado a: overlays, command palette,
-   modales, navegación flotante y hero. NUNCA en cada card.
+   Materiales macOS — translúcidos, con saturación y borde hairline.
+   Solo para lo que flota: toolbar, dock, menús, hojas, paleta.
    ---------------------------------------------------------- */
+.mac-material {
+  background: var(--material);
+  -webkit-backdrop-filter: var(--material-blur);
+  backdrop-filter: var(--material-blur);
+  border: 1px solid var(--material-border);
+  box-shadow: var(--highlight), var(--shadow-pop);
+}
 
-/* `.glass-card` queda como ALIAS funcional (sin blur agresivo) para las
-   pantallas que aún lo usan; se migrarán a `nautic-card`. */
+.mac-material-strong {
+  background: var(--material-strong);
+  -webkit-backdrop-filter: var(--material-blur);
+  backdrop-filter: var(--material-blur);
+  border: 1px solid var(--material-border);
+  box-shadow: var(--highlight), var(--shadow-pop);
+}
+
+/* Ventana principal: una sola superficie, borde hairline, sombra profunda */
+.mac-window {
+  background: var(--window);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: var(--shadow-window);
+}
+
+/* Toolbar con línea inferior de separación */
+.mac-toolbar {
+  background: rgba(14, 15, 20, 0.72);
+  -webkit-backdrop-filter: var(--material-blur);
+  backdrop-filter: var(--material-blur);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--highlight);
+}
+
+/* Dock flotante */
+.mac-dock {
+  background: rgba(22, 24, 30, 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  backdrop-filter: saturate(180%) blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--highlight), 0 18px 48px -18px rgba(0, 0, 0, 0.95);
+}
+
+/* Paneles y menús desplegables */
+.mac-popover {
+  background: rgba(28, 30, 38, 0.86);
+  -webkit-backdrop-filter: var(--material-blur);
+  backdrop-filter: var(--material-blur);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--highlight), var(--shadow-pop);
+}
+
+/* Fila seleccionada / hover de lista, como en Finder */
+.mac-row-hover { transition: background-color 120ms ease-out; }
+.mac-row-hover:hover { background: rgba(255, 255, 255, 0.05); }
+
+/* Indicador de destino activo del dock */
+.mac-dock-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--primary);
+  transform: translateX(-50%);
+}
+
+/* ----------------------------------------------------------
+   Alias heredados. Se mantienen para no romper pantallas sin migrar,
+   pero ya no aportan vidrio ni glow: en v4 una card es sólida.
+   ---------------------------------------------------------- */
 .glass-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-lift);
+  box-shadow: var(--highlight), var(--shadow-lift);
 }
 
 .glass-card-hover {
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, border-color 160ms ease;
 }
 
 .glass-card-hover:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   border-color: var(--border-hover);
   box-shadow: var(--shadow-pop);
 }
 
-/* Ambient glow — iluminación suave y controlada para el HERO del Home.
-   Movimiento ambiental sin neones. Opacidad deliberadamente baja (≤0.08). */
+/* Luz ambiental del bloque de apertura: un solo foco, muy bajo.
+   Sin halos de color ni neón; el coral participa con opacidad mínima. */
 .ambient-glow {
   background:
-    radial-gradient(900px 480px at 18% -8%, rgba(255, 98, 19, 0.08), transparent 55%),
-    radial-gradient(760px 460px at 88% 108%, rgba(255, 98, 19, 0.05), transparent 58%),
-    radial-gradient(620px 420px at 55% 120%, rgba(64, 132, 200, 0.045), transparent 60%);
+    radial-gradient(1600px 900px at 24% -18%, rgba(255, 98, 19, 0.05), transparent 62%),
+    radial-gradient(1300px 800px at 98% 120%, rgba(120, 160, 255, 0.035), transparent 64%);
 }
-/* Alias legacy para pantallas que aún usan `hero-glow` (se migran a ambient-glow). */
 .hero-glow { background:
-    radial-gradient(900px 480px at 18% -8%, rgba(255, 98, 19, 0.08), transparent 55%),
-    radial-gradient(760px 460px at 88% 108%, rgba(255, 98, 19, 0.05), transparent 58%);
+    radial-gradient(1600px 900px at 24% -18%, rgba(255, 98, 19, 0.05), transparent 62%),
+    radial-gradient(1300px 800px at 98% 120%, rgba(120, 160, 255, 0.035), transparent 64%);
 }
 
-/* Shimmer sutil — único adorno animado permitido, solo en el HERO del Home. */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+.animate-pulse-subtle { animation: pulse-subtle 3.2s ease-in-out infinite; }
+
 @keyframes shimmer-line {
   0%, 100% { opacity: 0.10 }
-  50%      { opacity: 0.30 }
+  50%      { opacity: 0.26 }
 }
 .animate-shimmer-line { animation: shimmer-line 6s ease-in-out infinite; }
 
-/* Grano cinematográfico sutil — textura sobre el fondo base oscuro. */
+/* Grano: en v4 se retira de la interfaz. Queda como textura opcional del wallpaper. */
 .grain-overlay {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.38'/%3E%3C/svg%3E");
-  opacity: 0.05;
+  opacity: 0.025;
   mix-blend-mode: overlay;
   pointer-events: none;
 }
 
-/* Barra de scroll cálida */
-.custom-scrollbar::-webkit-scrollbar { width: 5px; }
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
 .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(148,170,187,0.28); border-radius: 9999px; }
-.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(148,170,187,0.45); }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 9999px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.28); }
 
-/* Utilidades tipográficas display.
-   Tracking único del sistema: -0.03em (sin variantes adicionales). */
+/* Tipografía display.
+   Tracking único del sistema: -0.02em (SF Pro Display ya viene ajustada). */
 .font-display { font-family: var(--font-display); }
-.tracking-editorial { letter-spacing: -0.03em; } /* legacy: migrar a tracking-quant */
-.tracking-quant { letter-spacing: -0.03em; }
+.tracking-editorial { letter-spacing: -0.02em; }
+.tracking-quant { letter-spacing: -0.02em; }
 
 /* ----------------------------------------------------------
-   NAUTIC v3 — las transiciones son RÁPIDAS, el movimiento es opcional
+   NAUTIC v4 — el movimiento es feedback: 120–220ms, ease de sistema
    ---------------------------------------------------------- */
-:focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-shimmer-line, .ambient-glow {
-    animation: none !important;
-  }
+  .animate-shimmer-line, .ambient-glow { animation: none !important; }
   * {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;

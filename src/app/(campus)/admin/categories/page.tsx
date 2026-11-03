@@ -16,17 +16,14 @@ export default async function AdminCategoriesPage() {
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest mb-1">
-            <Shield className="w-3.5 h-3.5" /> Panel de Administración
-          </div>
-          <h1 className="font-display text-3xl font-semibold text-ink-50 tracking-editorial">Categorías de la Academia</h1>
+          <h1 className="font-display text-[28px] font-semibold text-ink-50 tracking-[-0.03em]">Categorías de la Academia</h1>
         </div>
         <CategoryNewButton />
       </div>
 
       {(!categories || categories.length === 0) ? (
         <div className="glass-card rounded-[var(--radius)] p-12 text-center space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-coral-500/15 border border-coral-500/30 flex items-center justify-center mx-auto text-coral-300">
+          <div className="w-12 h-12 rounded-[12px] bg-coral-500/15 border border-coral-500/30 flex items-center justify-center mx-auto text-coral-300">
             <Package className="w-6 h-6" />
           </div>
           <h3 className="font-display text-lg font-semibold text-ink-50">No hay categorías en Supabase</h3>
@@ -43,7 +40,7 @@ export default async function AdminCategoriesPage() {
                 key={cat.id} 
                 className={`glass-card glass-card-hover rounded-[var(--radius)] overflow-hidden flex flex-col transition-all ${isPub ? '' : 'opacity-70 border-amber-500/30 bg-amber-950/10'}`}
               >
-                <div className="relative h-24 bg-ink-900/60 border-b border-ink-700/40 flex items-center justify-center">
+                <div className="relative h-24 bg-[var(--surface-elevated)] border-b border-[var(--border)] flex items-center justify-center">
                   {cat.cover_image_url ? (
                     <>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -55,12 +52,12 @@ export default async function AdminCategoriesPage() {
                   )}
                   
                   <div className="absolute top-2 left-2 flex items-center gap-1.5">
-                    <span className={`text-[9px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full border backdrop-blur ${isPub ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40' : 'bg-amber-950/80 text-amber-300 border-amber-500/40'}`}>
+                    <span className={`text-[9px] font-semibold uppercase tracking-[0.12em] px-2 py-0.5 rounded-full border backdrop-blur ${isPub ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40' : 'bg-amber-950/80 text-amber-300 border-amber-500/40'}`}>
                       {isPub ? '● Publicada' : '○ Oculta'}
                     </span>
                   </div>
 
-                  <span className="absolute top-2 right-2 text-[9px] font-extrabold uppercase tracking-widest text-ink-300 bg-ink-950/70 backdrop-blur px-2 py-0.5 rounded-full border border-ink-700/50">
+                  <span className="absolute top-2 right-2 text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-300 bg-[var(--surface)] backdrop-blur px-2 py-0.5 rounded-full border border-white/10">
                     {cat.accent_color}
                   </span>
                 </div>

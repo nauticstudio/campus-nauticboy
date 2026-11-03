@@ -2,7 +2,7 @@ import * as React from 'react'
 import { cn } from '@/lib/utils'
 
 /**
- * Card base compatible con la superficie sólida de Nautic v3.
+ * Card base compatible con la superficie sólida de Nautic v4.
  */
 const Card = React.forwardRef<
   HTMLDivElement,
@@ -12,9 +12,9 @@ const Card = React.forwardRef<
     ref={ref}
     data-slot="card"
     className={cn(
-      'rounded-[var(--radius)] border border-[var(--border)] bg-card text-card-foreground shadow-[var(--shadow-card)]',
+      'rounded-[var(--radius)] border border-[var(--border)] bg-card text-card-foreground shadow-[var(--highlight),var(--shadow-card)]',
       hover &&
-        'transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--border-hover)] hover:shadow-[var(--shadow-card-hover)]',
+        'transition-[border-color,box-shadow,transform] duration-150 ease-out hover:-translate-y-px hover:border-[var(--border-hover)] hover:shadow-[var(--shadow-card-hover)]',
       className
     )}
     {...props}

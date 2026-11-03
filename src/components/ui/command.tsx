@@ -25,7 +25,7 @@ function Command({
     <CommandPrimitive
       data-slot="command"
       className={cn(
-        "flex size-full flex-col overflow-hidden rounded-xl! bg-popover p-1 text-popover-foreground",
+        "flex size-full flex-col overflow-hidden rounded-xl! bg-transparent p-0 text-popover-foreground",
         className
       )}
       {...props}
@@ -55,12 +55,15 @@ function CommandDialog({
       </DialogHeader>
       <DialogContent
         className={cn(
-          "top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0",
+          "top-[16%] max-w-[640px] translate-y-0 overflow-hidden rounded-[18px]! p-0",
           className
         )}
         showCloseButton={showCloseButton}
       >
-        {children}
+        {/* cmdk exige su root: sin él, Input/List/Empty no tienen store y revientan al abrir. */}
+        <Command className="rounded-none! bg-transparent">
+          {children}
+        </Command>
       </DialogContent>
     </Dialog>
   )
@@ -71,19 +74,19 @@ function CommandInput({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
-    <div data-slot="command-input-wrapper" className="p-1 pb-0">
-      <InputGroup className="h-8! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2!">
+    <div data-slot="command-input-wrapper" className="border-b border-white/10">
+      <InputGroup className="h-14! rounded-none! border-0! bg-transparent! shadow-none! *:data-[slot=input-group-addon]:pl-4!">
+        <InputGroupAddon>
+          <SearchIcon className="size-[18px] shrink-0 text-ink-400" strokeWidth={2} />
+        </InputGroupAddon>
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(
-            "w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
+            "h-full w-full bg-transparent text-[15px] font-medium text-foreground outline-hidden placeholder:text-ink-400 disabled:cursor-not-allowed disabled:opacity-50",
             className
           )}
           {...props}
         />
-        <InputGroupAddon>
-          <SearchIcon className="size-4 shrink-0 opacity-50" />
-        </InputGroupAddon>
       </InputGroup>
     </div>
   )

@@ -96,13 +96,13 @@ export default async function CampusLayout({
   }
 
   return (
-    <div className="flex min-h-screen w-full bg-background text-foreground relative overflow-x-hidden">
-
-      <div className="grain-overlay fixed inset-0 z-0" />
+    <div className="relative flex min-h-screen w-full overflow-x-hidden bg-[var(--wallpaper)] text-foreground">
+      {/* Luz ambiental del escritorio: un solo foco, sin neón */}
+      <div className="ambient-glow pointer-events-none fixed inset-0 z-0" aria-hidden />
 
       <a
         href="#main-content"
-        className="sr-only fixed left-4 top-4 z-[80] rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-foreground focus:not-sr-only"
+        className="sr-only fixed left-4 top-4 z-[80] rounded-[10px] bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground focus:not-sr-only"
       >
         Saltar al contenido
       </a>
@@ -110,12 +110,12 @@ export default async function CampusLayout({
       {/* Navegación flotante unificada en la parte inferior */}
       <BottomNav {...sidebarProps} />
 
-      <div className="flex flex-col flex-1 min-w-0 z-10 w-full">
-        {/* TopBar editorial (desktop) */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-1 flex-col border-white/[0.05] bg-[var(--window)] min-w-0 md:border-x">
+        {/* Toolbar del sistema (desktop) */}
         <TopBar userName={userName} userEmail={userEmail} isAdmin={isAdmin} currentViewMode={currentViewMode} />
 
-        {/* Main Content Area */}
-        <main id="main-content" className="flex-1 w-full relative pb-28 md:pb-32 flex flex-col" tabIndex={-1}>
+        {/* Área de contenido */}
+        <main id="main-content" className="relative flex w-full flex-1 flex-col pb-28 md:pb-32" tabIndex={-1}>
           <PageTransition>
             {children}
           </PageTransition>

@@ -33,25 +33,25 @@ export function CollectionCard({
         className="block h-full"
       >
         <div
-          className={`glass-card glass-card-hover rounded-[var(--radius)] min-h-[260px] overflow-hidden flex flex-col justify-between p-6 relative border border-ink-800/80 bg-ink-950/75 hover:bg-ink-900/90 hover:border-coral-500/40 transition-all duration-300 shadow-sm ${
+          className={`flex min-h-[240px] flex-col justify-between overflow-hidden rounded-[14px] border border-[var(--border)] bg-[var(--surface)] p-5 transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-px hover:border-[var(--border-hover)] hover:shadow-[var(--highlight),var(--shadow-pop)] ${
             !collection.is_published ? 'opacity-70 grayscale-[30%]' : ''
           }`}
         >
           {/* Top Row: Category tag + Count badge */}
           <div className="flex items-center justify-between gap-2 z-10">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-coral-500/15 text-coral-300 border border-coral-500/30 flex items-center gap-1.5">
-              <Folder className="w-3 h-3 text-coral-400" />
+            <span className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-ink-300">
+              <Folder className="size-3 text-coral-400" strokeWidth={2} />
               <span>COLECCIÓN</span>
             </span>
 
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-ink-900/90 text-ink-300 border border-ink-800 shadow-sm">
+            <span className="rounded-full border border-white/10 bg-white/[0.05] px-2 py-0.5 font-mono text-[10px] font-medium text-ink-300">
               {countLabel}
             </span>
           </div>
 
           {/* Center: Brand Logo / Folder Icon & Title & Description */}
           <div className="flex flex-col items-center justify-center text-center my-auto py-3">
-            <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl bg-ink-900/90 border border-ink-800/80 p-2 shadow-inner flex items-center justify-center group-hover:scale-105 transition-transform duration-300 relative overflow-hidden">
+            <div className="relative flex size-16 items-center justify-center overflow-hidden rounded-[12px] border border-white/10 bg-[var(--surface-input)] p-2">
               {collection.thumbnail_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -60,29 +60,29 @@ export function CollectionCard({
                   className="w-full h-full object-contain filter drop-shadow-md"
                 />
               ) : (
-                <Folder className="w-10 h-10 text-coral-400 stroke-[1.5]" />
+                <Folder className="size-7 text-coral-400" strokeWidth={1.6} />
               )}
             </div>
 
-            <h3 className="font-bold text-lg sm:text-xl text-ink-50 group-hover:text-coral-400 transition-colors tracking-tight font-display text-center truncate w-full mt-3">
+            <h3 className="mt-3 w-full truncate text-center font-display text-[16px] font-semibold tracking-[-0.02em] text-ink-50 transition-colors group-hover:text-coral-300">
               {collection.name}
             </h3>
-            <p className="text-xs text-ink-400 text-center line-clamp-2 max-w-[90%] mx-auto mt-1">
+            <p className="mx-auto mt-1 line-clamp-2 max-w-[92%] text-center text-[12px] font-medium text-ink-400">
               {collection.description || 'Explora todos los packs y recursos de esta colección.'}
             </p>
           </div>
 
           {/* Bottom: Enter action */}
-          <div className="pt-3 border-t border-ink-800/70 z-10 w-full flex items-center justify-between text-xs font-bold text-coral-400 group-hover:text-coral-300 transition-colors">
+          <div className="z-10 flex w-full items-center justify-between border-t border-white/[0.06] pt-3 text-[11px] font-semibold text-ink-300 transition-colors group-hover:text-coral-300">
             <span>Explorar colección</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5" strokeWidth={2.2} />
           </div>
         </div>
       </Link>
 
       {/* Admin edit button floating on top-right */}
       {isAdmin && (
-        <div className="absolute top-4 right-4 z-20 bg-ink-950/80 backdrop-blur rounded-xl border border-ink-800">
+        <div className="absolute right-3 top-3 z-20 rounded-[8px] border border-white/10 bg-black/40 backdrop-blur-md">
           <InlineEditCollectionModal
             collection={collection}
             categorySlug={categorySlug}

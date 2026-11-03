@@ -69,7 +69,7 @@ export function SmartIcon({
   const containerClasses = cn(
     'shrink-0 grid place-items-center rounded-xl relative overflow-visible',
     'border border-ink-700/40 bg-ink-800/60 backdrop-blur-sm',
-    glow && 'shadow-[0_0_20px_-6px_rgba(255,98,19,0.55)] border-coral-500/30',
+    glow && 'border-coral-500/30',
     className,
   )
 

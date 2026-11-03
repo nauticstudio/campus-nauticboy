@@ -70,35 +70,27 @@ export default async function SoftwareProductPage({
       {/* Navigation Breadcrumb */}
       <Link
         href="/academy/plugins"
-        className="inline-flex items-center gap-2 text-xs font-bold text-ink-400 hover:text-coral-400 transition-colors"
+        className="inline-flex items-center gap-2 text-xs font-semibold text-ink-400 hover:text-coral-400 transition-colors"
       >
         <ArrowLeft className="w-4 h-4" /> Volver a Plugins
       </Link>
 
       {/* Product Hero Banner */}
-      <div className="relative rounded-[var(--radius)] overflow-hidden bg-ink-950 text-white shadow-[var(--shadow-hero)] border border-ink-800/80">
+      <div className="relative rounded-[var(--radius)] overflow-hidden bg-[var(--surface)] text-white shadow-[var(--highlight),var(--shadow-pop)] border border-white/10">
         {showAdminUI && <InlineEditSoftwareModal product={product} manufacturers={allManufacturers} />}
-        {/* Background Ambient Glow */}
-        {product.cover_image_url && (
-          <div 
-            className="absolute inset-0 opacity-30 bg-cover bg-center blur-3xl scale-125"
-            style={{ backgroundImage: `url(${product.cover_image_url})` }}
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/90 to-ink-900/60 z-10" />
 
         <div className="relative z-20 p-8 md:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-4 max-w-2xl">
             <div className="flex items-center gap-3">
-              <span className="px-3 py-1 rounded-full bg-coral-500/20 text-coral-300 text-xs font-bold tracking-wider uppercase border border-coral-500/30">
+              <span className="rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-300">
                 {manufacturer.name}
               </span>
-              <span className="text-xs font-bold text-emerald-400 flex items-center gap-1">
+              <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5" /> Verificado por Nautic Campus
               </span>
             </div>
 
-            <h1 className="font-display text-4xl md:text-6xl font-bold tracking-quant text-ink-50">
+            <h1 className="font-display text-[32px] md:text-[40px] font-semibold tracking-[-0.03em] text-ink-50">
               {product.name}
             </h1>
 
@@ -113,7 +105,7 @@ export default async function SoftwareProductPage({
             </p>
 
             {/* Specifications Specs */}
-            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-ink-400 pt-2 border-t border-ink-800/80">
+            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-ink-400 pt-2 border-t border-white/10">
               <span className="flex items-center gap-1.5 text-ink-100">
                 <CheckCircle2 className="w-4 h-4 text-coral-400" /> Versión: <strong>{product.version}</strong>
               </span>
@@ -124,7 +116,7 @@ export default async function SoftwareProductPage({
               <span>•</span>
               <div className="flex items-center gap-1.5">
                 {product.formats?.map((fmt: string) => (
-                  <span key={fmt} className="px-2 py-0.5 rounded bg-ink-800 border border-ink-700 text-[10px] font-mono font-bold text-ink-200">
+                  <span key={fmt} className="px-2 py-0.5 rounded bg-white/[0.06] border border-white/10 text-[10px] font-mono font-semibold text-ink-200">
                     {fmt}
                   </span>
                 ))}
@@ -132,7 +124,7 @@ export default async function SoftwareProductPage({
               {product.archive_password && (
                 <>
                   <span>•</span>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono font-semibold shadow-sm">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[10px] bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono font-semibold shadow-sm">
                     <KeyRound className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                     <span>Clave ZIP: <strong className="text-amber-200 select-all font-mono">{product.archive_password}</strong></span>
                   </div>
@@ -148,11 +140,11 @@ export default async function SoftwareProductPage({
                     href={`/api/download?id=${win.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2.5 ${showAdminUI ? 'pl-5 pr-7' : 'px-5'} py-3.5 rounded-2xl bg-[#0078D4]/10 text-sky-200 font-bold text-xs uppercase tracking-wider hover:bg-[#0078D4]/25 border border-[#0078D4]/40 transition-all active:scale-95 shadow-[0_0_15px_rgba(0,120,212,0.2)]`}
+                    className={`inline-flex items-center gap-2.5 ${showAdminUI ? 'pl-5 pr-7' : 'px-5'} h-9 rounded-[10px] bg-[#0078D4]/10 text-sky-200 font-semibold text-[12px] hover:bg-[#0078D4]/25 border border-[#0078D4]/40 transition-all active:scale-95`}
                     title={`Descargar Windows (${win.file_size || 'ZIP'})`}
                   >
                     <Download className="w-4 h-4 shrink-0 text-sky-400" />
-                    <span className="inline-flex items-center justify-center bg-[#0078D4]/25 text-sky-200 px-1.5 py-0.5 rounded border border-[#0078D4]/40 shadow-[0_0_8px_rgba(0,120,212,0.3)]">
+                    <span className="inline-flex items-center justify-center bg-[#0078D4]/25 text-sky-200 px-1.5 py-0.5 rounded border border-[#0078D4]/40">
                       <WindowsLogo className="w-3.5 h-3.5 text-sky-300" />
                     </span>
                     <span>({win.file_size || 'ZIP'})</span>
@@ -167,11 +159,11 @@ export default async function SoftwareProductPage({
                     href={`/api/download?id=${mac.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2.5 ${showAdminUI ? 'pl-5 pr-7' : 'px-5'} py-3.5 rounded-2xl bg-white/5 text-zinc-100 font-bold text-xs uppercase tracking-wider hover:bg-white/10 border border-white/20 transition-all active:scale-95 shadow-[0_0_15px_rgba(255,255,255,0.08)]`}
+                    className={`inline-flex items-center gap-2.5 ${showAdminUI ? 'pl-5 pr-7' : 'px-5'} h-9 rounded-[10px] bg-white/5 text-zinc-100 font-semibold text-[12px] hover:bg-white/10 border border-white/20 transition-all active:scale-95`}
                     title={`Descargar macOS (${mac.file_size || 'PKG'})`}
                   >
                     <Download className="w-4 h-4 shrink-0 text-zinc-100" />
-                    <span className="inline-flex items-center gap-1 bg-white/10 text-white px-1.5 py-0.5 rounded border border-white/20 shadow-[0_0_8px_rgba(255,255,255,0.2)]">
+                    <span className="inline-flex items-center gap-1 bg-white/10 text-white px-1.5 py-0.5 rounded border border-white/20">
                       <AppleLogo className="w-3.5 h-3.5 text-white" />
                     </span>
                     <span>({mac.file_size || 'PKG'})</span>
@@ -186,11 +178,11 @@ export default async function SoftwareProductPage({
                     href={`/api/download?id=${amxd.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2.5 ${showAdminUI ? 'pl-5 pr-7' : 'px-5'} py-3.5 rounded-2xl bg-emerald-950/40 text-emerald-300 font-bold text-xs uppercase tracking-wider hover:bg-emerald-900/60 border border-emerald-500/40 transition-all active:scale-95 shadow-[0_0_15px_rgba(16,185,129,0.15)]`}
+                    className={`inline-flex items-center gap-2.5 ${showAdminUI ? 'pl-5 pr-7' : 'px-5'} h-9 rounded-[10px] bg-emerald-950/40 text-emerald-300 font-semibold text-[12px] hover:bg-emerald-900/60 border border-emerald-500/40 transition-all active:scale-95`}
                     title={`Descargar Max for Live AMXD (${amxd.file_size || 'AMXD'})`}
                   >
                     <Download className="w-4 h-4 shrink-0 text-emerald-400" />
-                    <span className="font-mono text-[11px] font-extrabold tracking-widest bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded border border-emerald-400/30 font-mono shadow-[0_0_8px_rgba(16,185,129,0.3)]">
+                    <span className="font-mono text-[11px] font-semibold tracking-widest bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded border border-emerald-400/30 font-mono">
                       M4L
                     </span>
                     <span>({amxd.file_size || 'AMXD'})</span>
@@ -204,7 +196,7 @@ export default async function SoftwareProductPage({
           </div>
 
           {product.cover_image_url && (
-            <div className="w-full lg:w-96 h-64 rounded-[var(--radius)] overflow-hidden border border-ink-800 shadow-2xl flex-shrink-0">
+            <div className="w-full lg:w-96 h-64 rounded-[var(--radius)] overflow-hidden border border-white/10 shadow-[var(--highlight),var(--shadow-pop)] flex-shrink-0">
               <img 
                 src={product.cover_image_url} 
                 alt={product.name} 
@@ -220,7 +212,7 @@ export default async function SoftwareProductPage({
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <h2 className="text-xl font-bold text-ink-50 tracking-tight flex items-center gap-2">
+              <h2 className="text-[18px] font-semibold text-ink-50 tracking-tight flex items-center gap-2">
                 <HardDrive className="w-5 h-5 text-coral-400" /> Biblioteca Base / Factory Content
               </h2>
               {showAdminUI && <InlineCreateSoftwareItemModal productId={product.id} />}
@@ -231,14 +223,14 @@ export default async function SoftwareProductPage({
             {grouped.factoryContent.map((fc) => (
               <div 
                 key={fc.id}
-                className="relative rounded-2xl p-6 flex items-center justify-between gap-4 border border-ink-800 bg-ink-900/60"
+                className="relative rounded-[12px] p-6 flex items-center justify-between gap-4 border border-white/10 bg-[var(--surface-elevated)]"
               >
                 {showAdminUI && <InlineEditSoftwareItemModal item={fc} />}
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-coral-500/15 text-coral-400 text-[10px] font-bold uppercase">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-coral-500/15 text-coral-400 text-[10px] font-semibold uppercase">
                     Core Content
                   </div>
-                  <h3 className="font-bold text-ink-50 text-base">{fc.title}</h3>
+                  <h3 className="font-semibold text-ink-50 text-base">{fc.title}</h3>
                   <p className="text-xs font-medium text-ink-300">{fc.description}</p>
                   <span className="text-[11px] font-mono text-ink-400 block pt-1">
                     Tamaño: {fc.file_size}
@@ -249,7 +241,7 @@ export default async function SoftwareProductPage({
                   href={`/api/download?id=${fc.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-coral-500 text-white font-bold text-xs hover:bg-coral-600 transition-all flex-shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] bg-coral-500 text-white font-semibold text-xs hover:bg-coral-600 transition-all flex-shrink-0"
                 >
                   <Download className="w-4 h-4" /> Descargar
                 </a>
@@ -264,7 +256,7 @@ export default async function SoftwareProductPage({
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <h2 className="text-xl font-bold text-ink-50 tracking-tight flex items-center gap-2">
+              <h2 className="text-[18px] font-semibold text-ink-50 tracking-tight flex items-center gap-2">
                 <Cpu className="w-5 h-5 text-coral-400" /> Plugins & Dispositivos
               </h2>
               {showAdminUI && <InlineCreateSoftwareItemModal productId={product.id} />}
@@ -275,14 +267,14 @@ export default async function SoftwareProductPage({
             {grouped.pluginDevices.map((plugin) => (
               <div 
                 key={plugin.id}
-                className="relative rounded-2xl p-6 flex items-center justify-between gap-4 border border-ink-800 bg-ink-900/60"
+                className="relative rounded-[12px] p-6 flex items-center justify-between gap-4 border border-white/10 bg-[var(--surface-elevated)]"
               >
                 {showAdminUI && <InlineEditSoftwareItemModal item={plugin} />}
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-coral-500/15 text-coral-400 text-[10px] font-bold uppercase">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-coral-500/15 text-coral-400 text-[10px] font-semibold uppercase">
                     Plugin / Device
                   </div>
-                  <h3 className="font-bold text-ink-50 text-base">{plugin.title}</h3>
+                  <h3 className="font-semibold text-ink-50 text-base">{plugin.title}</h3>
                   {plugin.description && (
                     <p className="text-xs font-medium text-ink-300">{plugin.description}</p>
                   )}
@@ -295,7 +287,7 @@ export default async function SoftwareProductPage({
                   href={`/api/download?id=${plugin.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-coral-500 text-white font-bold text-xs hover:bg-coral-600 transition-all flex-shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] bg-coral-500 text-white font-semibold text-xs hover:bg-coral-600 transition-all flex-shrink-0"
                 >
                   <Download className="w-4 h-4" /> Descargar
                 </a>
@@ -308,10 +300,10 @@ export default async function SoftwareProductPage({
       {/* Expansions Ecosystem Grid */}
       {grouped.expansions.length > 0 && (
         <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ink-800/80 pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
             <div>
               <div className="flex items-center gap-4">
-                <h2 className="text-2xl font-bold text-ink-50 tracking-tight flex items-center gap-2 font-display">
+                <h2 className="text-2xl font-semibold text-ink-50 tracking-tight flex items-center gap-2 font-display">
                   <Layers className="w-6 h-6 text-coral-400" /> Expansiones & Bancos de Presets
                 </h2>
                 {showAdminUI && <InlineCreateSoftwareItemModal productId={product.id} />}
@@ -321,7 +313,7 @@ export default async function SoftwareProductPage({
               </p>
             </div>
 
-            <span className="text-xs font-mono font-bold text-coral-300 bg-coral-500/15 px-3 py-1.5 rounded-full border border-coral-500/30 self-start sm:self-auto">
+            <span className="text-xs font-mono font-semibold text-coral-300 bg-coral-500/15 px-3 py-1.5 rounded-full border border-coral-500/30 self-start sm:self-auto">
               {grouped.expansions.length} Expansiones
             </span>
           </div>
@@ -330,12 +322,12 @@ export default async function SoftwareProductPage({
             {grouped.expansions.map((exp) => (
               <div 
                 key={exp.id}
-                className="relative rounded-[var(--radius)] p-5 flex flex-col justify-between border border-ink-800/80 bg-ink-900/60 hover:bg-ink-900 hover:border-coral-500/50 transition-all duration-200 group"
+                className="relative rounded-[var(--radius)] p-5 flex flex-col justify-between border border-white/10 bg-[var(--surface-elevated)] hover:bg-[var(--surface-elevated)] hover:border-coral-500/50 transition-all duration-200 group"
               >
                 {showAdminUI && <InlineEditSoftwareItemModal item={exp} />}
                 <div className="space-y-4">
                   {/* Expansion Cover */}
-                  <div className="relative h-48 rounded-2xl overflow-hidden bg-ink-950 border border-ink-800">
+                  <div className="relative h-48 rounded-[12px] overflow-hidden bg-[var(--surface)] border border-white/10">
                     {exp.cover_image_url ? (
                       <img 
                         src={exp.cover_image_url} 
@@ -349,14 +341,14 @@ export default async function SoftwareProductPage({
                     )}
 
                     {exp.genre_tag && (
-                      <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-ink-950/90 backdrop-blur-md text-[10px] font-bold text-coral-300 uppercase tracking-wider border border-ink-800">
+                      <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[var(--surface)]/90 backdrop-blur-md text-[10px] font-semibold text-coral-300 uppercase tracking-wider border border-white/10">
                         {exp.genre_tag}
                       </div>
                     )}
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-bold text-ink-50 group-hover:text-coral-400 transition-colors font-display">
+                    <h3 className="text-lg font-semibold text-ink-50 group-hover:text-coral-400 transition-colors font-display">
                       {exp.title}
                     </h3>
                     {exp.description && (
@@ -367,8 +359,8 @@ export default async function SoftwareProductPage({
                   </div>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-ink-800/80 flex items-center justify-between gap-2">
-                  <div className="text-[11px] font-mono font-bold text-ink-400">
+                <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between gap-2">
+                  <div className="text-[11px] font-mono font-semibold text-ink-400">
                     {exp.preset_count > 0 && <span>{exp.preset_count} Presets</span>}
                     {exp.preset_count > 0 && exp.file_size && <span> • </span>}
                     {exp.file_size && <span>{exp.file_size}</span>}
@@ -378,7 +370,7 @@ export default async function SoftwareProductPage({
                     href={`/api/download?id=${exp.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-coral-500 text-white font-bold text-xs hover:bg-coral-600 transition-all shadow-[0_4px_16px_rgba(255,98,19,0.3)] active:scale-95"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] bg-coral-500 text-white font-semibold text-xs hover:bg-coral-600 transition-all active:scale-95"
                   >
                     <Download className="w-3.5 h-3.5" /> Descargar
                   </a>

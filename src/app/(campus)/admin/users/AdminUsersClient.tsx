@@ -6,6 +6,7 @@ import { UserPlus, Shield, Search, MoreVertical, CheckCircle, Ban, Mail, Crown, 
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -98,11 +99,13 @@ export function AdminUsersClient({ initialUsers: users }: { initialUsers: UserPr
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-coral-400 font-bold text-xs uppercase tracking-widest mb-1">
-            <Shield className="w-3.5 h-3.5" /> Panel de Administración
-          </div>
-          <h1 className="font-display text-3xl font-bold text-ink-50 tracking-quant">Gestión de Usuarios</h1>
+        <div className="space-y-1.5">
+          <h1 className="font-display text-[32px] font-semibold leading-[1.05] tracking-[-0.03em] text-ink-50 md:text-[40px]">
+            Gestión de Usuarios
+          </h1>
+          <p className="text-[13px] font-medium text-ink-400">
+            Invita alumnos, ajusta roles y suspende cuentas del campus.
+          </p>
         </div>
 
         <button 
@@ -110,16 +113,16 @@ export function AdminUsersClient({ initialUsers: users }: { initialUsers: UserPr
             setMessage(null)
             setIsInviteOpen(true)
           }}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-coral-500 text-white font-bold text-xs shadow-md hover:bg-coral-600 active:scale-95 transition-all duration-200 cursor-pointer"
+          className="inline-flex h-9 shrink-0 items-center gap-2 rounded-[10px] bg-primary px-3.5 text-[13px] font-semibold text-primary-foreground shadow-[var(--highlight)] transition-colors duration-150 hover:bg-coral-400"
         >
-          <UserPlus className="w-4 h-4" />
+          <UserPlus className="size-4" strokeWidth={2.2} />
           <span>Invitar Alumno por Correo</span>
         </button>
       </div>
 
       {/* Invite User Dialog */}
       <Dialog open={isInviteOpen} onOpenChange={setIsInviteOpen}>
-        <DialogContent className="sm:max-w-[425px] bg-ink-950 text-ink-100 border border-ink-800 rounded-[var(--radius)] p-6 shadow-2xl">
+        <DialogContent className="sm:max-w-[425px]">
           <form onSubmit={handleInviteSubmit}>
             <DialogHeader className="space-y-2 mb-4">
               <DialogTitle className="font-display text-xl font-bold text-ink-50">Invitar Alumno al Campus</DialogTitle>
@@ -148,7 +151,7 @@ export function AdminUsersClient({ initialUsers: users }: { initialUsers: UserPr
             </div>
 
             <DialogFooter className="mt-6">
-              <Button type="submit" disabled={loading} className="w-full bg-coral-500 hover:bg-coral-600 text-white font-bold rounded-xl h-11">
+              <Button type="submit" disabled={loading} className="w-full">
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Enviar Invitación Mágica'}
               </Button>
             </DialogFooter>
@@ -157,30 +160,30 @@ export function AdminUsersClient({ initialUsers: users }: { initialUsers: UserPr
       </Dialog>
 
       {/* Users Table Card */}
-      <div className="rounded-[var(--radius)] overflow-hidden border border-ink-800/80 bg-ink-900/60 shadow-lg">
+      <div className="overflow-hidden rounded-[14px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--highlight)]">
         
         {/* Table Search Header */}
-        <div className="p-5 border-b border-ink-800/80 flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] p-3.5">
           <div className="relative w-full sm:w-80">
-            <Search className="w-4 h-4 text-ink-400 absolute left-3.5 top-3.5" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-ink-400" strokeWidth={2} />
             <input 
               type="text" 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Buscar por nombre o correo..." 
-              className="w-full bg-ink-950 border border-ink-800 rounded-xl pl-10 pr-4 py-2 text-xs font-semibold text-ink-100 placeholder:text-ink-500 focus:outline-none focus:border-coral-500"
+              className="h-9 w-full rounded-[10px] border border-[var(--input)] bg-[var(--surface-input)] pl-9 pr-2 text-[12px] font-medium sm:text-[13px] text-ink-100 outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-ink-400 focus:border-ring focus:ring-3 focus:ring-ring/25"
             />
           </div>
 
-          <span className="text-xs font-mono font-bold text-ink-400 hidden sm:inline">
+          <span className="hidden font-mono text-[11px] text-ink-400 tabular-nums sm:inline">
             Total: {filteredUsers.length} Usuarios Registrados
           </span>
         </div>
 
-        {/* Table */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs font-semibold">
-            <thead className="bg-ink-950/80 text-ink-400 uppercase tracking-wider text-[10px] border-b border-ink-800/80">
+        {/* Tabla (desktop) */}
+        <div className="hidden overflow-x-auto sm:block">
+          <table className="w-full text-left text-[13px] font-medium">
+            <thead className="border-b border-[var(--border)] bg-white/[0.02] text-[11px] uppercase tracking-[0.1em] text-ink-400">
               <tr>
                 <th className="py-4 px-6">Usuario</th>
                 <th className="py-4 px-6">Rol</th>
@@ -189,11 +192,11 @@ export function AdminUsersClient({ initialUsers: users }: { initialUsers: UserPr
                 <th className="py-4 px-6 text-right">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-ink-800/60">
+            <tbody className="divide-y divide-white/[0.06]">
               {filteredUsers.map(u => (
-                <tr key={u.id} className="hover:bg-ink-800/40 transition-colors">
+                <tr key={u.id} className="transition-colors duration-150 hover:bg-white/[0.04]">
                   <td className="py-4 px-6 flex items-center gap-3">
-                    <div className={`relative w-9 h-9 rounded-full text-white font-extrabold flex items-center justify-center text-xs shadow-2xs ${u.role === 'admin' ? 'bg-gradient-to-br from-coral-500 via-amber-500 to-coral-600' : 'bg-gradient-to-tr from-ink-700 to-ink-800 text-ink-200'}`}>
+                    <div className={`flex size-8 items-center justify-center rounded-full text-[12px] font-semibold ring-1 ring-white/10 ${u.role === 'admin' ? 'bg-coral-500 text-[#08090c]' : 'bg-white/[0.08] text-ink-100'}`}>
                       {u.role === 'admin' && <Crown className="w-4 h-4 absolute -top-1.5 -right-1 text-amber-400 drop-shadow-md rotate-[15deg]" fill="currentColor" />}
                       {(u.full_name || u.email || 'A').charAt(0).toUpperCase()}
                     </div>
@@ -206,10 +209,10 @@ export function AdminUsersClient({ initialUsers: users }: { initialUsers: UserPr
                   </td>
 
                   <td className="py-4 px-6">
-                    <span className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold border inline-flex items-center gap-1 ${
-                      u.role === 'admin' 
-                        ? 'bg-amber-950/60 text-amber-300 border-amber-800/60' 
-                        : 'bg-ink-800/60 text-ink-300 border-ink-700/60'
+                    <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+                      u.role === 'admin'
+                        ? 'border-coral-500/30 bg-coral-500/10 text-coral-300'
+                        : 'border-white/10 bg-white/[0.05] text-ink-300'
                     }`}>
                       {u.role === 'admin' && <Crown className="w-3 h-3 text-amber-400" />}
                       {u.role === 'admin' ? 'Fundador & Admin' : 'Alumno'}
@@ -217,10 +220,10 @@ export function AdminUsersClient({ initialUsers: users }: { initialUsers: UserPr
                   </td>
 
                   <td className="py-4 px-6">
-                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold border ${
-                      u.status === 'active' 
-                        ? 'bg-emerald-950/60 text-emerald-400 border-emerald-800/60' 
-                        : 'bg-rose-950/60 text-rose-400 border-rose-800/60'
+                    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+                      u.status === 'active'
+                        ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300'
+                        : 'border-rose-500/25 bg-rose-500/10 text-rose-300'
                     }`}>
                       {u.status === 'active' ? (
                         <>
@@ -244,24 +247,26 @@ export function AdminUsersClient({ initialUsers: users }: { initialUsers: UserPr
                         <MoreVertical className="w-4 h-4" />
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="w-48 bg-ink-950 border-ink-800 text-ink-100 rounded-xl shadow-xl">
-                        <DropdownMenuLabel className="text-xs text-ink-400 font-semibold px-3 py-2">
-                          Acciones
-                        </DropdownMenuLabel>
-                        <DropdownMenuSeparator className="bg-ink-800/80" />
-                        <DropdownMenuItem 
-                          onClick={() => handleRoleChange(u.id, u.role)}
-                          className="px-3 py-2 text-sm cursor-pointer hover:bg-ink-900 focus:bg-ink-900 focus:text-white rounded-lg flex items-center gap-2"
-                        >
-                          <UserCog className="w-4 h-4 text-amber-400" />
-                          {u.role === 'admin' ? 'Quitar Admin' : 'Hacer Admin'}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem 
-                          onClick={() => handleStatusChange(u.id, u.status)}
-                          className="px-3 py-2 text-sm cursor-pointer hover:bg-ink-900 focus:bg-ink-900 focus:text-white rounded-lg flex items-center gap-2"
-                        >
-                          <Power className={`w-4 h-4 ${u.status === 'active' ? 'text-rose-400' : 'text-emerald-400'}`} />
-                          {u.status === 'active' ? 'Suspender' : 'Activar'}
-                        </DropdownMenuItem>
+                        <DropdownMenuGroup>
+                          <DropdownMenuLabel className="text-xs text-ink-400 font-semibold px-3 py-2">
+                            Acciones
+                          </DropdownMenuLabel>
+                          <DropdownMenuSeparator className="bg-ink-800/80" />
+                          <DropdownMenuItem 
+                            onClick={() => handleRoleChange(u.id, u.role)}
+                            className="px-3 py-2 text-sm cursor-pointer hover:bg-ink-900 focus:bg-ink-900 focus:text-white rounded-lg flex items-center gap-2"
+                          >
+                            <UserCog className="w-4 h-4 text-amber-400" />
+                            {u.role === 'admin' ? 'Quitar Admin' : 'Hacer Admin'}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem 
+                            onClick={() => handleStatusChange(u.id, u.status)}
+                            className="px-3 py-2 text-sm cursor-pointer hover:bg-ink-900 focus:bg-ink-900 focus:text-white rounded-lg flex items-center gap-2"
+                          >
+                            <Power className={`w-4 h-4 ${u.status === 'active' ? 'text-rose-400' : 'text-emerald-400'}`} />
+                            {u.status === 'active' ? 'Suspender' : 'Activar'}
+                          </DropdownMenuItem>
+                        </DropdownMenuGroup>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </td>
@@ -269,6 +274,49 @@ export function AdminUsersClient({ initialUsers: users }: { initialUsers: UserPr
               ))}
             </tbody>
           </table>
+        </div>
+
+        {/* Filas apiladas (móvil): el estado operativo nunca se va de pantalla */}
+        <div className="divide-y divide-white/[0.06] sm:hidden">
+          {filteredUsers.map((u) => (
+            <div key={u.id} className="space-y-3 p-4">
+              <div className="flex items-center gap-3">
+                <div className={`flex size-8 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold ring-1 ring-white/10 ${u.role === 'admin' ? 'bg-coral-500 text-[#08090c]' : 'bg-white/[0.08] text-ink-100'}`}>
+                  {(u.full_name || u.email || 'A').charAt(0).toUpperCase()}
+                </div>
+                <div className="min-w-0">
+                  <span className="block truncate text-[13px] font-medium text-ink-50">{u.full_name || 'Sin nombre'}</span>
+                  <span className="block truncate font-mono text-[11px] text-ink-400">{u.email}</span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${u.role === 'admin' ? 'border-coral-500/30 bg-coral-500/10 text-coral-300' : 'border-white/10 bg-white/[0.05] text-ink-300'}`}>
+                  {u.role === 'admin' ? 'Fundador & Admin' : 'Alumno'}
+                </span>
+                <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium ${u.status === 'active' ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300' : 'border-rose-500/25 bg-rose-500/10 text-rose-300'}`}>
+                  {u.status === 'active' ? <CheckCircle className="size-3" /> : <Ban className="size-3" />}
+                  {u.status === 'active' ? 'Activo' : 'Suspendido'}
+                </span>
+                <span className="ml-auto font-mono text-[11px] text-ink-500">{formatDate(u.created_at)}</span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => handleRoleChange(u.id, u.role)}
+                  className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-[8px] border border-white/10 bg-white/[0.04] text-[12px] font-medium text-ink-200 transition-colors duration-150 hover:bg-white/[0.08] hover:text-ink-50"
+                >
+                  <UserCog className="size-3.5" /> {u.role === 'admin' ? 'Quitar Admin' : 'Hacer Admin'}
+                </button>
+                <button
+                  onClick={() => handleStatusChange(u.id, u.status)}
+                  className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-[8px] border border-white/10 bg-white/[0.04] text-[12px] font-medium text-ink-200 transition-colors duration-150 hover:bg-white/[0.08] hover:text-ink-50"
+                >
+                  <Power className="size-3.5" /> {u.status === 'active' ? 'Suspender' : 'Activar'}
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
 
       </div>

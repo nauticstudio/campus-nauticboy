@@ -11,7 +11,7 @@ export default async function FavoritesPage() {
   return (
     <div className="p-6 md:p-10 lg:p-12 max-w-7xl mx-auto mb-20">
       <header className="mb-8">
-        <h1 className="font-display text-2xl md:text-3xl font-semibold tracking-quant text-ink-50">
+        <h1 className="font-display text-2xl md:text-[28px] font-semibold tracking-[-0.03em] text-ink-50">
           Favoritos
         </h1>
         <p className="mt-1 text-sm font-medium text-ink-400">
