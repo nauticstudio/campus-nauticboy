@@ -34,3 +34,11 @@ Esta es una revisión técnica general con correcciones concentradas en fallos c
 1. Aplicar la migración 00009 en Supabase antes de crear los productos homónimos. El entorno disponible tiene una clave de API service-role, pero carece de conexión SQL, CLI de Supabase y token de administración; esa clave de API no permite ejecutar DDL. No se ha aplicado la migración ni se ha desplegado el código.
 2. La ejecución inicial de ESLint global detectó 31 errores y 116 advertencias, incluidos scripts de habilidades de terceros. Se corrigieron tres errores de tipado en archivos tocados; quedan errores previos en recursos, colecciones, Academy, CourseEditor y otros modales (tipos `any`, efectos de React e impureza durante render). No se silenciaron reglas ni se reescribieron esos módulos.
 3. No se ejecutó una prueba visual con sesión administrativa ni una integración SQL de la migración. Las pruebas automatizadas de base de datos usan respuestas simuladas; la consulta del incidente sí fue contra la base conectada.
+
+## Estado de aplicación (4/11/2026, 14:51)
+
+- ESLint global sin errores (`npm run lint`): se excluyen `.dsh/`, `.impeccable/` y `skills/` como código de terceros, y los tests CommonJS quedan cubiertos por la configuración.
+- `npm test` ejecuta las 13 pruebas de regresión.
+- Tipos reales y estado de formularios sin efectos en Academy, categorías, recursos, colecciones, CourseEditor y los modales de software.
+- El autor de los commits se alinea con la cuenta de Vercel: los deployments estaban bloqueados desde `3552f0d` y la producción quedó congelada en `6bc8fa3`.
+- Pendiente de verificación: migración `00009` en el proyecto Supabase `njiogelciephhpmfaptf`. Al momento de este documento la sonda seguía devolviendo `42P10` y la constraint global `software_products_slug_key` seguía activa.
