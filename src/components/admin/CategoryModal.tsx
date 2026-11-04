@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useMemo, useRef } from 'react'
+import { useState, useMemo, useRef } from 'react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { Loader2, Plus, Image as ImageIcon, Edit3, Upload, RotateCcw, Trash2, Move, ZoomIn, Eye, EyeOff } from 'lucide-react'
@@ -64,12 +64,6 @@ export function CategoryModal({
     setPreviewUrl(newUrl)
   }
 
-  useEffect(() => {
-    setError(null)
-    setPreviewUrl(category?.cover_image_url ?? '')
-    setIsPublished(category?.is_published ?? true)
-  }, [category, open])
-
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
@@ -106,7 +100,7 @@ export function CategoryModal({
         .getPublicUrl(filePath)
 
       setPreviewUrl(publicUrl)
-    } catch (err: any) {
+    } catch (err) {
       console.error('Error al subir imagen:', err)
       setError('No se pudo subir la imagen. Puedes pegar una URL manualmente.')
     } finally {
@@ -435,7 +429,7 @@ export function CategoryNewButton() {
         <Plus className="w-4 h-4" />
         <span>Nueva Categoría</span>
       </button>
-      <CategoryModal open={open} onClose={() => setOpen(false)} />
+      <CategoryModal key={open ? 'open' : 'closed'} open={open} onClose={() => setOpen(false)} />
     </>
   )
 }
@@ -452,7 +446,7 @@ export function CategoryEditButton({ category }: { category: CategoryRow }) {
       >
         <Edit3 className="w-4 h-4" />
       </button>
-      <CategoryModal open={open} onClose={() => setOpen(false)} category={category} />
+      <CategoryModal key={open ? 'open' : 'closed'} open={open} onClose={() => setOpen(false)} category={category} />
     </>
   )
 }

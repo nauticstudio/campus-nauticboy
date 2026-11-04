@@ -13,17 +13,18 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
+import type { SoftwareItem } from '@/lib/data/software'
 import { updateSoftwareItemAction } from '@/app/actions/software'
 
 export function InlineEditSoftwareItemModal({
   item,
 }: {
-  item: any
+  item: SoftwareItem
 }) {
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   
-  const [itemType, setItemType] = useState(item.item_type || 'expansion')
+  const [itemType, setItemType] = useState<string>(item.item_type || 'expansion')
 
   const handleUpdateItem = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()

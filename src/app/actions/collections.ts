@@ -7,6 +7,10 @@ export type CollectionActionResult =
   | { success: true; id?: string; slug?: string }
   | { success: false; error: string }
 
+function exceptionMessage(error: unknown, fallback: string): string {
+  return error instanceof Error && error.message ? error.message : fallback
+}
+
 function slugify(text: string) {
   const base = text
     .toLowerCase()
@@ -75,9 +79,9 @@ export async function createCollectionAction(formData: FormData): Promise<Collec
     revalidatePath('/academy/[slug]/[collectionSlug]', 'page')
 
     return { success: true, id: inserted.id, slug: inserted.slug }
-  } catch (err: any) {
+  } catch (err) {
     console.error('[createCollectionAction] Excepción:', err)
-    return { success: false, error: err?.message || 'Error inesperado al crear la colección.' }
+    return { success: false, error: exceptionMessage(err, 'Error inesperado al crear la colección.') }
   }
 }
 
@@ -121,9 +125,9 @@ export async function updateCollectionAction(formData: FormData): Promise<Collec
     revalidatePath('/academy/[slug]/[collectionSlug]', 'page')
 
     return { success: true }
-  } catch (err: any) {
+  } catch (err) {
     console.error('[updateCollectionAction] Excepción:', err)
-    return { success: false, error: err?.message || 'Error inesperado al actualizar la colección.' }
+    return { success: false, error: exceptionMessage(err, 'Error inesperado al actualizar la colección.') }
   }
 }
 
@@ -153,8 +157,8 @@ export async function deleteCollectionAction(id: string): Promise<CollectionActi
     revalidatePath('/academy/[slug]/[collectionSlug]', 'page')
 
     return { success: true }
-  } catch (err: any) {
+  } catch (err) {
     console.error('[deleteCollectionAction] Excepción:', err)
-    return { success: false, error: err?.message || 'Error inesperado al eliminar la colección.' }
+    return { success: false, error: exceptionMessage(err, 'Error inesperado al eliminar la colección.') }
   }
 }

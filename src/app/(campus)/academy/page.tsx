@@ -3,6 +3,19 @@ import { Reveal } from '@/components/motion/Reveal'
 import { StaggerGroup, StaggerItem } from '@/components/motion/Stagger'
 import { CategoryCard, type CategoryCardData } from '@/components/campus/CategoryCard'
 
+type CategoryRow = {
+  id: string
+  name: string
+  slug: string
+  icon: string | null
+  icon_url: string | null
+  cover_image_url: string | null
+  accent_color: CategoryCardData['accent_color'] | null
+  description: string | null
+  blurb: string | null
+  is_published: boolean | null
+}
+
 export default async function AcademyPage() {
   const supabase = await createClient()
 
@@ -26,14 +39,16 @@ export default async function AcademyPage() {
     if (r.category_id) counts[r.category_id] = (counts[r.category_id] || 0) + 1
   })
 
-  const pluginsCategoryId = dbCategories?.find((c: any) => c.slug === 'plugins')?.id
+  const categoryRows = (dbCategories ?? []) as CategoryRow[]
+
+  const pluginsCategoryId = categoryRows.find((c) => c.slug === 'plugins')?.id
   if (pluginsCategoryId) {
     counts[pluginsCategoryId] = (counts[pluginsCategoryId] || 0) + softwareCount
   }
 
-  const visibleCategories = (dbCategories || []).filter((cat: any) => cat.is_published !== false)
+  const visibleCategories = categoryRows.filter((cat) => cat.is_published !== false)
 
-  const categories: CategoryCardData[] = visibleCategories.map((cat: any) => ({
+  const categories: CategoryCardData[] = visibleCategories.map((cat) => ({
     name: cat.name,
     slug: cat.slug,
     description: cat.blurb?.trim() || cat.description || 'Explora recursos de esta categoría.',

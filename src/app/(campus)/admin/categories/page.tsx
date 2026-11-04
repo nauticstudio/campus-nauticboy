@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { Shield, Package, ImageOff } from 'lucide-react'
-import { CategoryNewButton, CategoryEditButton } from '@/components/admin/CategoryModal'
+import { CategoryNewButton, CategoryEditButton, type CategoryRow } from '@/components/admin/CategoryModal'
 import { SmartIcon } from '@/components/ui/smart-icon'
 
 export default async function AdminCategoriesPage() {
@@ -76,7 +76,7 @@ export default async function AdminCategoriesPage() {
                     {cat.blurb && <p className="text-[11px] text-ink-400 mt-1 line-clamp-1">{cat.blurb}</p>}
                   </div>
                 </div>
-                <CategoryEditButton category={cat as any} />
+                <CategoryEditButton category={cat as CategoryRow} />
               </div>
             </div>
           )

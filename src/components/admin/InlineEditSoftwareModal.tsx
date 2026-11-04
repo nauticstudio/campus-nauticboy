@@ -13,14 +13,15 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
+import type { SoftwareManufacturer, SoftwareProduct } from '@/lib/data/software'
 import { updateSoftwareProductAction } from '@/app/actions/software'
 
 export function InlineEditSoftwareModal({
   product,
   manufacturers,
 }: {
-  product: any
-  manufacturers: any[]
+  product: SoftwareProduct
+  manufacturers: SoftwareManufacturer[]
 }) {
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)

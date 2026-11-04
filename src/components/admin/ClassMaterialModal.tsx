@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import {
   Dialog,
   DialogContent,
@@ -45,6 +45,24 @@ const COMMON_FILE_TYPES = [
   'Documento / Notas PDF',
 ]
 
+let fileRowSequence = 0
+
+function blankFileRow(fileType: string = COMMON_FILE_TYPES[0]): ClassMaterialFile {
+  fileRowSequence += 1
+  return {
+    id: `file_${fileRowSequence}`,
+    title: '',
+    url: '',
+    file_type: fileType,
+    file_size: '',
+    note: '',
+  }
+}
+
+function todayIso(): string {
+  return new Date().toISOString().split('T')[0]
+}
+
 export function ClassMaterialModal({
   open,
   onOpenChange,
@@ -54,80 +72,21 @@ export function ClassMaterialModal({
 }: ClassMaterialModalProps) {
   const isEditing = Boolean(materialToEdit)
 
-  const [studentId, setStudentId] = useState<string>('')
-  const [title, setTitle] = useState<string>('')
-  const [description, setDescription] = useState<string>('')
-  const [sessionDate, setSessionDate] = useState<string>(
-    new Date().toISOString().split('T')[0]
+  // El modal se remonta al abrir (key en ClassMaterialsList), así que el estado
+  // inicial se deriva de las props en lugar de sincronizarse con un efecto.
+  const [studentId, setStudentId] = useState<string>(materialToEdit?.student_id ?? students[0]?.id ?? '')
+  const [title, setTitle] = useState<string>(materialToEdit?.title ?? '')
+  const [description, setDescription] = useState<string>(materialToEdit?.description ?? '')
+  const [sessionDate, setSessionDate] = useState<string>(materialToEdit?.session_date ?? todayIso())
+  const [isPublished, setIsPublished] = useState<boolean>(materialToEdit?.is_published ?? true)
+  const [files, setFiles] = useState<ClassMaterialFile[]>(
+    materialToEdit?.files && materialToEdit.files.length > 0 ? materialToEdit.files : [blankFileRow()]
   )
-  const [isPublished, setIsPublished] = useState<boolean>(true)
-  const [files, setFiles] = useState<ClassMaterialFile[]>([
-    {
-      id: `file_${Date.now()}_1`,
-      title: '',
-      url: '',
-      file_type: 'Proyecto Ableton Live (.als / .zip)',
-      file_size: '',
-      note: '',
-    },
-  ])
   const [loading, setLoading] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
 
-  // Populate form on edit or reset on create
-  useEffect(() => {
-    if (materialToEdit) {
-      setStudentId(materialToEdit.student_id)
-      setTitle(materialToEdit.title)
-      setDescription(materialToEdit.description || '')
-      setSessionDate(materialToEdit.session_date)
-      setIsPublished(materialToEdit.is_published)
-      setFiles(
-        materialToEdit.files.length > 0
-          ? materialToEdit.files
-          : [
-              {
-                id: `file_${Date.now()}_1`,
-                title: '',
-                url: '',
-                file_type: 'Proyecto Ableton Live (.als / .zip)',
-                file_size: '',
-                note: '',
-              },
-            ]
-      )
-    } else {
-      setStudentId(students[0]?.id || '')
-      setTitle('')
-      setDescription('')
-      setSessionDate(new Date().toISOString().split('T')[0])
-      setIsPublished(true)
-      setFiles([
-        {
-          id: `file_${Date.now()}_1`,
-          title: '',
-          url: '',
-          file_type: 'Proyecto Ableton Live (.als / .zip)',
-          file_size: '',
-          note: '',
-        },
-      ])
-    }
-    setErrorMsg(null)
-  }, [materialToEdit, students, open])
-
   const addFileRow = () => {
-    setFiles((prev) => [
-      ...prev,
-      {
-        id: `file_${Date.now()}_${prev.length + 1}`,
-        title: '',
-        url: '',
-        file_type: 'Stems de Audio (ZIP)',
-        file_size: '',
-        note: '',
-      },
-    ])
+    setFiles((prev) => [...prev, blankFileRow('Stems de Audio (ZIP)')])
   }
 
   const removeFileRow = (id: string) => {

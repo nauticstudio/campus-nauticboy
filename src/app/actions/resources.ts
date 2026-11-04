@@ -25,6 +25,10 @@ export type ResourceActionResult =
   | { success: true; id?: string }
   | { success: false; error: string }
 
+function exceptionMessage(error: unknown, fallback: string): string {
+  return error instanceof Error && error.message ? error.message : fallback
+}
+
 function parseFileSizeToBytes(fileSizeStr: string | null | undefined): number | null {
   if (!fileSizeStr) return null
   const cleaned = fileSizeStr.replace(/,/g, '.').trim()
@@ -190,9 +194,9 @@ export async function createUnifiedResourceAction(formData: FormData): Promise<R
     revalidatePath('/academy/[slug]', 'page')
     revalidatePath('/academy/[slug]/[collectionSlug]', 'page')
     return { success: true }
-  } catch (err: any) {
+  } catch (err) {
     console.error('[createUnifiedResourceAction] Exception:', err)
-    return { success: false, error: err?.message || 'Error inesperado al crear el recurso.' }
+    return { success: false, error: exceptionMessage(err, 'Error inesperado al crear el recurso.') }
   }
 }
 
@@ -250,7 +254,7 @@ export async function updateUnifiedResourceAction(formData: FormData): Promise<R
       if (universalDelete && universalId) {
         await auth.admin.from('resources').delete().eq('id', universalId)
       } else if (universalId) {
-        const updatePayload: Record<string, any> = {
+        const updatePayload: Record<string, unknown> = {
           title,
           description,
           thumbnail_url: thumbnailUrl,
@@ -314,7 +318,7 @@ export async function updateUnifiedResourceAction(formData: FormData): Promise<R
       await auth.admin.from('resources').delete().eq('id', macId)
     } else if (macId) {
       // Actualizar registro macOS existente
-      const updatePayload: Record<string, any> = {
+      const updatePayload: Record<string, unknown> = {
         title,
         description,
         thumbnail_url: thumbnailUrl,
@@ -365,7 +369,7 @@ export async function updateUnifiedResourceAction(formData: FormData): Promise<R
       await auth.admin.from('resources').delete().eq('id', winId)
     } else if (winId) {
       // Actualizar registro Windows existente
-      const updatePayload: Record<string, any> = {
+      const updatePayload: Record<string, unknown> = {
         title,
         description,
         thumbnail_url: thumbnailUrl,
@@ -415,9 +419,9 @@ export async function updateUnifiedResourceAction(formData: FormData): Promise<R
     revalidatePath('/academy/[slug]', 'page')
     revalidatePath('/academy/[slug]/[collectionSlug]', 'page')
     return { success: true }
-  } catch (err: any) {
+  } catch (err) {
     console.error('[updateUnifiedResourceAction] Exception:', err)
-    return { success: false, error: err?.message || 'Error al actualizar recurso unificado.' }
+    return { success: false, error: exceptionMessage(err, 'Error al actualizar recurso unificado.') }
   }
 }
 
@@ -441,9 +445,9 @@ export async function deleteUnifiedResourceAction(ids: string[]): Promise<Resour
     revalidatePath('/academy')
     revalidatePath('/academy/[slug]', 'page')
     return { success: true }
-  } catch (err: any) {
+  } catch (err) {
     console.error('[deleteUnifiedResourceAction] Exception:', err)
-    return { success: false, error: err?.message || 'Error al eliminar recursos.' }
+    return { success: false, error: exceptionMessage(err, 'Error al eliminar recursos.') }
   }
 }
 
@@ -525,9 +529,9 @@ export async function createResourceAction(formData: FormData): Promise<Resource
     revalidatePath('/academy/[slug]', 'page')
     revalidatePath('/academy/[slug]/[collectionSlug]', 'page')
     return { success: true, id: inserted.id }
-  } catch (err: any) {
+  } catch (err) {
     console.error('[createResourceAction] Exception:', err)
-    return { success: false, error: err?.message || 'Error inesperado al crear el recurso.' }
+    return { success: false, error: exceptionMessage(err, 'Error inesperado al crear el recurso.') }
   }
 }
 
@@ -562,7 +566,7 @@ export async function updateResourceAction(formData: FormData): Promise<Resource
     else if (platform === 'windows') tags = ['windows']
     else tags = ['macos', 'windows']
 
-    const updatePayload: Record<string, any> = {
+    const updatePayload: Record<string, unknown> = {
       title,
       description,
       thumbnail_url: thumbnailUrl,
@@ -604,9 +608,9 @@ export async function updateResourceAction(formData: FormData): Promise<Resource
     revalidatePath('/academy')
     revalidatePath('/academy/[slug]', 'page')
     return { success: true }
-  } catch (err: any) {
+  } catch (err) {
     console.error('[updateResourceAction] Exception:', err)
-    return { success: false, error: err?.message || 'Error inesperado al actualizar el recurso.' }
+    return { success: false, error: exceptionMessage(err, 'Error inesperado al actualizar el recurso.') }
   }
 }
 
@@ -631,9 +635,9 @@ export async function deleteResourceAction(id: string): Promise<ResourceActionRe
     revalidatePath('/academy')
     revalidatePath('/academy/[slug]', 'page')
     return { success: true }
-  } catch (err: any) {
+  } catch (err) {
     console.error('[deleteResourceAction] Exception:', err)
-    return { success: false, error: err?.message || 'Error al eliminar el recurso.' }
+    return { success: false, error: exceptionMessage(err, 'Error al eliminar el recurso.') }
   }
 }
 

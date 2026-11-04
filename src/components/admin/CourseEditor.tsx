@@ -39,6 +39,13 @@ type ModuleType = {
   isPublished: boolean
 }
 
+type CourseModuleInput = {
+  id: string
+  title: string
+  description: string | null
+  is_published: boolean
+}
+
 function SortableModuleItem({ 
   module, 
   onToggleVisibility 
@@ -126,12 +133,12 @@ export function CourseEditor({
   initialModules = [],
 }: {
   courseId: string
-  initialModules?: any[]
+  initialModules?: CourseModuleInput[]
 }) {
   const [modules, setModules] = useState<ModuleType[]>(initialModules.map(m => ({
     id: m.id,
     title: m.title,
-    description: m.description,
+    description: m.description ?? '',
     isPublished: m.is_published
   })))
   
@@ -151,8 +158,8 @@ export function CourseEditor({
     const { active, over } = event
 
     if (over && active.id !== over.id) {
-      const oldIndex = modules.findIndex((i: any) => i.id === active.id)
-      const newIndex = modules.findIndex((i: any) => i.id === over.id)
+      const oldIndex = modules.findIndex((i) => i.id === active.id)
+      const newIndex = modules.findIndex((i) => i.id === over.id)
       
       const newModules = arrayMove(modules, oldIndex, newIndex)
       setModules(newModules)
@@ -196,11 +203,11 @@ export function CourseEditor({
   }
 
   const toggleVisibility = async (id: string) => {
-    const module = modules.find(m => m.id === id)
-    if (!module) return
+    const targetModule = modules.find(m => m.id === id)
+    if (!targetModule) return
 
     setModules(modules.map(m => m.id === id ? { ...m, isPublished: !m.isPublished } : m))
-    await updateModuleVisibilityAction(courseId, id, !module.isPublished)
+    await updateModuleVisibilityAction(courseId, id, !targetModule.isPublished)
   }
 
   return (

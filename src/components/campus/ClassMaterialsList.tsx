@@ -220,6 +220,7 @@ export function ClassMaterialsList({
       {/* Admin Modal */}
       {showAdminUI && (
         <ClassMaterialModal
+          key={`${isModalOpen ? 'open' : 'closed'}-${editingMaterial?.id ?? 'new'}`}
           open={isModalOpen}
           onOpenChange={setIsModalOpen}
           materialToEdit={editingMaterial}
