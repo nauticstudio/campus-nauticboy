@@ -12,6 +12,7 @@ import {
   DialogTrigger,
   DialogFooter,
 } from "@/components/ui/dialog"
+import { PdfResourceFields } from './PdfResourceFields'
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { createUnifiedResourceAction } from '@/app/actions/resources'
@@ -40,10 +41,12 @@ export function InlineCreateResourceModal({
 }) {
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [thumbnailUrl, setThumbnailUrl] = useState('')
   const [imgError, setImgError] = useState(false)
   const [activeTab, setActiveTab] = useState<'both' | 'macos' | 'windows'>('both')
 
+  const isPdf = ['pdf', 'pdfs'].includes(categorySlug?.toLowerCase().trim() || '')
   const isUniversal = isUniversalCategory(categorySlug)
 
   // Estados dinámicos para auto-completado de Volumen / Versión
@@ -81,22 +84,32 @@ export function InlineCreateResourceModal({
 
   const handleCreate = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (loading) return
+    setError(null)
     setLoading(true)
     const formData = new FormData(e.currentTarget)
     formData.append('category_id', categoryId)
     if (isUniversal) {
-      formData.append('mode', 'universal')
+      formData.set('mode', 'universal')
     }
+    if (isPdf) formData.set('mode', 'pdf')
     if (collectionId) {
       formData.set('collection_id', collectionId)
     }
-    const res = await createUnifiedResourceAction(formData)
-    setLoading(false)
+    let res
+    try {
+      res = await createUnifiedResourceAction(formData)
+    } catch {
+      setError('No se pudo guardar. Comprueba la conexión e inténtalo de nuevo.')
+      return
+    } finally {
+      setLoading(false)
+    }
     if (res.success) {
       setOpen(false)
       window.location.reload()
     } else {
-      alert(res.error)
+      setError(res.error)
     }
   }
 
@@ -104,7 +117,7 @@ export function InlineCreateResourceModal({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] bg-coral-500 text-primary-foreground font-bold text-xs hover:bg-coral-600 transition-all shadow-[0_4px_16px_rgba(255,98,19,0.35)] active:scale-95 cursor-pointer">
         <Plus className="w-4 h-4" />
-        <span>Añadir Recurso</span>
+        <span>{isPdf ? 'Añadir PDF' : 'Añadir Recurso'}</span>
       </DialogTrigger>
 
       <DialogContent className="sm:max-w-[560px] bg-[var(--surface)] text-ink-100 rounded-[var(--radius)] p-6 border border-white/10 shadow-2xl">
@@ -115,10 +128,10 @@ export function InlineCreateResourceModal({
           <DialogHeader className="space-y-2 mb-4">
             <DialogTitle className="text-xl font-bold font-display text-ink-50 flex items-center gap-2">
               <Plus className="w-5 h-5 text-coral-400" />
-              Nuevo Recurso en {collectionName ? `${collectionName} (${categoryName})` : categoryName}
+              {isPdf ? 'Añadir PDF' : `Nuevo Recurso en ${collectionName ? `${collectionName} (${categoryName})` : categoryName}`}
             </DialogTitle>
             <DialogDescription className="text-xs font-medium text-ink-400">
-              {collectionName ? (
+              {isPdf ? (collectionName ? `El documento se añadirá a «${collectionName}».` : 'Añade una guía, un manual o material de lectura con un único enlace al PDF.') : collectionName ? (
                 <>Este recurso se agregará directamente dentro de la colección <strong className="text-coral-300">{collectionName}</strong>.</>
               ) : isUniversal ? (
                 categorySlug?.toLowerCase() === 'samples'
@@ -131,6 +144,10 @@ export function InlineCreateResourceModal({
           </DialogHeader>
 
           <div className="space-y-4 max-h-[65vh] overflow-y-auto pr-1">
+            {isPdf ? (
+              <PdfResourceFields collectionId={collectionId} collections={availableCollections} />
+            ) : <>
+
             {/* General Info Card */}
             <div className="p-3.5 rounded-[12px] bg-[var(--surface-elevated)] border border-white/10 space-y-3">
               {/* Indicador visual destacado de colección pre-asignada */}
@@ -466,8 +483,10 @@ export function InlineCreateResourceModal({
                 )}
               </>
             )}
+            </>}
           </div>
 
+          {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
           <DialogFooter className="mt-5 gap-2">
             <Button
               type="button"
@@ -488,7 +507,7 @@ export function InlineCreateResourceModal({
                   Guardando...
                 </>
               ) : (
-                'Publicar Recurso'
+                isPdf ? 'Publicar PDF' : 'Publicar Recurso'
               )}
             </Button>
           </DialogFooter>

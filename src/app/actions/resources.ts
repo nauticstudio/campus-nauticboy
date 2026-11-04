@@ -1,6 +1,7 @@
 'use server'
 
 import { z } from 'zod'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { revalidatePath } from 'next/cache'
 import { checkAdmin } from '@/server/auth/guards'
 import { extractVolumeNumber } from '@/lib/utils/volume'
@@ -14,6 +15,12 @@ function slugify(text: string) {
 
 function extractDriveId(input: string): string {
   const trimmed = input.trim()
+  try {
+    const url = new URL(trimmed)
+    if (url.hostname !== 'drive.google.com') return trimmed
+  } catch {
+    return trimmed
+  }
   const match1 = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)
   if (match1?.[1]) return match1[1]
   const match2 = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/)
@@ -41,6 +48,57 @@ function parseFileSizeToBytes(fileSizeStr: string | null | undefined): number | 
   return Math.round(num * 1024 * 1024 * 1024)
 }
 
+const pdfSchema = z.object({
+  title: z.string().trim().min(2, 'El título debe tener al menos 2 caracteres.'),
+  category_id: z.string().uuid('Categoría no válida.'),
+  universal_id: z.string().uuid('Documento no válido.').optional(),
+  collection_id: z.union([z.string().uuid(), z.literal('')]).default(''),
+  download_url: z.string().trim().url('Introduce un enlace válido al PDF.')
+    .regex(/^https?:\/\//i, 'El enlace debe usar HTTP o HTTPS.'),
+  description: z.string().trim().default(''),
+  thumbnail_url: z.union([z.string().trim().url(), z.literal('')]).default(''),
+  file_name: z.string().trim().regex(/^(?:.*\.pdf)?$/i, 'El nombre del archivo debe terminar en .pdf.').default(''),
+  file_size: z.string().trim().refine(value => value === '' || (
+    Number.isFinite(Number(value)) && Number(value) >= 0 &&
+    Number.isSafeInteger(Math.round(Number(value) * 1024 * 1024))
+  ), 'Introduce un tamaño válido en MB.').default(''),
+})
+
+async function savePdfResource(formData: FormData, admin: SupabaseClient, updating: boolean): Promise<ResourceActionResult> {
+  const parsed = pdfSchema.safeParse(Object.fromEntries(formData))
+  if (!parsed.success) return { success: false, error: parsed.error.issues[0].message }
+  const pdf = parsed.data
+  if (updating && !pdf.universal_id) return { success: false, error: 'Documento no válido.' }
+
+  const payload = {
+    title: pdf.title,
+    description: pdf.description || null,
+    category_id: pdf.category_id,
+    collection_id: pdf.collection_id || null,
+    thumbnail_url: pdf.thumbnail_url || null,
+    storage_provider: 'google_drive',
+    storage_path: extractDriveId(pdf.download_url),
+    file_name: pdf.file_name || `${pdf.title}.pdf`,
+    file_extension: 'pdf',
+    file_size: pdf.file_size === '' ? null : Math.round(Number(pdf.file_size) * 1024 * 1024),
+    software: null,
+    version: null,
+    tags: ['universal', 'pdf'],
+  }
+  const query = updating
+    ? admin.from('resources').update({ ...payload, updated_at: new Date().toISOString() }).eq('id', pdf.universal_id!)
+    : admin.from('resources').insert({ ...payload, slug: `${slugify(pdf.title)}-${crypto.randomUUID()}`, is_published: true, is_restricted: false })
+  const { data, error } = await query.select('id').single()
+  if (error) {
+    console.error('[savePdfResource] DB:', error)
+    return { success: false, error: error.code === '23505' ? 'Este archivo ya está cargado en la biblioteca.' : 'No se pudo guardar el PDF.' }
+  }
+  revalidatePath('/academy')
+  revalidatePath('/academy/[slug]', 'page')
+  revalidatePath('/academy/[slug]/[collectionSlug]', 'page')
+  return { success: true, id: data.id }
+}
+
 /**
  * Crea un recurso unificado que puede incluir instalador para macOS, Windows o ambos.
  */
@@ -48,6 +106,8 @@ export async function createUnifiedResourceAction(formData: FormData): Promise<R
   try {
     const auth = await checkAdmin()
     if (!auth.ok) return { success: false, error: auth.error }
+
+    if (formData.get('mode') === 'pdf') return await savePdfResource(formData, auth.admin, false)
 
     const title = (formData.get('title') as string)?.trim()
     const categoryId = (formData.get('category_id') as string)?.trim()
@@ -207,6 +267,8 @@ export async function updateUnifiedResourceAction(formData: FormData): Promise<R
   try {
     const auth = await checkAdmin()
     if (!auth.ok) return { success: false, error: auth.error }
+
+    if (formData.get('mode') === 'pdf') return await savePdfResource(formData, auth.admin, true)
 
     const title = (formData.get('title') as string)?.trim()
     const categoryId = (formData.get('category_id') as string)?.trim()

@@ -12,6 +12,7 @@ import {
   DialogTrigger,
   DialogFooter,
 } from "@/components/ui/dialog"
+import { PdfResourceFields } from './PdfResourceFields'
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { updateUnifiedResourceAction, deleteUnifiedResourceAction } from '@/app/actions/resources'
@@ -60,11 +61,15 @@ export function InlineEditResourceModal({
 }) {
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [deleting, setDeleting] = useState(false)
   const [thumbnailUrl, setThumbnailUrl] = useState(group.thumbnail_url || '')
   const [imgError, setImgError] = useState(false)
 
+  const isPdf = ['pdf', 'pdfs'].includes(categorySlug?.toLowerCase().trim() || '')
   const isUniversal = Boolean(group.universalResource) || isUniversalCategory(categorySlug)
+
+  const pdfResource = group.universalResource || group.macResource || group.winResource || undefined
 
   // Universal State & Auto-detect Volume
   const detectedVol = extractVolumeNumber(group.title) ?? extractVolumeNumber(group.universalResource?.file_name)
@@ -100,11 +105,16 @@ export function InlineEditResourceModal({
 
   const handleUpdate = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (loading) return
+    setError(null)
     setLoading(true)
     const formData = new FormData(e.currentTarget)
     formData.append('category_id', group.category_id)
 
-    if (isUniversal) {
+    if (isPdf) {
+      formData.set('mode', 'pdf')
+      if (pdfResource) formData.set('universal_id', pdfResource.id)
+    } else if (isUniversal) {
       formData.append('mode', 'universal')
       if (group.universalResource?.id) formData.append('universal_id', group.universalResource.id)
       formData.set('download_url', universalDownloadUrl)
@@ -118,13 +128,20 @@ export function InlineEditResourceModal({
       if (winDelete) formData.append('win_delete', 'true')
     }
 
-    const res = await updateUnifiedResourceAction(formData)
-    setLoading(false)
+    let res
+    try {
+      res = await updateUnifiedResourceAction(formData)
+    } catch {
+      setError('No se pudo guardar. Comprueba la conexión e inténtalo de nuevo.')
+      return
+    } finally {
+      setLoading(false)
+    }
     if (res.success) {
       setOpen(false)
       window.location.reload()
     } else {
-      alert(res.error)
+      setError(res.error)
     }
   }
 
@@ -144,7 +161,7 @@ export function InlineEditResourceModal({
       setOpen(false)
       window.location.reload()
     } else {
-      alert(res.error)
+      setError(res.error)
     }
   }
 
@@ -165,16 +182,20 @@ export function InlineEditResourceModal({
           <DialogHeader className="space-y-2 mb-4">
             <DialogTitle className="text-xl font-bold font-display text-ink-50 flex items-center gap-2">
               <Pencil className="w-5 h-5 text-coral-400" />
-              Editar {isUniversal ? 'Recurso' : 'Recurso Unificado'}
+              Editar {isPdf ? 'PDF' : isUniversal ? 'Recurso' : 'Recurso Unificado'}
             </DialogTitle>
             <DialogDescription className="text-xs font-medium text-ink-400">
-              {isUniversal
+              {isPdf ? 'Actualiza el documento y su enlace al PDF.' : isUniversal
                 ? 'Actualiza los datos o cambia el enlace de descarga del recurso.'
                 : 'Actualiza datos generales o gestiona las descargas para macOS y Windows.'}
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 max-h-[65vh] overflow-y-auto pr-1">
+            {isPdf ? (
+              <PdfResourceFields resource={pdfResource} collections={availableCollections} />
+            ) : <>
+
             {/* General Info */}
             <div className="p-3.5 rounded-[12px] bg-[var(--surface-elevated)] border border-white/10 space-y-3">
               <div>
@@ -522,8 +543,10 @@ export function InlineEditResourceModal({
                 </div>
               </>
             )}
+            </>}
           </div>
 
+          {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
           <DialogFooter className="mt-5 flex items-center justify-between sm:justify-between w-full gap-2">
             <Button
               type="button"
