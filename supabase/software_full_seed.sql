@@ -34,9 +34,9 @@ CREATE TABLE IF NOT EXISTS software_tags (
 -- 4. SOFTWARE PRODUCTS
 CREATE TABLE IF NOT EXISTS software_products (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  manufacturer_id UUID NOT NULL REFERENCES software_manufacturers(id) ON DELETE CASCADE,
+  manufacturer_id UUID NOT NULL REFERENCES software_manufacturers(id) ON DELETE RESTRICT,
   name TEXT NOT NULL,
-  slug TEXT NOT NULL UNIQUE,
+  slug TEXT NOT NULL,
   tagline TEXT,
   description TEXT,
   cover_image_url TEXT,
@@ -48,7 +48,8 @@ CREATE TABLE IF NOT EXISTS software_products (
   is_featured BOOLEAN DEFAULT false,
   is_published BOOLEAN DEFAULT true,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT software_products_manufacturer_slug_key UNIQUE (manufacturer_id, slug)
 );
 
 -- 5. SOFTWARE ITEMS
@@ -144,7 +145,7 @@ VALUES (
   'Windows 10/11 (64-bit) | macOS 12+ (Apple Silicon Native)',
   ARRAY['VST3', 'AU', 'AAX'],
   true
-) ON CONFLICT (slug) DO NOTHING;
+) ON CONFLICT (manufacturer_id, slug) DO NOTHING;
 
 -- VPS AVENGER 2
 INSERT INTO software_products (id, manufacturer_id, name, slug, tagline, description, cover_image_url, version, compatibility, formats, is_featured)
@@ -160,7 +161,7 @@ VALUES (
   'Windows 10/11 | macOS 11+ (Intel & M1/M2/M3)',
   ARRAY['VST3', 'AU', 'AAX'],
   true
-) ON CONFLICT (slug) DO NOTHING;
+) ON CONFLICT (manufacturer_id, slug) DO NOTHING;
 
 -- PRO-Q 3
 INSERT INTO software_products (id, manufacturer_id, name, slug, tagline, description, cover_image_url, version, compatibility, formats, is_featured)
@@ -176,7 +177,7 @@ VALUES (
   'Windows 10/11 | macOS 10.13+',
   ARRAY['VST', 'VST3', 'AU', 'AAX'],
   true
-) ON CONFLICT (slug) DO NOTHING;
+) ON CONFLICT (manufacturer_id, slug) DO NOTHING;
 
 -- ITEMS FOR NEXUS 5
 INSERT INTO software_items (product_id, title, item_type, description, file_size, version, download_url, preset_count, genre_tag, sort_order)

@@ -111,7 +111,7 @@ export async function requireAdmin(): Promise<{
 
   const profile = await getProfileForUser(user.id)
 
-  if (!profile || profile.role !== 'admin') {
+  if (!profile || profile.role !== 'admin' || profile.status !== 'active') {
     throw new AuthError('FORBIDDEN', 'No tienes permisos de administrador.')
   }
 
@@ -143,7 +143,7 @@ export async function checkAdmin(): Promise<
 
   if (!base.ok) return base
 
-  if (!base.profile || base.profile.role !== 'admin') {
+  if (!base.profile || base.profile.role !== 'admin' || base.profile.status !== 'active') {
     return { ok: false, code: 'FORBIDDEN', error: 'No tienes permisos de administrador.' }
   }
 

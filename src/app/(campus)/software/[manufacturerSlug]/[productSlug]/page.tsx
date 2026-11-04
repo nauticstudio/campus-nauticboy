@@ -1,7 +1,7 @@
-import { getProductEcosystem } from '@/lib/data/software'
+import { getProductEcosystem, type SoftwareManufacturer } from '@/lib/data/software'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, Download, ShieldCheck, Cpu, HardDrive, Layers, CheckCircle2, FolderArchive, Apple, AppWindow, KeyRound } from 'lucide-react'
+import { ArrowLeft, Download, ShieldCheck, Cpu, HardDrive, Layers, CheckCircle2, FolderArchive, KeyRound } from 'lucide-react'
 import { createAdminClient } from '@/lib/supabase/server'
 import { requireUser } from '@/server/auth/guards'
 import { getAdminViewMode } from '@/app/actions/view-mode'
@@ -40,7 +40,15 @@ export default async function SoftwareProductPage({
   params: Promise<{ manufacturerSlug: string; productSlug: string }>
 }) {
   const { manufacturerSlug, productSlug } = await params
-  const ecosystem = await getProductEcosystem(manufacturerSlug, productSlug)
+  const { profile } = await requireUser()
+  const isAdmin = profile?.role === 'admin'
+
+  let currentViewMode = await getAdminViewMode()
+  if (isAdmin && !currentViewMode) currentViewMode = 'admin'
+  if (!isAdmin) currentViewMode = 'student'
+  const showAdminUI = isAdmin && currentViewMode === 'admin'
+
+  const ecosystem = await getProductEcosystem(manufacturerSlug, productSlug, showAdminUI)
 
   if (!ecosystem) {
     return notFound()
@@ -48,16 +56,7 @@ export default async function SoftwareProductPage({
 
   const { product, manufacturer, grouped } = ecosystem
 
-  const { profile } = await requireUser()
-  const isAdmin = profile?.role === 'admin'
-
-  const { getAdminViewMode } = await import('@/app/actions/view-mode')
-  let currentViewMode = await getAdminViewMode()
-  if (isAdmin && !currentViewMode) currentViewMode = 'admin'
-  if (!isAdmin) currentViewMode = 'student'
-  const showAdminUI = isAdmin && currentViewMode === 'admin'
-
-  let allManufacturers: any[] = []
+  let allManufacturers: SoftwareManufacturer[] = []
   if (showAdminUI) {
     const adminSupabase = await createAdminClient()
     const { data: m } = await adminSupabase.from('software_manufacturers').select('*').order('name')

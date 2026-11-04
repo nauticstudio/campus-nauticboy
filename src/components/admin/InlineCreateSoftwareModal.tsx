@@ -1,6 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
+import type { SoftwareManufacturer } from '@/lib/data/software'
 import { Plus, Loader2, KeyRound, Layers, Cpu, Tag } from 'lucide-react'
 import {
   Dialog,
@@ -15,21 +17,31 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { createSoftwareProductAction } from '@/app/actions/software'
 
-export function InlineCreateSoftwareModal({ manufacturers }: { manufacturers: any[] }) {
+export function InlineCreateSoftwareModal({ manufacturers }: { manufacturers: SoftwareManufacturer[] }) {
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [result, setResult] = useState<{ error?: string; redirectUrl?: string } | null>(null)
 
   const handleCreateProduct = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (loading) return
+    setResult(null)
     setLoading(true)
     const formData = new FormData(e.currentTarget)
-    const res = await createSoftwareProductAction(formData)
-    setLoading(false)
+    let res
+    try {
+      res = await createSoftwareProductAction(formData)
+    } catch {
+      setResult({ error: 'No se pudo guardar. Comprueba la conexión e inténtalo de nuevo.' })
+      return
+    } finally {
+      setLoading(false)
+    }
     if (res.success) {
       setOpen(false)
       window.location.reload()
     } else {
-      alert(res.error)
+      setResult(res)
     }
   }
 
@@ -122,6 +134,12 @@ export function InlineCreateSoftwareModal({ manufacturers }: { manufacturers: an
             </div>
           </div>
 
+          {result?.error && (
+            <div role="alert" className="mt-4 text-sm text-ink-200">
+              <p>{result.error}</p>
+              {result.redirectUrl && <Link href={result.redirectUrl} className="text-coral-400 underline">Abrir registro existente</Link>}
+            </div>
+          )}
           <DialogFooter className="mt-6">
             <Button type="submit" disabled={loading} className="w-full bg-coral-500 hover:bg-coral-600 text-primary-foreground font-bold rounded-[10px] h-11 shadow-lg shadow-coral-500/20">
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Crear Producto'}

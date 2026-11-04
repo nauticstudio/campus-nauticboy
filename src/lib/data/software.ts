@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { requireAdmin } from '@/server/auth/guards'
 
 export type SoftwareManufacturer = {
   id: string
@@ -29,6 +30,7 @@ export type SoftwareProduct = {
   compatibility: string | null
   formats: string[]
   archive_password?: string | null
+  is_published: boolean
   is_featured: boolean
   manufacturer?: SoftwareManufacturer
   categories?: SoftwareCategory[]
@@ -66,33 +68,36 @@ export type SoftwareItem = {
 }
 
 // Fetch all hub data
-export async function getSoftwareHubData() {
-  const supabase = await createClient()
+export async function getSoftwareHubData(includeUnpublished = false) {
+  const supabase = includeUnpublished ? (await requireAdmin()).admin : await createClient()
 
   // Featured Products
-  const { data: featuredProducts } = await supabase
+  const { data: featuredProducts, error: featuredError } = await supabase
     .from('software_products')
     .select('*, manufacturer:software_manufacturers(*)')
     .eq('is_featured', true)
     .eq('is_published', true)
 
   // All Products
-  const { data: allProducts } = await supabase
+  const { data: allProducts, error: productsError } = await supabase
     .from('software_products')
     .select('*, manufacturer:software_manufacturers(*)')
-    .eq('is_published', true)
+    .in('is_published', includeUnpublished ? [true, false] : [true])
     .order('created_at', { ascending: false })
 
   // Manufacturers
-  const { data: manufacturers } = await supabase
+  const { data: manufacturers, error: manufacturersError } = await supabase
     .from('software_manufacturers')
     .select('*')
     .order('name', { ascending: true })
 
   // Categories
-  const { data: categories } = await supabase
+  const { data: categories, error: categoriesError } = await supabase
     .from('software_categories')
     .select('*')
+
+  const error = featuredError || productsError || manufacturersError || categoriesError
+  if (error) throw error
 
   return {
     featuredProducts: (featuredProducts || []) as SoftwareProduct[],
@@ -103,36 +108,40 @@ export async function getSoftwareHubData() {
 }
 
 // Fetch single product ecosystem by slugs
-export async function getProductEcosystem(manufacturerSlug: string, productSlug: string) {
-  const supabase = await createClient()
+export async function getProductEcosystem(manufacturerSlug: string, productSlug: string, includeUnpublished = false) {
+  const supabase = includeUnpublished ? (await requireAdmin()).admin : await createClient()
 
   // Get Manufacturer
-  const { data: manufacturer } = await supabase
+  const { data: manufacturer, error: manufacturerError } = await supabase
     .from('software_manufacturers')
     .select('*')
     .eq('slug', manufacturerSlug)
     .single()
 
+  if (manufacturerError && manufacturerError.code !== 'PGRST116') throw manufacturerError
   if (!manufacturer) return null
 
   // Get Product
-  const { data: product } = await supabase
+  const { data: product, error: productError } = await supabase
     .from('software_products')
     .select('*')
     .eq('manufacturer_id', manufacturer.id)
     .eq('slug', productSlug)
-    .eq('is_published', true)
+    .in('is_published', includeUnpublished ? [true, false] : [true])
     .single()
 
+  if (productError && productError.code !== 'PGRST116') throw productError
   if (!product) return null
 
   // Get Product Items (Ecosystem: Installers, Factory, Expansions)
-  const { data: items } = await supabase
+  const { data: items, error: itemsError } = await supabase
     .from('software_items')
     .select('*')
     .eq('product_id', product.id)
-    .eq('is_published', true)
+    .in('is_published', includeUnpublished ? [true, false] : [true])
     .order('sort_order', { ascending: true })
+
+  if (itemsError) throw itemsError
 
   const typedItems = (items || []) as SoftwareItem[]
 

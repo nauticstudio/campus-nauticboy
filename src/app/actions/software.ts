@@ -55,7 +55,7 @@ export async function createManufacturerAction(formData: FormData): Promise<Acti
   try {
     const adminSupabase = await verifyAdmin()
     const name = gStr(formData, 'name')
-    if (!name || name.length < 2) {
+    if (!name || name.length < 2 || !slugify(name)) {
       console.error('[software] createManufacturer: nombre inválido')
       return { success: false, error: 'El nombre del fabricante debe tener al menos 2 caracteres.' }
     }
@@ -69,9 +69,19 @@ export async function createManufacturerAction(formData: FormData): Promise<Acti
         description: gStr(formData, 'description') || null,
       })
 
+    if (error?.code === '23505') {
+      const { data: existing } = await adminSupabase.from('software_manufacturers')
+        .select('name, slug').eq('slug', slugify(name)).maybeSingle()
+      if (existing) return {
+        success: false,
+        error: `El fabricante «${existing.name}» ya existe. Puedes abrir su catálogo.`,
+        redirectUrl: `/academy/plugins?manufacturer=${encodeURIComponent(existing.slug)}#catalog-grid`,
+      }
+    }
     if (error) throw error
     revalidatePath('/admin/software')
     revalidatePath('/software')
+    revalidatePath('/software/[manufacturerSlug]/[productSlug]', 'page')
     revalidatePath('/academy/plugins')
     return { success: true }
   } catch (error) {
@@ -89,7 +99,7 @@ export async function updateManufacturerAction(formData: FormData): Promise<Acti
       console.error('[software] updateManufacturer: id inválido')
       return { success: false, error: 'ID del fabricante inválido.' }
     }
-    if (!name || name.length < 2) {
+    if (!name || name.length < 2 || !slugify(name)) {
       console.error('[software] updateManufacturer: nombre inválido')
       return { success: false, error: 'El nombre debe tener al menos 2 caracteres.' }
     }
@@ -107,6 +117,7 @@ export async function updateManufacturerAction(formData: FormData): Promise<Acti
     if (error) throw error
     revalidatePath('/admin/software')
     revalidatePath('/software')
+    revalidatePath('/software/[manufacturerSlug]/[productSlug]', 'page')
     revalidatePath('/academy/plugins')
     return { success: true }
   } catch (error) {
@@ -124,6 +135,12 @@ export async function deleteManufacturerAction(manufacturerId: string): Promise<
     }
     const adminSupabase = await verifyAdmin()
 
+    const { count, error: productsError } = await adminSupabase
+      .from('software_products').select('id', { count: 'exact', head: true })
+      .eq('manufacturer_id', id)
+    if (productsError) throw productsError
+    if (count) return { success: false, error: 'Reasigna o elimina los productos antes de eliminar este fabricante.' }
+
     const { error } = await adminSupabase
       .from('software_manufacturers')
       .delete()
@@ -131,6 +148,7 @@ export async function deleteManufacturerAction(manufacturerId: string): Promise<
     if (error) throw error
     revalidatePath('/admin/software')
     revalidatePath('/software')
+    revalidatePath('/software/[manufacturerSlug]/[productSlug]', 'page')
     revalidatePath('/academy/plugins')
     return { success: true }
   } catch (error) {
@@ -143,7 +161,7 @@ export async function deleteManufacturerAction(manufacturerId: string): Promise<
 function readProductForm(formData: FormData) {
   const manufacturerId = gStr(formData, 'manufacturer_id')
   const name = gStr(formData, 'name')
-  if (!manufacturerId || !name) return null
+  if (!manufacturerId || !name || !slugify(name)) return null
 
   return {
     id: gStr(formData, 'id'),
@@ -193,9 +211,25 @@ export async function createSoftwareProductAction(formData: FormData): Promise<A
         is_published: true,
       })
 
+    if (error?.code === '23505') {
+      const { data: existing } = await adminSupabase.from('software_products')
+        .select('slug')
+        .eq('manufacturer_id', manufacturerId).eq('slug', parsed.slug).maybeSingle()
+      const { data: manufacturer } = await adminSupabase.from('software_manufacturers')
+        .select('slug').eq('id', manufacturerId).single()
+      return {
+        success: false,
+        error: existing
+          ? 'Este producto ya existe para el fabricante seleccionado. Puedes abrirlo y editarlo, aunque no esté publicado.'
+          : 'El slug del producto ya está en uso. Si pertenece a otro fabricante, aplica la migración 00009.',
+        ...(existing && manufacturer ? { redirectUrl: `/software/${manufacturer.slug}/${existing.slug}` } : {}),
+      }
+    }
     if (error) throw error
     revalidatePath('/admin/software')
     revalidatePath('/software')
+    revalidatePath('/software/[manufacturerSlug]/[productSlug]', 'page')
+    revalidatePath('/academy/plugins')
     return { success: true }
   } catch (error) {
     console.error('[software] createProduct:', error)
@@ -250,6 +284,8 @@ export async function updateSoftwareProductAction(formData: FormData): Promise<A
 
     revalidatePath('/admin/software')
     revalidatePath('/software')
+    revalidatePath('/software/[manufacturerSlug]/[productSlug]', 'page')
+    revalidatePath('/academy/plugins')
     return { success: true, redirectUrl: `/software/${m?.slug}/${parsed.slug}` }
   } catch (error) {
     console.error('[software] updateProduct:', error)
@@ -273,6 +309,8 @@ export async function deleteSoftwareProductAction(productId: string): Promise<Ac
     if (error) throw error
     revalidatePath('/admin/software')
     revalidatePath('/software')
+    revalidatePath('/software/[manufacturerSlug]/[productSlug]', 'page')
+    revalidatePath('/academy/plugins')
     return { success: true }
   } catch (error) {
     console.error('[software] deleteProduct:', error)
@@ -358,6 +396,8 @@ export async function createSoftwareItemAction(formData: FormData): Promise<Acti
     if (error) throw error
     revalidatePath('/admin/software')
     revalidatePath('/software')
+    revalidatePath('/software/[manufacturerSlug]/[productSlug]', 'page')
+    revalidatePath('/academy/plugins')
     return { success: true }
   } catch (error) {
     console.error('[software] createItem:', error)
@@ -398,6 +438,8 @@ export async function updateSoftwareItemAction(formData: FormData): Promise<Acti
     if (error) throw error
     revalidatePath('/admin/software')
     revalidatePath('/software')
+    revalidatePath('/software/[manufacturerSlug]/[productSlug]', 'page')
+    revalidatePath('/academy/plugins')
     return { success: true }
   } catch (error) {
     console.error('[software] updateItem:', error)
@@ -421,6 +463,8 @@ export async function deleteSoftwareItemAction(itemId: string): Promise<ActionRe
     if (error) throw error
     revalidatePath('/admin/software')
     revalidatePath('/software')
+    revalidatePath('/software/[manufacturerSlug]/[productSlug]', 'page')
+    revalidatePath('/academy/plugins')
     return { success: true }
   } catch (error) {
     console.error('[software] deleteItem:', error)

@@ -65,7 +65,7 @@ export default async function CategoryResourcesPage({
     }
   }
 
-  const collections: CollectionCardData[] = ((collectionsRes.data ?? []) as any[]).map((col) => ({
+  const collections: CollectionCardData[] = (collectionsRes.data ?? []).map((col) => ({
     id: col.id,
     name: col.name,
     slug: col.slug,
@@ -83,7 +83,7 @@ export default async function CategoryResourcesPage({
   if (isPlugins) {
     const { getSoftwareHubData } = await import('@/lib/data/software')
     const { SoftwareCatalog } = await import('@/components/software/SoftwareCatalog')
-    const hub = await getSoftwareHubData()
+    const hub = await getSoftwareHubData(showAdminUI)
     softwareSlot = (
       <SoftwareCatalog
         featuredProducts={hub.featuredProducts}

@@ -1,11 +1,16 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { z } from 'zod'
 import { checkAdmin } from '@/server/auth/guards'
 
 export async function updateUserRoleAction(userId: string, newRole: 'admin' | 'student') {
   const auth = await checkAdmin()
   if (!auth.ok) return { success: false, error: auth.error }
+
+  const parsed = z.object({ userId: z.string().uuid(), newRole: z.enum(['admin', 'student']) })
+    .safeParse({ userId, newRole })
+  if (!parsed.success) return { success: false, error: 'Datos de usuario no válidos.' }
 
   const { admin } = auth
 
@@ -26,6 +31,10 @@ export async function updateUserRoleAction(userId: string, newRole: 'admin' | 's
 export async function updateUserStatusAction(userId: string, newStatus: 'active' | 'suspended') {
   const auth = await checkAdmin()
   if (!auth.ok) return { success: false, error: auth.error }
+
+  const parsed = z.object({ userId: z.string().uuid(), newStatus: z.enum(['active', 'suspended']) })
+    .safeParse({ userId, newStatus })
+  if (!parsed.success) return { success: false, error: 'Datos de usuario no válidos.' }
 
   const { admin } = auth
 

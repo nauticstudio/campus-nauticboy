@@ -84,7 +84,7 @@ export function SoftwareCatalog({
       )}
 
       {/* Fabricantes */}
-      {manufacturers.length > 0 && (
+      {(manufacturers.length > 0 || showAdminUI) && (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -207,6 +207,7 @@ export function SoftwareCatalog({
                   <div>
                     <h3 className="font-display text-[16px] font-semibold leading-snug tracking-[-0.02em] text-ink-50 transition-colors group-hover:text-coral-300">
                       {product.name}
+                      {showAdminUI && product.is_published === false && <span className="ml-2 text-xs text-ink-400">Sin publicar</span>}
                     </h3>
                     <p className="mt-1 line-clamp-2 text-[12px] font-medium leading-relaxed text-ink-300">
                       {product.tagline || product.description}

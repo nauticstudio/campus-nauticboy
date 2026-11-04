@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { Plus, Loader2 } from 'lucide-react'
 import {
   Dialog,
@@ -18,18 +19,28 @@ import { createManufacturerAction } from '@/app/actions/software'
 export function InlineCreateManufacturerModal() {
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [result, setResult] = useState<{ error?: string; redirectUrl?: string } | null>(null)
 
   const handleCreate = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (loading) return
+    setResult(null)
     setLoading(true)
     const formData = new FormData(e.currentTarget)
-    const res = await createManufacturerAction(formData)
-    setLoading(false)
+    let res
+    try {
+      res = await createManufacturerAction(formData)
+    } catch {
+      setResult({ error: 'No se pudo guardar. Comprueba la conexión e inténtalo de nuevo.' })
+      return
+    } finally {
+      setLoading(false)
+    }
     if (res.success) {
       setOpen(false)
       window.location.reload()
     } else {
-      alert(res.error)
+      setResult(res)
     }
   }
 
@@ -66,6 +77,12 @@ export function InlineCreateManufacturerModal() {
             </div>
           </div>
 
+          {result?.error && (
+            <div role="alert" className="mt-4 text-sm text-ink-200">
+              <p>{result.error}</p>
+              {result.redirectUrl && <Link href={result.redirectUrl} className="text-coral-400 underline">Abrir registro existente</Link>}
+            </div>
+          )}
           <DialogFooter className="mt-6">
             <Button type="submit" disabled={loading} className="w-full bg-coral-500 hover:bg-coral-600 text-primary-foreground font-bold rounded-[10px] h-11">
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Crear Fabricante'}
